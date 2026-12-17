@@ -43,6 +43,11 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ph{background:#F2E6D2;border-radius:10px;padding:.6rem .8rem;color:#6B4A12;margin-top:.5rem}
 .cnote{margin-top:14px;background:var(--c-deep);color:#EFEDEA;border-radius:20px;padding:18px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}.cnote p{font-size:.94rem;max-width:44ch;line-height:1.5}.cnote b{color:#fff}
 .qtabs{display:none}
+#compare{margin-top:0}
+@media (max-width:1100px){#compare{margin-top:34px}}
+.cmp tbody th{min-width:7.5rem}
+.cmpw .cmp{min-width:540px}
+.two>div,.qa>div{min-width:0}
 @media (max-width:1100px){.two{grid-template-columns:1fr}}
 @media (max-width:700px){.qa{grid-template-columns:1fr}.qtabs{display:flex;margin-top:34px}.qa{margin-top:12px}.qa .kick{display:none}html:not([data-q=expert]) #expert{display:none}html[data-q=expert] #faq{display:none}.hw .pic{display:none}.hcard{padding:14px 16px}.hgrid{gap:8px}}
 @media (max-width:1000px){.hw{grid-template-columns:1fr}.hw .pic{display:none}}
@@ -76,7 +81,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       <p class="plead">Most deal tools tell you what you want to hear. Bargain Finder keeps score on itself, and tells you when it isn't sure.</p>
       <div style="margin-top:18px"><div class="hgrid">
     <div class="hcard"><b>Sold, not asked</b><h3>Values from real sales</h3><p>Auction results, sold prices you add, and your own flips. Asking prices count for about a third of a sale.</p></div>
-    <div class="hcard"><b>30 deals</b><h3>A paper test with a luck check</h3><p>Every deal it flags is saved with what was known that day. Once about 30 have sold, it scores its own real profit % against "flag nothing".</p></div>
+    <div class="hcard"><b>30 deals</b><h3>It tests itself on real sales</h3><p>Every deal it flags is saved with what was known that day. Once about 30 have sold, it scores its own real profit % against simply buying nothing, and checks the result isn't just luck.</p></div>
     <div class="hcard"><b>Self-correcting</b><h3>It learns from what sold</h3><p>If things keep selling for less than it guessed, it adjusts, but only after the correction proves itself on newer deals.</p></div>
   </div></div></div>
     <div id="compare"><p class="kick">Compare</p><h2 class="ph2">Stop guessing.</h2>
@@ -90,7 +95,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       <tr><th scope="row">Profit after every cost</th><td><span class="n">✕</span></td><td><span class="n">✕</span></td><td class="us"><span class="y">✓</span> Fees, duty, travel, repairs</td></tr>
       <tr><th scope="row">Private</th><td><span class="y">✓</span></td><td><span class="n">✕</span> Public post</td><td class="us"><span class="y">✓</span> Nothing uploaded</td></tr>
     </tbody></table></div>
-      <div class="cnote"><p><b>Always inspect in person and do a PPSR check.</b> Bargain Finder isn't financial advice. Values assume good order, and costs are set for Queensland.</p><a class="cbtn sig" href="index.html#demo">Check a real ad now</a></div></div>
+      <div class="cnote"><p><b>Always inspect in person and do a PPSR check</b> (the government check for money owing on it, or a stolen or written-off record). Bargain Finder isn't financial advice. Values assume good order, and costs are set for Queensland.</p><a class="cbtn sig" href="index.html#demo">Check a real ad now</a></div></div>
   </div>
 </section>
 
@@ -102,7 +107,9 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <details class="q"><summary>Is my data sent anywhere?</summary><p>No. Everything is worked out on your device, even the demo on this page. The only thing that ever goes online is the optional deal alert, and only if you switch it on.</p></details>
     <details class="q"><summary>What can it check?</summary><p>Cars from Corollas to Porsches, utes and 4WDs, side-by-sides like the Polaris RZR, dirt bikes, jet skis, boats, caravans and trailers, luxury watches like Rolex and Omega, mowers and tools. For collectables like trading cards, Flip Pro values them from the sold prices you add.</p></details>
     <details class="q"><summary>How do I get the Android app?</summary><p>Tap "Get the Android app" on your phone, open the file, and allow installing from your browser when Android asks. It isn't on the Play Store, and it's the same app as this website, plus sharing from Facebook and deal alerts.</p></details>
-  </div>
+  <details><summary>Limits</summary><div class="body"><p>Trading cards and some caravans can't be valued from the ad alone: it says "need more info", and Flip Pro values them from sold prices you add. If a bike, quad or buggy ad leaves out the year, it guesses a typical age, says so, and marks the price as low confidence. Values assume good order; condition, options and modifications change them. Costs are set for Queensland. It isn't financial advice: always inspect in person and do a PPSR check.</p></div></details>
+<details><summary>Who makes it</summary><div class="body"><p>Bargain Finder is made in Queensland, Australia.</p><p class="ph">Placeholder for zac: business name, ABN and a contact email go here.</p></div></details>
+</div>
 </div>
   <div id="expert"><p class="kick">For experts</p><h3 class="ph2">Under the hood.</h3><details><summary>How a value is worked out</summary><div class="body">
     <p>1. The ad is read: make, model, trim, year, kilometres, place, and warning words. 2. A new price comes from the built-in price guide for that model and trim. 3. An age and kilometre curve gives what a typical one keeps (for example about 55% at 10 years for a Hilux). 4. Brand strength nudges it (Toyota holds value better). 5. Real auction results for the same model check the answer. 6. The fair price, an opening offer (worked out from the asking price and the fair price) and a walk-away price follow, with a confidence level: fairly sure, somewhat sure, or rough guess.</p></div></details>
@@ -126,7 +133,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <tr><td>Selling fee</td><td class="n">Cheapest of Marketplace, Gumtree, eBay, carsales</td><td>Every sale</td></tr></table>
     <p class="fine">QLD costs checked 14 Nov 2026. Every number can be changed in the app under Flip Pro, Costs.</p></div></details>
   <details><summary>How it keeps itself honest</summary><div class="body"><p>Every deal it flags is saved once with only what was known that day. When it sells (or a similar one does), the real profit % after costs is scored against "flag nothing". Older deals (70%) tune the rule; newer deals (30%) get one look; the luck bar rises with the number of rules tried (z of at least 2.87 for 24 rules). Under 30 followed-up deals it says "too few to tell". Values are only corrected after the correction proves itself on newer deals.</p></div></details>
-  <details><summary>Limits</summary><div class="body"><p>Trading cards and some caravans can't be valued from the ad alone: it says "need more info", and Flip Pro values them from sold prices you add. If a bike, quad or buggy ad leaves out the year, it guesses a typical age, says so, and marks the price as low confidence. Values assume good order; condition, options and modifications change them. Costs are set for Queensland. It isn't financial advice: always inspect in person and do a PPSR check.</p></div></details>
+  
   <details><summary>Changelog</summary><div class="body"><table>
     <tr><th>Version</th><th>What changed</th></tr>
     <tr><td>6.0 (17 Nov 2026)</td><td>New design and brand, live demo on the website</td></tr>
@@ -134,7 +141,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <tr><td>5.8.3 (15 Nov)</td><td>Under market finder, ranked by profit % after costs</td></tr>
     <tr><td>5.8.2 (14 Nov)</td><td>Specialist cars, state-by-state roadworthy tips, profit % first</td></tr>
     <tr><td>5.8 (14 Nov)</td><td>Flip Pro: values from sold prices, fees, red flags, flip tracker</td></tr></table></div></details>
-  <details><summary>Who makes it</summary><div class="body"><p>Bargain Finder is made in Queensland, Australia.</p><p class="ph">Placeholder for zac: business name, ABN and a contact email go here.</p></div></details>
+  
   </div>
 </section>
 </main>

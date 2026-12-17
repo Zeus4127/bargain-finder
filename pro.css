@@ -140,3 +140,12 @@ h1,h2,h3,.big,.bhero h2{font-family:"BF Head",system-ui,sans-serif!important;let
 .bhero .ey,.ey,.eyebrow{font-family:"BF Code",ui-monospace,monospace!important}
 .bhero h2.big em{color:#E5604F!important}
 :focus-visible{outline-color:#C7362B!important}
+
+/* look C: cards further down show straight away (no fade-in), so the page never looks blank */
+.reveal,.reveal.pre{opacity:1!important;transform:none!important}
+
+/* look C app shell (17 Dec): every app screen gets the same light title band, the same cards and the same floating tab bar on big screens */
+body.fp header{background:rgba(249,248,246,.96)!important;border-bottom:1px solid var(--bf-line)!important;color:var(--bf-ink)!important}
+body.fp header h1{color:var(--bf-ink)!important;font-size:30px!important;font-weight:800!important}
+body.fp header p{color:var(--bf-muted)!important}
+body.fp header .back{background:transparent!important;border:0!important;color:var(--bf-ink2)!important;padding:4px 0!important;font:500 .78rem/1 "BF Code",ui-monospace,monospace!important;letter-spacing:.12em;text-transform:uppercase}

@@ -1,5 +1,5 @@
-const CACHE='bf-site-v10';
-const CORE=['./','./index.html','./deals.html','./app.html','./caravan.html','./manifest.webmanifest','./boot.js','./guide.js','./sales.js','./engine.js','./alerts.js','./vision.js','./web.js','./web.css','./flippro.html','./flippro.js','./undermarket.js','./dealtest.js','./flippro-page.js','./pro.css'];
+const CACHE='bf-site-v11';
+const CORE=['./','./index.html','./deals.html','./app.html','./caravan.html','./manifest.webmanifest','./boot.js','./guide.js','./sales.js','./engine.js','./alerts.js','./vision.js','./web.js','./web.css','./flippro.html','./flippro.js','./undermarket.js','./dealtest.js','./flippro-page.js','./pro.css','./look-c.css','./how.html','./fonts/bricolage-grotesque-normal-400-800.woff2','./fonts/albert-sans-normal-400-800.woff2','./fonts/chivo-mono-normal-400-600.woff2'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!=='bf-shared').map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
