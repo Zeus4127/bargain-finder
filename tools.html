@@ -158,11 +158,12 @@ input[type=range]{width:100%;accent-color:var(--c-sig);height:28px}
   .vcta{min-height:0}.vcta .in{padding:24px}
 }
 /* Round 3 */
+@media (min-width:1000px){#rankS .rank>div:first-child{display:grid;grid-template-columns:.9fr 1.3fr auto;gap:28px;align-items:center}#rankS .rank h3{font-size:1.6rem!important;margin:0}#rankS .plead{margin:0;font-size:.98rem}#rankS .rank p[style]{margin:0!important}#rankS .rank{padding:22px 26px}}
 .mean3{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--c-line);display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.88rem}.mean3 dt{font-weight:700}.mean3 dd{margin:0;color:var(--c-mut)}@media (max-width:999px){.mean3{display:none}}
 #rankS .mini4{display:none}
 .tl-t{display:none;font:800 1.5rem/1.1 var(--c-h);letter-spacing:-.02em;margin:0 0 14px}@media (min-width:1000px){.tl-t{display:block}}
 .calc{align-items:start!important}
-@media (max-width:1199px){.chart{max-height:330px}}
+@media (max-width:1199px){.chart{height:300px!important;max-height:none}#rankS .panel{padding:18px 22px}#rankS h2{font-size:1.5rem!important}}
 @media (min-width:601px){
  .calc .seg{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.calc .seg button{padding:.6rem .2rem;font-size:.8rem;text-align:center}
  #depType{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#depType button{text-align:center}
@@ -433,7 +434,7 @@ input[type=range]{width:100%;accent-color:var(--c-sig);height:28px}
     document.documentElement.classList.add("tools-open");
     if (tb.id === "tab-dep") depKick(); if (tb.id === "tab-profit") calc(); }; });
   if (location.hash === "#profit" || location.hash === "#how") { }
-  var first = function () { setTimeout(calc, 300); };
+  var first = function () { setTimeout(calc, 300); if (matchMedia("(min-width:1000px)").matches) setTimeout(depKick, 400); };
   if (document.readyState === "complete") first(); else addEventListener("load", first);
 
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
