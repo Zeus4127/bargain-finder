@@ -55,7 +55,7 @@ h1,h2,h3,.h2{font-family:var(--c-h)!important}
 }
 
 /* ---------- page bits shared by the website pages ---------- */
-.pg{max-width:1320px;margin:0 auto;padding:28px clamp(16px,3vw,44px) 0}
+.pg{max-width:1440px;margin:0 auto;padding:28px clamp(16px,3vw,44px) 0}
 .kick{font:500 .76rem/1 var(--c-m);letter-spacing:.17em;text-transform:uppercase;color:var(--c-sig)}
 .ph1{font:800 clamp(2.3rem,4.7vw,4.9rem)/.97 var(--c-h);letter-spacing:-.035em;margin:.55rem 0 0;text-wrap:balance}
 .ph2{font:800 clamp(1.8rem,3vw,2.9rem)/1 var(--c-h);letter-spacing:-.03em;margin:.45rem 0 0;text-wrap:balance}
@@ -67,7 +67,7 @@ h1,h2,h3,.h2{font-family:var(--c-h)!important}
 .tabs button{border:0;background:transparent;font:700 .95rem/1 var(--c-b);color:var(--c-mut);padding:.75rem 1.1rem;border-radius:10px;cursor:pointer}
 .tabs button[aria-selected="true"]{background:var(--c-sf);color:var(--c-ink);box-shadow:0 2px 8px rgba(43,37,34,.12)}
 .cfoot{margin-top:clamp(40px,5vw,56px);background:var(--c-deep);color:#D8D2CC;padding:26px clamp(16px,3vw,44px) 18px}
-.cfoot .in{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:6px 24px}
+.cfoot .in{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:6px 24px}
 @media (min-width:901px){.cfoot .in>div:not(:first-child){display:flex;flex-wrap:wrap;gap:0 18px;align-content:start}.cfoot .in>div:not(:first-child) b{width:100%;margin-bottom:6px}.cfoot a{padding:3px 0}}
 .cfoot b{display:block;color:#fff;font:700 .95rem/1 var(--c-b);margin-bottom:12px}
 .cfoot a{display:block;color:#D8D2CC;text-decoration:none;font-size:.93rem;font-weight:400;padding:4px 0}.cfoot a:hover{color:#fff}
@@ -101,3 +101,7 @@ h1,h2,h3,.h2{font-family:var(--c-h)!important}
   .sb .sbfoot .cbtn{padding:.7rem 1rem;font-size:.88rem}
 }
 @media (min-width:901px) and (max-width:1199px){.sb .sbfoot{display:none}.sb nav a{padding-left:8px;padding-right:8px;font-size:.88rem}.sb nav{justify-content:flex-end}}
+
+.cfoot{padding-left:clamp(16px,3vw,44px);padding-right:clamp(16px,3vw,44px)}
+@media (max-width:700px){.cfoot .in>div:first-child .cbtn.sig{display:none}.cfoot .in{gap:8px}.cfoot{padding-top:18px}.cfoot .bot{padding-top:10px;margin-top:4px}}
+@media (max-width:600px){.cbtn{min-height:44px}}

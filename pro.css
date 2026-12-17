@@ -173,7 +173,7 @@ body.fp .btn.sky{background:transparent!important;color:#1B1917!important;border
 body.fp .card h2::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:#C7362B;margin-right:9px;vertical-align:2px}
 @media (min-width:960px){
   body:not(.fp) section[data-v="home"]:not([hidden]){align-items:stretch}
-  body:not(.fp) section[data-v="home"]:has(#drops[hidden])>.panel.pre{grid-column:1/-1}
+  body:not(.fp) section[data-v="home"]:has(#drops[hidden])>.panel:nth-last-child(3){grid-column:1/-1}
   body:not(.fp) section[data-v="home"]>.facts div:nth-child(4){display:none}
   body:not(.fp) section[data-v="home"]>.facts{grid-template-columns:repeat(3,1fr)!important}
 }
@@ -188,3 +188,12 @@ body:not(.fp) .facts{grid-template-columns:repeat(3,1fr)!important}
   body.fp main{max-width:1320px!important}
 }
 @media (min-width:960px) and (max-width:1199px){body.fp header .back{font-size:0!important;letter-spacing:0}body.fp header .back::before{content:"← Back";font-size:.78rem;letter-spacing:.1em}body.fp .tabs button{padding:9px 9px!important;font-size:13px!important}}
+
+/* Rebuild: even tick rows, proper tap sizes, answer area shown on phones too */
+body:not(.fp) .gets{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px}
+body:not(.fp) .gets span{justify-content:center}
+@media (max-width:600px){body:not(.fp) .gets{grid-template-columns:1fr 1fr}}
+.panel .ph a,.ph a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+body.fp header .back{min-height:44px;display:inline-flex!important;align-items:center}
+body.fp #result:empty::before{content:"The verdict, profit and red flags show here once you paste a listing or fill in the boxes.";display:block;padding:28px 20px;border:2px dashed var(--bf-line);border-radius:12px;color:var(--bf-muted);text-align:center;font-size:15px}
+@media (min-width:960px){body:not(.fp) section[data-v="home"]>.panel{display:flex;flex-direction:column;justify-content:flex-start;gap:6px}body:not(.fp) section[data-v="home"]>.panel>*{margin-top:0}}

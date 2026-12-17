@@ -158,6 +158,11 @@ input[type=range]{width:100%;accent-color:var(--c-sig);height:28px}
   .vcta{min-height:0}.vcta .in{padding:24px}
 }
 /* Round 3 */
+.mean3{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--c-line);display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.88rem}.mean3 dt{font-weight:700}.mean3 dd{margin:0;color:var(--c-mut)}@media (max-width:999px){.mean3{display:none}}
+#rankS .mini4{display:none}
+.tl-t{display:none;font:800 1.5rem/1.1 var(--c-h);letter-spacing:-.02em;margin:0 0 14px}@media (min-width:1000px){.tl-t{display:block}}
+.calc{align-items:start!important}
+@media (max-width:1199px){.chart{max-height:330px}}
 @media (min-width:601px){
  .calc .seg{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.calc .seg button{padding:.6rem .2rem;font-size:.8rem;text-align:center}
  #depType{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#depType button{text-align:center}
@@ -203,13 +208,13 @@ input[type=range]{width:100%;accent-color:var(--c-sig);height:28px}
 <section class="tl-head" aria-labelledby="toolsTop">
   <p class="kick">Profit tools</p>
   <h1 class="ph1" id="toolsTop">Do the maths before you buy.</h1>
-  <p class="plead">Three tools that use the same engine as the checker, right here on your device: profit after every cost, how fast things lose value, and a ranked list of what's under market.</p>
+  <p class="plead">Two calculators that use the same engine as the checker, right here on your device: profit after every cost, and how fast things lose value. Below them, how the Under market finder ranks a whole list.</p>
 </section>
 <section class="blk" id="tools" style="margin-top:22px" aria-labelledby="toolsH">
   <div class="rowhead"><div><h2 class="ph2" id="toolsH" style="position:absolute;left:-9999px">The tools</h2></div>
     <div class="tabs" role="tablist" aria-label="Tools"><button role="tab" id="tab-profit" aria-controls="profit" aria-selected="true">Profit after every cost</button><button role="tab" id="tab-dep" aria-controls="depS" aria-selected="false">How fast they lose value</button><button role="tab" id="tab-rank" aria-controls="rankS" aria-selected="false">Under market finder</button></div></div>
 
-  <div id="profit" role="tabpanel" aria-labelledby="tab-profit">
+  <div id="profit" role="tabpanel" aria-labelledby="tab-profit"><h2 class="tl-t">Profit after every cost</h2>
   <div class="calc">
     <div class="panel" id="calcIn">
       <p class="plead" style="margin:0 0 1.1rem">Move the sliders. Same engine as the app: selling fees, QLD duty and transfer, safety and gas certificates, travel or towing it home, and repairs.</p>
@@ -218,6 +223,7 @@ input[type=range]{width:100%;accent-color:var(--c-sig);height:28px}
       <div class="field"><label for="cSell">These sell for <output id="oSell">$24,000</output></label><input type="range" id="cSell" min="500" max="80000" step="250" value="24000"></div>
       <div class="field"><label for="cKm">Distance to pick it up <output id="oKm">60 km</output></label><input type="range" id="cKm" min="0" max="1500" step="10" value="60"></div>
       <label class="tog"><input type="checkbox" id="cWork"> It needs work (15% set aside for repairs)</label>
+      <dl class="mean3"><dt>QLD duty</dt><dd>The state's stamp duty when a vehicle goes into your name: $3 per $100.</dd><dt>Rego transfer</dt><dd>The fee to move the registration into your name.</dd><dt>Safety certificate</dt><dd>The roadworthy you need before you can sell it.</dd><dt>Selling fee</dt><dd>The cheapest of Marketplace, Gumtree, eBay and carsales, taken off the sale.</dd></dl>
     </div>
     <div class="panel out" aria-live="polite">
       <p class="kick" style="color:var(--c-mut)">Profit after every cost</p>
@@ -228,7 +234,7 @@ input[type=range]{width:100%;accent-color:var(--c-sig);height:28px}
     </div>
   </div></div>
 
-  <div id="depS" role="tabpanel" aria-labelledby="tab-dep" hidden>
+  <div id="depS" role="tabpanel" aria-labelledby="tab-dep" hidden><h2 class="tl-t">How fast they lose value</h2>
   <div class="panel dep">
     <p class="plead" style="margin:0 0 1rem">Pick what you're looking at and the years you care about. Each line is what Bargain Finder says a typical one is worth, worked out right here by the same engine as the app.</p>
     <div class="seg" role="group" aria-label="What kind of vehicle?" id="depType"></div>
