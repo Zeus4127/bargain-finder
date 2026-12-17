@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1F6F5C">
+<meta name="theme-color" content="#2B2522">
 <title>Bargain Finder privacy</title>
 <meta name="description" content="Bargain Finder privacy: no account, nothing collected, your saved items stay on your phone.">
 <link rel="icon" href="icons/icon-192.png">
@@ -24,8 +24,22 @@ a{color:var(--accent);font-weight:600}
 a.back{display:inline-block;min-height:44px;line-height:44px}
 code{background:var(--head);border-radius:6px;padding:1px 5px;overflow-wrap:anywhere}
 </style>
+<link rel="stylesheet" href="look-c.css">
+<style>
+:root{--surface:var(--c-sf);--accent:var(--c-sig2);--head:var(--c-bg)}
+header{background:transparent;border:0;padding:30px 16px 6px}
+header h1{font:800 clamp(2.3rem,4.4vw,3.6rem)/1 var(--c-h);letter-spacing:-.035em}
+h2{font-family:var(--c-h);color:var(--c-ink);font-size:1.45rem}
+main{padding-bottom:10px}
+main .card{border:0;border-radius:18px;box-shadow:0 18px 44px -26px rgba(43,37,34,.3)}
+a{color:var(--c-sig2)}
+</style>
 </head>
-<body>
+<body class="has-sb">
+<div class="mb"><a class="br" href="index.html"><img src="icons/icon-192.png" alt="">Bargain<i>/</i>Finder</a><a class="cbtn sig sm" href="index.html#demo">Check</a><button class="mm" type="button" aria-label="Open the menu" onclick="document.documentElement.classList.toggle('sheet-open')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+<aside class="sb" aria-label="Main menu" onclick="if(event.target===this)document.documentElement.classList.remove('sheet-open')"><a class="br" href="index.html"><img src="icons/icon-192.png" alt="">Bargain<i>/</i>Finder</a>
+<nav aria-label="Pages"><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Check a listing</a><a href="deals.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Deals board</a><a href="flippro.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Flip Pro</a><a href="caravan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="15" height="10" rx="2"/><path d="M17 13h5M6 16v2M13 16v2"/><path d="M6 10h4"/></svg>Caravans</a><a href="how.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>How it works</a><span class="sbsep">Your checks</span><a href="app.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Open the checker app</a></nav>
+<div class="sbfoot"><a class="cbtn sig" href="BargainFinder.apk" download>Get the Android app</a><small>Free · no sign-up · works offline · nothing you paste leaves your device</small></div></aside>
 <header><div>
 <h1>Privacy</h1>
 <p class="muted">Bargain Finder app and website. Last updated 12 November 2026.</p>
@@ -72,5 +86,10 @@ code{background:var(--head);border-radius:6px;padding:1px 5px;overflow-wrap:anyw
 
 <p><a class="back" href="./">&larr; Back to Bargain Finder</a></p>
 </main>
+<footer class="cfoot"><div class="in">
+<div><b style="font:800 1.3rem/1 var(--c-h)">Bargain<span style="color:#E5604F">/</span>Finder</b><p style="max-width:36ch;font-size:.93rem">The fair price of any listing in seconds, and the profit after every cost.</p></div>
+<div><b>Product</b><a href="index.html#demo">Check a listing</a><a href="app.html">The checker app</a><a href="flippro.html">Flip Pro</a><a href="flippro.html#rank">Under market finder</a><a href="BargainFinder.apk" download>Get the app</a></div>
+<div><b>About</b><a href="how.html">How it works</a><a href="how.html#trust">Why trust it</a><a href="how.html#expert">Under the hood</a><a href="how.html#faq">FAQ</a><a href="deals.html">Deals board</a><a href="privacy.html">Privacy</a></div>
+<div class="bot"><span>© 2026 Bargain Finder · Queensland, Australia</span><span>Photos: Pexels</span></div></div></footer>
 </body>
 </html>

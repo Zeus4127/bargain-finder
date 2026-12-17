@@ -1,17 +1,21 @@
-/* BARGAIN FINDER DESIGN SYSTEM (6.0). Loaded LAST on every app screen (Check, Flip Pro), so all of them share one
+@font-face{font-family:"BF Head";font-weight:400 800;font-display:swap;src:url(fonts/bricolage-grotesque-normal-400-800.woff2) format("woff2")}
+@font-face{font-family:"BF Body";font-weight:400 800;font-display:swap;src:url(fonts/albert-sans-normal-400-800.woff2) format("woff2")}
+@font-face{font-family:"BF Code";font-weight:400 600;font-display:swap;src:url(fonts/chivo-mono-normal-400-600.woff2) format("woff2")}
+/* 17 Dec 2026: colours and fonts moved to look C "Smoke & Signal" (warm smoke greys, signal red for the main action), matching the website.
+   BARGAIN FINDER DESIGN SYSTEM (6.0). Loaded LAST on every app screen (Check, Flip Pro), so all of them share one
    brand: navy ink, a clear blue for actions, gold for highlights, green/amber/red only for meaning.
    Matches the website. Light only. Calm, professional, no cartoon touches. */
 :root{
-  --bf-ink:#0B1620;--bf-ink2:#22313D;--bf-muted:#5B6975;--bf-line:#E3E9EE;--bf-bg:#F4F7F9;--bf-surface:#FFFFFF;
-  --bf-blue:#1167A8;--bf-blue-soft:#E8F1F9;--bf-gold:#FFC23D;--bf-gold-soft:#FFF6DC;
-  --bf-ok:#1B7A44;--bf-ok-soft:#E5F4EA;--bf-warn:#94570A;--bf-warn-soft:#FDF2DF;--bf-stop:#B8322A;--bf-stop-soft:#FBE8E6;
-  --bf-r:16px;--bf-shadow:0 1px 2px rgba(11,22,32,.05),0 4px 16px rgba(11,22,32,.05);
+  --bf-ink:#1B1917;--bf-ink2:#2B2522;--bf-muted:#5E5B58;--bf-line:#D9D5D0;--bf-bg:#EFEDEA;--bf-surface:#F9F8F6;
+  --bf-blue:#2B2522;--bf-blue-soft:#E5E1DC;--bf-gold:#E0A23A;--bf-gold-soft:#F4E9D6;
+  --bf-ok:#2F6B3A;--bf-ok-soft:#E1EBDF;--bf-warn:#8A5A12;--bf-warn-soft:#F2E6D2;--bf-stop:#B3261E;--bf-stop-soft:#F6E1DE;
+  --bf-r:16px;--bf-shadow:0 1px 2px rgba(43,37,34,.05),0 4px 16px rgba(43,37,34,.05);
   /* the Check screen's tokens */
   --bg:var(--bf-bg);--surface:var(--bf-surface);--ink:var(--bf-ink);--muted:var(--bf-muted);--line:var(--bf-line);
   --accent:var(--bf-blue);--accent-soft:var(--bf-blue-soft);--ok:var(--bf-ok);--ok-soft:var(--bf-ok-soft);--warn:var(--bf-warn);--warn-soft:var(--bf-warn-soft);
   --stop:var(--bf-stop);--stop-soft:var(--bf-stop-soft);--info:var(--bf-blue);--info-soft:var(--bf-blue-soft);--head:var(--bf-bg);
   /* Flip Pro's tokens */
-  --sky:var(--bf-blue);--sky2:#BBD3E6;--sun:var(--bf-gold);--sun2:var(--bf-gold-soft);--grass:var(--bf-ok);--grass2:var(--bf-ok-soft);
+  --sky:var(--bf-blue);--sky2:#BDB6AE;--sun:var(--bf-gold);--sun2:var(--bf-gold-soft);--grass:var(--bf-ok);--grass2:var(--bf-ok-soft);
   --orange:var(--bf-warn);--orange2:var(--bf-warn-soft);--stop2:var(--bf-stop-soft);--card:var(--bf-surface);
   color-scheme:light}
 body{background:var(--bf-bg)!important;color:var(--bf-ink);-webkit-font-smoothing:antialiased;letter-spacing:-.003em}
@@ -19,12 +23,12 @@ h1,h2,h3{letter-spacing:-.02em}
 :focus-visible{outline:3px solid var(--bf-gold)!important;outline-offset:2px}
 
 /* ---------- top bar (Check) ---------- */
-.top{background:rgba(255,255,255,.94)!important;backdrop-filter:saturate(1.5) blur(12px);border-bottom:1px solid var(--bf-line)!important;box-shadow:0 1px 0 rgba(11,22,32,.02)}
+.top{background:rgba(249,248,246,.94)!important;backdrop-filter:saturate(1.5) blur(12px);border-bottom:1px solid var(--bf-line)!important;box-shadow:0 1px 0 rgba(43,37,34,.02)}
 .top h1{font-weight:800!important;letter-spacing:-.025em}
 .live{color:var(--bf-muted)!important}.dot{background:var(--bf-ok)!important;box-shadow:0 0 0 3px rgba(27,122,68,.15)!important}
 
 /* ---------- hero (Check home) ---------- */
-.bhero{background:radial-gradient(90% 120% at 100% 0%,rgba(255,194,61,.22),transparent 55%),linear-gradient(160deg,#0B1620,#163247)!important}
+.bhero{background:linear-gradient(100deg,rgba(43,37,34,.96) 30%,rgba(43,37,34,.55)),url(media/ute-desert.webp) 70% 60%/cover,#2B2522!important}
 .bhero::after{display:none!important}
 .bhero .ey{color:var(--bf-gold)!important;letter-spacing:.16em}
 .bhero h2.big{font-weight:900!important;letter-spacing:-.04em!important}
@@ -58,14 +62,14 @@ textarea:focus,input:focus,select:focus{outline:none!important;border-color:var(
 input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--bf-blue)}
 
 /* ---------- bottom tab bar (both screens) ---------- */
-.tabs{background:rgba(255,255,255,.96)!important;backdrop-filter:saturate(1.5) blur(14px);border-top:1px solid var(--bf-line)!important;box-shadow:0 -4px 20px rgba(11,22,32,.04)}
+.tabs{background:rgba(249,248,246,.96)!important;backdrop-filter:saturate(1.5) blur(14px);border-top:1px solid var(--bf-line)!important;box-shadow:0 -4px 20px rgba(43,37,34,.04)}
 .tabs button{color:var(--bf-muted)!important;font-weight:600!important;font-size:12px!important;background:none!important;border-radius:0!important;position:relative}
 .tabs button svg{width:24px;height:24px;stroke-width:1.9}
 .tabs button[aria-selected="true"]{color:var(--bf-blue)!important;background:none!important}
 .tabs button[aria-selected="true"]::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:var(--bf-blue)}
 
 /* ---------- Flip Pro ---------- */
-body.fp header{background:linear-gradient(160deg,#0B1620,#163247)!important;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 18px!important;overflow:hidden}
+body.fp header{background:linear-gradient(100deg,rgba(43,37,34,.96) 35%,rgba(43,37,34,.6)),url(media/trailer-hitch.webp) 70% 55%/cover,#2B2522!important;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 18px!important;overflow:hidden}
 body.fp header::after{display:none!important}
 body.fp header h1{margin:12px 0 2px!important;font-size:26px!important;font-weight:900!important;letter-spacing:-.035em;text-shadow:none!important}
 body.fp header p{margin:0!important;text-shadow:none!important;color:rgba(255,255,255,.75)!important;font-size:15px!important}
@@ -109,7 +113,7 @@ body.fp .um .pn.dn{color:var(--bf-ok)!important}body.fp .um .pn.up{color:var(--b
   body:not(.fp) .tabs button:hover{background:var(--bf-bg)!important}
   body:not(.fp) .tabs button[aria-selected="true"]{background:var(--bf-blue-soft)!important}
   body:not(.fp) .tabs button[aria-selected="true"]::before{display:none}
-  .mbar{left:50%!important;right:auto!important;transform:translateX(-50%);width:min(560px,90vw);bottom:18px!important;border:1px solid var(--bf-line)!important;border-radius:18px;padding:10px 12px 10px 18px!important;box-shadow:0 10px 30px rgba(11,22,32,.14)!important}
+  .mbar{left:50%!important;right:auto!important;transform:translateX(-50%);width:min(560px,90vw);bottom:18px!important;border:1px solid var(--bf-line)!important;border-radius:18px;padding:10px 12px 10px 18px!important;box-shadow:0 10px 30px rgba(43,37,34,.14)!important}
   section[data-v="home"]:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;align-items:start}
   section[data-v="home"]>.bhero,section[data-v="home"]>.facts,section[data-v="home"]>.gets,section[data-v="home"]>#nudges,section[data-v="home"]>.tipbox,section[data-v="home"]>.what{grid-column:1/-1}
   section[data-v="home"]>.bhero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:44px;align-content:center;padding:44px 40px!important;margin:18px 0 0!important;border-radius:20px 20px 0 0}
@@ -127,5 +131,12 @@ body.fp .um .pn.dn{color:var(--bf-ok)!important}body.fp .um .pn.up{color:var(--b
   body.fp section[data-v="check"]>.card{grid-column:1}
   body.fp #result{grid-column:2;grid-row:1/span 2}
   body.fp #result:empty::before{content:"The verdict, profit and red flags show here once you paste a listing or fill in the boxes.";display:block;padding:56px 28px;border:2px dashed var(--bf-line);border-radius:16px;color:var(--bf-muted);text-align:center;font-size:16px}
-  body.fp .tabs{left:50%!important;right:auto!important;transform:translateX(-50%);width:min(640px,92vw);bottom:16px!important;border:1px solid var(--bf-line)!important;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(11,22,32,.14)!important}
+  body.fp .tabs{left:50%!important;right:auto!important;transform:translateX(-50%);width:min(640px,92vw);bottom:16px!important;border:1px solid var(--bf-line)!important;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(43,37,34,.14)!important}
 }
+
+/* look C (17 Dec 2026): fonts and the main action colour, matching the website */
+body{font-family:"BF Body",system-ui,-apple-system,sans-serif!important}
+h1,h2,h3,.big,.bhero h2{font-family:"BF Head",system-ui,sans-serif!important;letter-spacing:-.02em}
+.bhero .ey,.ey,.eyebrow{font-family:"BF Code",ui-monospace,monospace!important}
+.bhero h2.big em{color:#E5604F!important}
+:focus-visible{outline-color:#C7362B!important}

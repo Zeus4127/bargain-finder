@@ -61,23 +61,52 @@ nav{display:flex;gap:1.2rem;font:600 .93rem/1 var(--f)}nav a{text-decoration:non
 .empty{text-align:center;padding:3rem 1rem;color:var(--muted)}.empty h2{color:var(--ink);font:900 1.5rem/1.2 var(--f);margin-bottom:.5rem}
 footer{background:var(--ink);color:rgba(255,255,255,.7);padding:1.8rem 0;font-size:.88rem}footer a{color:#fff}
 </style>
+<link rel="stylesheet" href="look-c.css">
+<style>
+/* look C for the Deals board */
+.top{background:transparent;color:var(--c-ink);padding:28px 0 8px}
+.top .wrap,.bar .wrap,main>.wrap{max-width:1320px;padding-left:clamp(16px,3vw,44px);padding-right:clamp(16px,3vw,44px)}
+.top .in{display:grid;grid-template-columns:1fr 1.05fr;gap:24px;align-items:end}
+.top .eyebrow{color:var(--c-sig);font-family:var(--c-m);font-weight:500}
+.top h1{font:800 clamp(2.3rem,4.4vw,4.4rem)/.97 var(--c-h);letter-spacing:-.035em;margin-top:.55rem}
+.top p.lead{color:var(--c-mut)}
+.paste{margin-top:0;background:var(--c-sf);border-radius:24px;padding:18px;box-shadow:0 18px 44px -24px rgba(43,37,34,.3)}
+.paste textarea{background:#fff;border-radius:14px}
+.btn{border-radius:12px}.btn.ink{background:var(--c-deep)}.btn.line{background:transparent}
+.bar{top:0;background:var(--c-bg);border-bottom:1px solid var(--c-line)}
+@media (max-width:900px){.bar{top:60px}.top .in{grid-template-columns:1fr}}
+.chip{background:transparent;color:var(--c-deep)}.chip[aria-pressed="true"]{background:var(--c-deep);border-color:var(--c-deep)}
+.card{border:0;border-radius:20px;background:var(--c-sf)}
+.ph{background:var(--c-deep)}
+.b-good{background:var(--c-ok)}.b-bad{background:var(--c-stop)}
+.drop{background:#C99A3A;color:#1B1917}
+.prices div{background:var(--c-bg)}.prices b{font-family:var(--c-h);font-weight:800}
+.flags span{background:var(--c-stop-s);color:var(--c-stop)}
+.example{background:var(--c-amb-s);border-color:#C99A3A;color:#5A3D0A}
+.more{text-align:center}
+.ph img{position:absolute;inset:0}
+.facts span+span::before{content:"·";margin-right:.9rem;color:var(--c-line)}.facts{gap:.3rem 0}.facts span{margin-right:.9rem}.facts span+span::before{margin-right:.9rem;margin-left:-.9rem;display:none}
+@media (max-width:700px){.grid{grid-auto-flow:column;grid-auto-columns:82vw;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1.2rem}.grid>.card{scroll-snap-align:start}.grid .empty{grid-column:auto!important;width:calc(100vw - 32px)}}
+.dnote{max-width:1320px;margin:0 auto;padding:0 clamp(16px,3vw,44px);font-size:.86rem;color:var(--c-mut)}
+</style>
 </head>
-<body>
-<header><div class="wrap">
-  <a class="brand" href="index.html"><img src="icons/icon-192.png" alt=""><span>Bargain Finder</span></a>
-  <nav aria-label="Pages"><a href="app.html">Check a listing</a><a href="flippro.html" class="hide-sm">Flip Pro</a><a href="deals.html" aria-current="page">Deals board</a></nav>
-</div></header>
+<body class="has-sb">
+<div class="mb"><a class="br" href="index.html"><img src="icons/icon-192.png" alt="">Bargain<i>/</i>Finder</a><a class="cbtn sig sm" href="index.html#demo">Check</a><button class="mm" type="button" aria-label="Open the menu" onclick="document.documentElement.classList.toggle('sheet-open')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+<aside class="sb" aria-label="Main menu" onclick="if(event.target===this)document.documentElement.classList.remove('sheet-open')"><a class="br" href="index.html"><img src="icons/icon-192.png" alt="">Bargain<i>/</i>Finder</a>
+<nav aria-label="Pages"><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Check a listing</a><a href="deals.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Deals board</a><a href="flippro.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Flip Pro</a><a href="caravan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="15" height="10" rx="2"/><path d="M17 13h5M6 16v2M13 16v2"/><path d="M6 10h4"/></svg>Caravans</a><a href="how.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>How it works</a><span class="sbsep">Your checks</span><a href="app.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Open the checker app</a></nav>
+<div class="sbfoot"><a class="cbtn sig" href="BargainFinder.apk" download>Get the Android app</a><small>Free · no sign-up · works offline · nothing you paste leaves your device</small></div></aside>
 
 <main>
-<section class="top"><div class="wrap">
+<section class="top"><div class="wrap"><div class="in"><div>
   <p class="eyebrow">Deals board</p>
   <h1>Every listing, one glance.</h1>
   <p class="lead">Paste your saved-search alerts or a list of ads. Each one becomes a card with the asking price, the fair price and how far under market it is. Paste the same list again later and price drops are flagged.</p>
+</div>
   <form class="paste" id="pasteF" autocomplete="off">
     <textarea id="pasteT" aria-label="Paste listings" placeholder="One listing per line, e.g.&#10;2016 Toyota Hilux SR5 dual cab 168,000 km, $27,500, Warwick QLD&#10;Or paste a whole Carsales, Gumtree or Marketplace alert email"></textarea>
     <div class="prow"><button class="btn ink" type="submit">Add to the board</button><button class="btn line" type="button" id="exBtn">Show examples</button><span class="msg" id="msg" aria-live="polite">Nothing you paste leaves this device. The board shares its list with Flip Pro.</span></div>
   </form>
-</div></section>
+</div></div></section>
 
 <div class="bar"><div class="wrap">
   <div class="chips" role="group" aria-label="Filters" id="chips"></div>
@@ -90,7 +119,12 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:1.8rem 0;font-si
 </div>
 </main>
 
-<footer><div class="wrap">Values come from the Bargain Finder engine on this device: sold prices you've added in <a href="flippro.html">Flip Pro</a> first, then the built-in price guide and auction results. Photos are stock pictures of that kind of vehicle, not the ad's own photo. <a href="index.html">Back to the home page</a>.</div></footer>
+<p class="dnote">Values come from the Bargain Finder engine on this device: sold prices you've added in <a href="flippro.html">Flip Pro</a> first, then the built-in price guide and auction results. Photos are stock pictures of that kind of vehicle, not the ad's own photo. <a href="index.html">Back to the home page</a>.</p>
+<footer class="cfoot"><div class="in">
+<div><b style="font:800 1.3rem/1 var(--c-h)">Bargain<span style="color:#E5604F">/</span>Finder</b><p style="max-width:36ch;font-size:.93rem">The fair price of any listing in seconds, and the profit after every cost.</p></div>
+<div><b>Product</b><a href="index.html#demo">Check a listing</a><a href="app.html">The checker app</a><a href="flippro.html">Flip Pro</a><a href="flippro.html#rank">Under market finder</a><a href="BargainFinder.apk" download>Get the app</a></div>
+<div><b>About</b><a href="how.html">How it works</a><a href="how.html#trust">Why trust it</a><a href="how.html#expert">Under the hood</a><a href="how.html#faq">FAQ</a><a href="deals.html">Deals board</a><a href="privacy.html">Privacy</a></div>
+<div class="bot"><span>© 2026 Bargain Finder · Queensland, Australia</span><span>Photos: Pexels</span></div></div></footer>
 
 <script src="guide.js"></script>
 <script src="sales.js"></script>
@@ -173,7 +207,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:1.8rem 0;font-si
     var u = d.under, cls = d.major ? "b-bad" : u == null ? "b-none" : u >= 0.15 ? "b-good" : u >= -0.05 ? "b-fair" : "b-bad";
     var badge = u == null ? "No value yet" : u >= 0 ? Math.round(u * 100) + "% under market" : Math.round(-u * 100) + "% over market";
     if (d.major) badge = "⚠ Red flag · " + badge;   // cheap because something is wrong: never shown as a green deal
-    var facts = [d.year ? "📅 " + d.year : "", d.km ? "🛣 " + d.km.toLocaleString("en-AU") + " km" : "", d.town ? "📍 " + esc(d.town) : "", d.dist != null ? (d.distGuess ? "about " : "") + d.dist + " km away" : ""].filter(Boolean);
+    var facts = [d.year ? "" + d.year : "", d.km ? "" + d.km.toLocaleString("en-AU") + " km" : "", d.town ? "" + esc(d.town) : "", d.dist != null ? (d.distGuess ? "about " : "") + d.dist + " km away" : ""].filter(Boolean);
     var note = d.profit != null ? "Flip it: <b>" + UM.pct(d.roi) + " profit, about " + money(d.profit) + "</b> after costs" + (d.star ? " ⭐" : "")
       : d.from === "guide" ? "Fair price from the built-in guide" + (d.conf === "low" ? " (rough guess)" : "") + ". Add sold prices in Flip Pro for profit after costs." : "Not enough to value it yet. Add sold prices in Flip Pro.";
     var link = d.x.link && /^https?:\/\//.test(d.x.link) ? '<a class="btn line sm" href="' + esc(d.x.link) + '" target="_blank" rel="noopener">See the ad</a>' : "";
@@ -186,7 +220,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:1.8rem 0;font-si
       '<div class="acts"><button class="btn ink sm" data-check="' + d.n + '">Check it in full</button>' + link + (examples ? "" : '<button class="btn line sm" data-gone="' + esc(d.x.id) + '" aria-label="Remove ' + esc(d.x.title) + '">Gone</button>') + "</div></div></article>";
   }
 
-  var built = [];
+  var built = [], showAll = false;
   function rebuild() { built = build(examples || items); draw(); }
   function draw() {
     $("exNote").hidden = !examples;
@@ -194,7 +228,9 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:1.8rem 0;font-si
     $("count").textContent = built.length ? list.length + " of " + built.length + " listings" : "";
     if (!built.length) { grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><h2>No listings yet</h2><p>Paste a saved-search alert or a list of ads above, or tap <b>Show examples</b> to see how it works.</p></div>'; return; }
     if (!list.length) { grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><h2>Nothing matches those filters</h2><p>Try fewer filters.</p></div>'; return; }
-    grid.innerHTML = list.map(card).join("");
+    var lim = showAll || matchMedia("(max-width:700px)").matches ? list.length : matchMedia("(min-width:1300px)").matches ? 8 : 6;   // long lists: first rows, then "Show all"
+    grid.innerHTML = list.slice(0, lim).map(card).join("") + (list.length > lim ? '<div class="more" style="grid-column:1/-1"><button class="btn line" type="button" id="allBtn">Show all ' + list.length + " listings</button></div>" : "");
+    if ($("allBtn")) $("allBtn").onclick = function () { showAll = true; draw(); };
     [].forEach.call(grid.querySelectorAll("[data-check]"), function (b) { b.onclick = function () {
       var d = built[+b.dataset.check]; store.set("bf_web_paste", null);
       try { localStorage.setItem("bf_web_paste", (d.x.text || d.x.title) + "\n$" + d.x.price + (d.x.loc ? "\n" + d.x.loc : "")); } catch (e) {}
@@ -232,6 +268,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:1.8rem 0;font-si
   };
   $("sort").onchange = function () { sortBy = $("sort").value; draw(); };
   chipsUI(); rebuild();
+  if (!items.length) $("exBtn").click();   // an empty board shows the labelled examples, so new visitors see what it does
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
 })();
 </script>
