@@ -1,5 +1,21 @@
 <!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2B2522"><meta name="apple-mobile-web-app-capable" content="yes"><style>html,body{margin:0}[hidden]{display:none!important}</style><link rel="stylesheet" href="pro.css"><style>/* look C: warm smoke greys, light only */html body .app{--a-accent:#2B2522;--a-accent-soft:#E5E1DC;--a-bg:#EFEDEA;--a-head:#E5E1DC;--a-ink:#1B1917;--a-line:#D9D5D0;--a-muted:#5E5B58;--a-ok:#2F6B3A;--a-ok-soft:#E1EBDF;--a-stop:#B3261E;--a-stop-soft:#F6E1DE;--a-surface:#F9F8F6;--a-warn:#8A5A12;--a-warn-soft:#F2E6D2;color-scheme:light}html body .app .tour{background:linear-gradient(180deg,rgba(239,237,234,.9),rgba(239,237,234,.97)),url(media/hero-caravan-road.webp) center/cover}html body .app .tour .art svg *{stroke:#C7362B}html body .app .hero{background:rgba(249,248,246,.96);border-bottom:1px solid var(--a-line)}html body .app #aHello{font-size:30px}html body .app #bfBack{font-size:.78rem;letter-spacing:.12em}
-@media (min-width:900px){html body .app .wrap{max-width:1040px}html body .app .tabs2{left:50%;right:auto;transform:translateX(-50%);width:min(640px,92vw);bottom:16px;border:1px solid var(--a-line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(43,37,34,.14)}html body .app .fab{bottom:24px;right:max(24px,calc(50% - 520px))}}</style></head><body><title>Caravan Finder</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="description" content="Is it a bargain? Paste or screenshot any listing for a fair price, an opening offer and a walk-away price."><link rel="stylesheet" href="web.css">
+@media (min-width:900px){html body .app .wrap{max-width:1080px}
+html body .app{padding-top:56px}
+html body .app .tabs2{position:fixed;top:0;bottom:auto;left:0;right:0;transform:none;width:auto;height:56px;display:flex;justify-content:center;align-items:center;gap:4px;padding:0 24px;background:rgba(249,248,246,.96);border:0;border-bottom:1px solid var(--a-line);border-radius:0;box-shadow:none;overflow:visible}
+html body .app .tabs2::before{content:"Caravans";position:absolute;left:max(24px,calc((100vw - 1080px)/2));font:800 20px/1 "BF Head",system-ui,sans-serif;letter-spacing:-.025em;color:var(--a-ink)}
+html body .app .tabs2 button{display:flex;flex-direction:row;align-items:center;gap:7px;padding:9px 14px;font-size:14px;border-radius:10px}
+html body .app .tabs2 button svg{width:18px;height:18px}
+html body .app .tabs2 button:hover{background:var(--a-bg)}
+html body .app .tabs2 button[aria-selected="true"]{background:#E5E1DC;color:var(--a-ink)}
+html body .app .wrap>section{max-width:none!important}
+html body .app section[data-av="today"]:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;align-items:start}
+html body .app section[data-av="today"]>.hero{grid-column:1/-1}
+html body .app .hero .eyebrow:not(#bfBack){display:none}
+html body .app .fab{bottom:24px;right:max(24px,calc(50% - 540px))}}
+html body .app label.tick{border-right:0!important}
+html body .app .btn:not(.sec):not(.ghost){background:#C7362B!important;border-color:#C7362B!important;color:#fff!important}
+html body .app .fab{background:#C7362B!important;color:#fff!important}
+</style></head><body><title>Caravan Finder</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="description" content="Is it a bargain? Paste or screenshot any listing for a fair price, an opening offer and a walk-away price."><link rel="stylesheet" href="web.css">
 <meta name="claude:viewport-fit-sides" content="cover">
 
 <style>

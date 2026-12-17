@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en-AU" data-bf-noscramble>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2B2522">
+<title>Profit tools · Bargain Finder</title>
+<meta name="description" content="Paste any Marketplace, Gumtree, carsales or eBay listing and see the fair price, the offer to make and the walk-away price in seconds. Flip Pro shows profit % after every cost.">
+<meta property="og:title" content="Bargain Finder: never overpay again">
+<meta property="og:description" content="The fair price of any listing in seconds. Profit % after every cost for flippers. Free, offline, nothing uploaded.">
+<meta property="og:image" content="https://zeus4127.github.io/bargain-finder/media/hero-rzr.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preload" as="image" href="media/ute-ranger.webp">
+<link rel="preload" as="font" type="font/woff2" href="fonts/bricolage-grotesque-normal-400-800.woff2" crossorigin>
+<script>/* installed on a phone's home screen: skip the front page, open the checker */
+try { if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) location.replace("app.html"); } catch (e) {}</script>
+<link rel="stylesheet" href="look-c.css">
+<style>
+/* LOOK C layout for the home page (shared look in look-c.css) */
+.hero{padding:0;min-height:0;color:var(--c-ink);display:block;overflow:visible;isolation:auto}
+.hero::before{display:none}
+.hhead{display:flex;flex-direction:column}
+.hgrid{display:grid;grid-template-columns:1.12fr 1fr;gap:20px;margin-top:20px;align-items:stretch}
+.hgrid>*{min-width:0}
+.pic{min-height:clamp(400px,calc(100svh - 300px),560px)}
+#heroH{font-size:clamp(2.2rem,3.8vw,3.9rem)}
+.pic{position:relative;margin:0;overflow:hidden;background:var(--c-deep)}
+.pic img{width:100%;height:100%;object-fit:cover;animation:kb 24s ease-in-out infinite alternate;transition:opacity .45s}
+.pic img.swap{opacity:0}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1) translate(-1.5%,-1%)}}
+.pic .lbl{position:absolute;top:16px;left:16px;right:16px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pic .lbl b,.pic .lbl span{background:var(--c-sf);border-radius:999px;padding:8px 14px;font:700 .9rem/1.1 var(--c-b)}
+.pic .lbl b{background:var(--c-ink);color:#fff}
+.demo{background:var(--c-sf);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 44px -24px rgba(43,37,34,.28);color:var(--c-ink)}
+.demo .dh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0}
+.demo .dh b{font:800 1.15rem/1 var(--c-h)}
+.demo .live{display:inline-flex;align-items:center;gap:7px;font:500 .7rem/1 var(--c-m);letter-spacing:.08em;text-transform:uppercase;color:var(--c-ok)}
+.demo .live i{width:8px;height:8px;border-radius:50%;background:var(--c-ok);box-shadow:0 0 0 4px var(--c-ok-s)}
+.pbox{display:flex;gap:8px;align-items:stretch}
+.pbox textarea{flex:1;min-width:0;height:58px;min-height:58px;resize:none;border:1.5px solid var(--c-line);border-radius:14px;background:#fff;padding:15px 14px;font:500 .98rem/1.3 var(--c-b);color:var(--c-ink)}
+.pbox textarea:focus{outline:none;border-color:var(--c-smoke);height:96px}
+.pbox .go{border-radius:14px}
+.tries{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0}
+.tries span{font:500 .72rem/1 var(--c-m);letter-spacing:.1em;text-transform:uppercase;color:var(--c-mut);margin-right:2px}
+.tries button{border:1.5px solid var(--c-line);background:transparent;border-radius:999px;padding:.42rem .8rem;font:600 .84rem/1 var(--c-b);cursor:pointer;color:var(--c-deep)}
+.tries button:hover,.tries button[aria-pressed="true"]{border-color:var(--c-deep);background:var(--c-deep);color:#fff}
+.res{margin:0;border-top:1px solid var(--c-line);padding-top:14px;display:flex;flex-direction:column;gap:12px}
+.skel{display:flex;gap:.6rem;align-items:center;color:var(--c-mut)}
+.ask{font:600 .92rem/1.3 var(--c-b);color:var(--c-mut)}
+.fairline{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.fairline b{font:800 clamp(2.6rem,4.4vw,4rem)/1 var(--c-h);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.fairline span{font:700 1.15rem/1 var(--c-b);color:var(--c-mut)}
+.gauge{position:relative;height:14px;border-radius:999px;background:linear-gradient(90deg,var(--c-ok) 0 37.5%,#C9B79C 37.5% 62.5%,var(--c-stop) 62.5%)}
+.gauge i{position:absolute;top:-8px;width:5px;height:30px;margin-left:-2.5px;background:var(--c-ink);border-radius:3px;box-shadow:0 0 0 2px var(--c-sf);transition:left .5s}
+.glab{display:flex;justify-content:space-between;font:500 .7rem/1 var(--c-m);letter-spacing:.1em;color:var(--c-mut)}
+.vbar{border-radius:14px;padding:13px 15px;font:700 1rem/1.35 var(--c-b);display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.vbar small{font:500 .7rem/1.2 var(--c-m);letter-spacing:.06em;text-transform:uppercase;opacity:.8;white-space:nowrap}
+.vbar.v-good{background:var(--c-ok-s);color:var(--c-ok)}.vbar.v-fair{background:var(--c-amb-s);color:var(--c-amb)}.vbar.v-bad{background:var(--c-stop-s);color:var(--c-stop)}.vbar.v-info{background:var(--c-soft);color:var(--c-deep)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nums div{background:var(--c-bg);border-radius:12px;padding:10px 12px}
+.nums span{display:block;font:500 .66rem/1.2 var(--c-m);letter-spacing:.09em;text-transform:uppercase;color:var(--c-mut)}
+.nums b{font:800 1.35rem/1.2 var(--c-h);font-variant-numeric:tabular-nums}
+.why{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:.93rem;color:var(--c-deep)}
+.why li{display:grid;grid-template-columns:auto 1fr;gap:9px}.why li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c-ok);margin-top:.5em}
+.why li.warn::before{background:#C99A3A}.why li.bad::before{background:var(--c-stop)}
+.res .more{font-weight:700;color:var(--c-sig);text-decoration:none;font-size:.95rem;margin-top:auto}
+.spin{width:18px;height:18px;border:3px solid rgba(0,0,0,.12);border-top-color:var(--c-sig);border-radius:50%;animation:sp .7s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
+.rowhead{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-bottom:18px}
+.proof{display:grid;grid-template-columns:repeat(5,118px);gap:6px;background:transparent;color:var(--c-ink);padding:0}
+.proof div{background:var(--c-sf);border-radius:14px;padding:10px 14px}
+.proof b{display:block;font:800 1.45rem/1 var(--c-h);letter-spacing:-.02em}.proof small{font:500 .64rem/1.3 var(--c-m);letter-spacing:.08em;text-transform:uppercase;color:var(--c-mut)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(220px,22vw,290px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.rail a{scroll-snap-align:start;position:relative;display:block;border-radius:20px;overflow:hidden;aspect-ratio:16/11;text-decoration:none;color:#fff;background:var(--c-deep)}
+.rail img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.rail a:hover img{transform:scale(1.05)}
+.rail span{position:absolute;inset:auto 0 0 0;padding:40px 16px 15px;background:linear-gradient(180deg,transparent,rgba(27,25,23,.86))}
+.rail b{display:block;font:700 1.05rem/1.2 var(--c-h)}.rail small{display:block;font-size:.82rem;opacity:.85;margin-top:3px;line-height:1.35}
+#tools .tabs{margin:0}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin:0}
+.panel{background:var(--c-sf);border:0;border-radius:24px;padding:clamp(1.2rem,2.4vw,1.9rem);box-shadow:0 18px 44px -24px rgba(43,37,34,.28)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.2rem}.seg button{border:1.5px solid var(--c-line);background:transparent;border-radius:999px;padding:.55rem .95rem;font:700 .9rem/1 var(--c-b);cursor:pointer;color:var(--c-deep)}
+.seg button[aria-pressed="true"]{background:var(--c-deep);border-color:var(--c-deep);color:#fff}
+.field{margin-bottom:.8rem}.field label{display:flex;justify-content:space-between;font:700 .98rem/1.2 var(--c-b);margin-bottom:.5rem}.field output{font:800 1.05rem/1 var(--c-h);font-variant-numeric:tabular-nums;color:var(--c-sig)}
+input[type=range]{width:100%;accent-color:var(--c-sig);height:28px}
+.tog{display:flex;gap:.6rem;align-items:center;font-weight:600}.tog input{width:20px;height:20px;accent-color:var(--c-sig)}
+.out .big{font:800 clamp(3.6rem,7vw,5.4rem)/.9 var(--c-h);letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-top:.5rem}.out .big.neg{color:var(--c-stop)}
+.out .tag{display:inline-flex;align-items:center;gap:.4rem;margin-top:.8rem;border-radius:999px;padding:.5rem .9rem;font:800 .9rem/1 var(--c-b);background:var(--c-soft)}.out .tag.buy{background:var(--c-ok-s);color:var(--c-ok)}
+.out table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.95rem}.out td{padding:.45rem 0;border-bottom:1px solid var(--c-line)}.out td+td{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}.out tr.t td{border:0;font-weight:800;font-size:1.05rem}
+.fine{font-size:.82rem;color:var(--c-mut);margin-top:.9rem}
+.split{display:flex;height:16px;border-radius:999px;overflow:hidden;margin:1.1rem 0 .5rem;background:var(--c-soft)}.split div{height:100%;transition:width .3s}
+.splitkey{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.85rem;color:var(--c-mut)}.splitkey i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.35rem}
+.chart{width:100%;height:auto;display:block}.chart .ax{font:500 12px var(--c-b);fill:#63615F}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:.9rem 0 0;font-weight:600;font-size:.95rem}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:.45rem;vertical-align:-1px}
+.dep .seg{margin-bottom:.9rem}.depPick{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.depPick button{border:1.5px solid var(--c-line);background:transparent;border-radius:999px;padding:.45rem .8rem .45rem .55rem;font:600 .86rem/1 var(--c-b);cursor:pointer;color:var(--c-deep);display:inline-flex;align-items:center;gap:.45rem}
+.depPick button i{width:12px;height:12px;border-radius:50%;border:2px solid #BDB6AE;flex:none}
+.depPick button[aria-pressed="true"]{border-color:var(--c-ink);color:var(--c-ink)}.depPick button[aria-pressed="true"] i{border-color:transparent}
+.depBar{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.depOwn{display:flex;gap:.4rem;flex:1 1 22rem;max-width:30rem}.depOwn input{flex:1;min-width:0;border:1.5px solid var(--c-line);border-radius:11px;padding:.6rem .9rem;font:500 .92rem/1 var(--c-b);background:#fff}
+.depYrs{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-weight:700;font-size:.92rem}
+.depYrs select{margin-left:.3rem;border:1.5px solid var(--c-line);border-radius:10px;padding:.4rem .5rem;font:600 .92rem/1 var(--c-b);background:#fff;color:var(--c-ink)}
+.seg.mini{margin:0!important}.seg.mini button{padding:.42rem .75rem;font-size:.82rem}
+.depChart{position:relative}
+.depTip{position:absolute;top:0;pointer-events:none;background:var(--c-ink);color:#fff;border-radius:12px;padding:.6rem .75rem;font-size:.84rem;line-height:1.45;min-width:11rem;transform:translateX(-50%)}
+.depTip b{display:block;font-size:.9rem;margin-bottom:.2rem}.depTip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:.4rem}
+.keep{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.6rem;margin-top:1.2rem}
+.keep>div{background:var(--c-bg);border-radius:14px;padding:.8rem .9rem}.keep small{display:block;font-weight:600;color:var(--c-mut);font-size:.8rem}.keep b{font:800 1.5rem/1.1 var(--c-h)}
+.keep .bar{height:6px;border-radius:9px;background:var(--c-line);margin-top:.5rem;overflow:hidden}.keep .bar span{display:block;height:100%;border-radius:9px}
+.rank{display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}
+.rank .phone{justify-self:center;width:min(270px,100%);border-radius:30px;overflow:hidden;box-shadow:0 0 0 8px var(--c-deep),0 30px 60px -20px rgba(43,37,34,.5);aspect-ratio:9/15}
+.rank .phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+.mini4{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini4 li{background:var(--c-bg);border-radius:14px;padding:12px 14px;font-weight:600;font-size:.93rem;display:flex;gap:10px;align-items:flex-start}
+.mini4 b{flex:none;width:26px;height:26px;border-radius:8px;background:var(--c-sig);color:#fff;display:grid;place-items:center;font:800 .85rem/1 var(--c-h)}
+.vcta{position:relative;border-radius:24px;overflow:hidden;min-height:0;display:flex;align-items:flex-end;color:#fff}
+.vcta>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.vcta::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(43,37,34,.88),rgba(43,37,34,.35) 70%,rgba(43,37,34,.1))}
+.vcta .in{position:relative;z-index:1;padding:22px 28px;width:100%;display:grid;grid-template-columns:1fr auto;gap:6px 24px;align-items:center}
+.vcta .in .kick{grid-column:1/-1}.vcta .in h2{grid-column:1}.vcta .in p{grid-column:1;margin:0}.vcta .in .cta{grid-column:2;grid-row:2/4;margin:0}
+@media (max-width:900px){.vcta .in{grid-template-columns:1fr}.vcta .in .cta{grid-column:1;grid-row:auto;margin-top:10px}}
+.vcta p{margin-top:.7rem;font-size:1.08rem;opacity:.92}.vcta .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:1.3rem}
+.vcta .stock{z-index:2}
+.out .mean{font-size:.88rem;color:var(--c-mut);margin-top:.35rem}
+.blk{margin-top:clamp(32px,3.4vw,44px)}
+@media (max-width:1180px){.hgrid{grid-template-columns:.8fr 1.2fr}.nums b{font-size:1.15rem}}
+@media (max-width:900px){
+  .hgrid{grid-template-columns:1fr;height:auto}
+  .pic{height:230px}
+  .calc,.rank{grid-template-columns:1fr}
+  .rank .phone{display:none}
+  .rowhead{align-items:flex-start}
+  #tools .tabs{width:100%;overflow-x:auto;flex-wrap:nowrap}#tools .tabs button{white-space:nowrap;padding:.7rem .85rem;font-size:.88rem}
+}
+@media (max-width:600px){
+  .tries,.seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tries::-webkit-scrollbar,.seg::-webkit-scrollbar{display:none}
+  .tries button,.seg button{min-height:44px;white-space:nowrap;flex:none}
+  .tries span{flex:none}
+  .proof{grid-template-columns:repeat(3,1fr)}
+  #tools .tabs button{min-height:44px}
+  .pg{padding-top:16px}.blk{margin-top:34px}
+  .why,.calc .plead,.out .fine,.splitkey{display:none}
+  .rail a{aspect-ratio:4/3.1}
+  .panel{padding:16px}.field{margin-bottom:.6rem}.seg{margin-bottom:.8rem}
+  .out .big{font-size:3rem}
+  .vcta .cta a:nth-child(3){display:none}
+  .demo .dh .live{font-size:.62rem}
+  .res .more{font-size:.9rem}
+  .ph1{font-size:2.35rem}
+  .pic{height:190px}
+  .pic .lbl span{display:none}
+  .demo{padding:16px}
+  .pbox{flex-direction:column}.pbox textarea{height:78px}.pbox .go{padding:.85rem}
+  .fairline b{font-size:2.5rem}
+  .nums b{font-size:1.08rem}
+  .proof{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.proof div{min-width:0;padding:8px 10px}.proof b{font-size:1.15rem}.proof div:nth-child(n+4){display:none}
+  .rail{grid-auto-columns:62vw}
+  .mini4{grid-template-columns:1fr}
+  .vcta{min-height:0}.vcta .in{padding:24px}
+}
+/* Round 3 */
+.rank .phone{display:none!important}.rank{grid-template-columns:1fr!important}
+.chart{max-height:400px}
+#tools>.rowhead{margin-bottom:0}
+.calc>*,.rank>*{min-width:0}
+@media (min-width:1000px){#tools [role=tabpanel][hidden]{display:block!important}#tools [role=tabpanel]+[role=tabpanel]{margin-top:28px}#tools .tabs{display:none}}
+.tries button{border:0;border-bottom:2px solid var(--c-line);border-radius:0;padding:.5rem .15rem;margin-right:.5rem;background:transparent}
+.tries button:hover,.tries button[aria-pressed="true"]{background:transparent;color:var(--c-sig);border-bottom-color:var(--c-sig)}
+.nums div{border-radius:4px}
+#what .rowhead{display:block}
+.proof{grid-template-columns:repeat(5,1fr);gap:0;margin-top:22px;border-top:2px solid var(--c-ink)}
+.proof div{background:transparent;border-radius:0;padding:14px 18px 4px;border-left:1px solid var(--c-line)}
+.proof div:first-child{border-left:0;padding-left:0}
+.proof b{font-size:2rem}.proof small{font-size:.7rem}
+.rail{margin-top:22px}
+.seg button{border-radius:5px}.depPick button{border-radius:5px}
+.keep>div,.mini4 li{border-radius:5px}
+@media (max-width:900px){.pic{min-height:0!important;height:170px}}
+@media (max-width:600px){
+  .pic{height:150px}
+  .pic .lbl span{display:inline-block;font-size:.74rem;padding:6px 10px}
+  .pic .lbl b{font-size:.78rem;padding:6px 10px}
+  .proof div{padding:10px 10px 2px}.proof b{font-size:1.3rem}
+  .tries button{min-height:44px}
+}
+</style>
+
+</head>
+<body class="has-sb">
+<div class="mb"><a class="br" href="index.html"><img src="icons/icon-192.png" alt="">Bargain<i>/</i>Finder</a><a class="cbtn sig sm" href="index.html#demo">Check</a><button class="mm" type="button" aria-label="Open the menu" onclick="document.documentElement.classList.toggle('sheet-open')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+<aside class="sb" aria-label="Main menu" onclick="if(event.target===this)document.documentElement.classList.remove('sheet-open')"><a class="br" href="index.html"><img src="icons/icon-192.png" alt="">Bargain<i>/</i>Finder</a>
+<nav aria-label="Pages"><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Check a listing</a><a href="deals.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Deals board</a><a href="tools.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2"/></svg>Profit tools</a><a href="flippro.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Flip Pro</a><a href="caravan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="15" height="10" rx="2"/><path d="M17 13h5M6 16v2M13 16v2"/><path d="M6 10h4"/></svg>Caravans</a><a href="how.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>How it works</a><span class="sbsep">Your checks</span><a href="app.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Open the checker app</a></nav>
+<div class="sbfoot"><a class="cbtn sig" href="BargainFinder.apk" download>Get the Android app</a><small>Free · no sign-up · works offline · nothing you paste leaves your device</small></div></aside>
+<main id="top" class="pg">
+<!-- FIRST SCREEN: the real checker, with a real example worked out by the engine on this device -->
+<section class="tl-head" aria-labelledby="toolsTop">
+  <p class="kick">Profit tools</p>
+  <h1 class="ph1" id="toolsTop">Do the maths before you buy.</h1>
+  <p class="plead">Three tools that use the same engine as the checker, right here on your device: profit after every cost, how fast things lose value, and a ranked list of what's under market.</p>
+</section>
+<section class="blk" id="tools" style="margin-top:22px" aria-labelledby="toolsH">
+  <div class="rowhead"><div><h2 class="ph2" id="toolsH" style="position:absolute;left:-9999px">The tools</h2></div>
+    <div class="tabs" role="tablist" aria-label="Tools"><button role="tab" id="tab-profit" aria-controls="profit" aria-selected="true">Profit after every cost</button><button role="tab" id="tab-dep" aria-controls="depS" aria-selected="false">How fast they lose value</button><button role="tab" id="tab-rank" aria-controls="rankS" aria-selected="false">Under market finder</button></div></div>
+
+  <div id="profit" role="tabpanel" aria-labelledby="tab-profit">
+  <div class="calc">
+    <div class="panel" id="calcIn">
+      <p class="plead" style="margin:0 0 1.1rem">Move the sliders. Same engine as the app: selling fees, QLD duty and transfer, safety and gas certificates, travel or towing it home, and repairs.</p>
+      <div class="seg" role="group" aria-label="What is it?"><button type="button" data-cat="car" aria-pressed="true">Ute or car</button><button type="button" data-cat="caravan" aria-pressed="false">Caravan</button><button type="button" data-cat="trailer" aria-pressed="false">Trailer</button><button type="button" data-cat="boat" aria-pressed="false">Boat</button><button type="button" data-cat="bike" aria-pressed="false">Motorbike</button></div>
+      <div class="field"><label for="cBuy">You pay <output id="oBuy">$14,500</output></label><input type="range" id="cBuy" min="500" max="60000" step="250" value="14500"></div>
+      <div class="field"><label for="cSell">These sell for <output id="oSell">$24,000</output></label><input type="range" id="cSell" min="500" max="80000" step="250" value="24000"></div>
+      <div class="field"><label for="cKm">Distance to pick it up <output id="oKm">60 km</output></label><input type="range" id="cKm" min="0" max="1500" step="10" value="60"></div>
+      <label class="tog"><input type="checkbox" id="cWork"> It needs work (15% set aside for repairs)</label>
+    </div>
+    <div class="panel out" aria-live="polite">
+      <p class="kick" style="color:var(--c-mut)">Profit after every cost</p>
+      <div class="big" id="cRoi">54%</div><p class="mean">profit on everything you put in: the price plus every cost below</p>
+      <div class="tag" id="cTag">BUY: 40% under market</div>
+      <div class="split" id="cSplit" aria-hidden="true"></div><div class="splitkey" id="cKey"></div><table id="cTab"></table>
+      <p class="fine">Sale price allows for 3% haggling. QLD costs, checked 14 Nov 2026. In the app you set your own fees and costs.</p>
+    </div>
+  </div></div>
+
+  <div id="depS" role="tabpanel" aria-labelledby="tab-dep" hidden>
+  <div class="panel dep">
+    <p class="plead" style="margin:0 0 1rem">Pick what you're looking at and the years you care about. Each line is what Bargain Finder says a typical one is worth, worked out right here by the same engine as the app.</p>
+    <div class="seg" role="group" aria-label="What kind of vehicle?" id="depType"></div>
+    <div class="depPick" id="depPick" role="group" aria-label="Models to compare (up to 5)"></div>
+    <div class="depBar">
+      <form id="depOwn" class="depOwn" autocomplete="off"><input id="depOwnT" placeholder="Or type any make and model, e.g. Toyota Prado GXL" aria-label="Add your own make and model"><button class="cbtn ink sm" type="submit">Add</button></form>
+      <div class="depYrs"><label>From <select id="depFrom" aria-label="From year"></select></label><label>to <select id="depTo" aria-label="To year"></select></label>
+        <div class="seg mini" role="group" aria-label="Show as"><button type="button" data-view="dollars" aria-pressed="true">$ value</button><button type="button" data-view="pct" aria-pressed="false">% kept</button></div></div>
+    </div>
+    <div class="depChart"><svg id="depSvg" viewBox="0 0 760 340" role="img" aria-label="How fast they lose value" class="chart"></svg><div class="depTip" id="depTip" hidden></div></div>
+    <div class="legend" id="depLeg"></div>
+    <div class="keep" id="depKeep"></div>
+    <p class="fine" id="depNote">Loading the engine…</p>
+  </div></div>
+
+  <div id="rankS" role="tabpanel" aria-labelledby="tab-rank" hidden>
+  <div class="panel rank">
+    <div><h3 class="ph2" style="font-size:clamp(1.6rem,2.4vw,2.3rem)">Fifty listings in. The best three out.</h3>
+      <p class="plead">Paste your saved-search alerts, or share a whole list to the app. Every listing is ranked by real profit % after all costs, with road distances from home and price drops flagged.</p>
+      <ol class="mini4"><li><b>1</b>Paste the ad, or share it to the app</li><li><b>2</b>It reads make, model, year, km and warning words</li><li><b>3</b>It values it from the price guide and 1,628 auction results</li><li><b>4</b>You get the fair price, the offer and the walk-away line</li></ol>
+      <p style="margin-top:1.2rem;display:flex;gap:.6rem;flex-wrap:wrap"><a class="cbtn ink" href="deals.html">Open the Deals board</a><a class="cbtn line" href="flippro.html#rank">Rank in Flip Pro</a></p></div>
+    <div class="phone"><img src="media/app-ranked.webp" alt="Flip Pro's Ranked tab listing deals by profit %" loading="lazy"></div>
+  </div></div>
+</section>
+
+<span id="get-app"></span>
+</main>
+
+<footer class="cfoot"><div class="in">
+<div><b style="font:800 1.3rem/1 var(--c-h)">Bargain<span style="color:#E5604F">/</span>Finder</b><p style="max-width:40ch;font-size:.93rem">It's already listed. Find it first. Free on the web and on Android: no account, no ads, no catch.</p><p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><a class="cbtn sig sm" href="app.html" style="display:inline-flex;padding:.7rem 1rem;color:#fff">Start checking listings</a><a class="cbtn lite sm" href="BargainFinder.apk" download style="display:inline-flex;padding:.7rem 1rem;color:#fff">Get the Android app</a></p></div>
+<div><b>Product</b><a href="index.html#demo">Check a listing</a><a href="app.html">The checker app</a><a href="flippro.html">Flip Pro</a><a href="flippro.html#rank">Under market finder</a><a href="BargainFinder.apk" download>Get the app</a></div>
+<div><b>About</b><a href="how.html">How it works</a><a href="how.html#trust">Why trust it</a><a href="how.html#expert">Under the hood</a><a href="how.html#faq">FAQ</a><a href="deals.html">Deals board</a><a href="privacy.html">Privacy</a></div>
+<div class="bot"><span>© 2026 Bargain Finder · Queensland, Australia</span><span>Photos: Pexels</span></div></div></footer>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var money = function (n) { return (n < 0 ? "-$" : "$") + Math.abs(Math.round(n)).toLocaleString("en-AU"); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+
+  /* reveal on scroll, count-up numbers, play videos only when on screen */
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.12 });
+    // anything already on screen shows at once; only things further down fade in, and quickly
+    [].forEach.call(document.querySelectorAll(".reveal:not(.in)"), function (el) { if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in"); else io.observe(el); });
+    var co = new IntersectionObserver(function (es) { es.forEach(function (e) {
+      if (!e.isIntersecting) return; co.unobserve(e.target); var end = +e.target.dataset.count, t0 = performance.now();
+      if (still) return; (function step(t) { var k = Math.min(1, (t - t0) / 1200); e.target.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))).toLocaleString("en-AU"); if (k < 1) requestAnimationFrame(step); })(t0);
+    }); }, { threshold: 0.6 });
+    // the real numbers are printed in the HTML and never count up: a half-way number is a wrong number
+    var vo = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting && !still) { if (v.preload === "none") v.preload = "auto"; v.play().catch(function () {}); } else v.pause(); }); }, { threshold: 0.1 });
+    [].forEach.call(document.querySelectorAll("video"), function (v) { if (still) { v.removeAttribute("autoplay"); v.pause(); } vo.observe(v); });
+  } else { [].forEach.call(document.querySelectorAll(".reveal"), function (el) { el.classList.add("in"); }); }
+
+  /* load the app's own code on demand (it runs here, on this device) */
+  var loads = {};
+  function load(srcs) { var key = srcs.join(); if (loads[key]) return loads[key];
+    return (loads[key] = srcs.reduce(function (p, s) { return p.then(function () { return new Promise(function (ok, bad) { var e = document.createElement("script"); e.src = s; e.onload = ok; e.onerror = bad; document.head.appendChild(e); }); }); }, Promise.resolve())); }
+  var ENGINE = ["guide.js", "sales.js", "engine.js"], FLIP = ["flippro.js", "undermarket.js"];
+
+  /* PROFIT CALCULATOR: Flip Pro's own maths (flippro.js + undermarket.js) */
+  var cat = "car";
+  [].forEach.call(document.querySelectorAll("[data-cat]"), function (b) { b.onclick = function () {
+    cat = b.dataset.cat; [].forEach.call(document.querySelectorAll("[data-cat]"), function (o) { o.setAttribute("aria-pressed", o === b); });
+    var d = { car: [14500, 24000], caravan: [17000, 27000], trailer: [750, 1450], boat: [6500, 11000], bike: [3800, 6200] }[cat];
+    $("cBuy").value = d[0]; $("cSell").value = d[1]; calc(); }; });
+  ["cBuy", "cSell", "cKm", "cWork"].forEach(function (id) { $(id).addEventListener("input", calc); });
+  function calc() {
+    var buy = +$("cBuy").value, sell = +$("cSell").value, km = +$("cKm").value, work = $("cWork").checked;
+    $("oBuy").textContent = money(buy); $("oSell").textContent = money(sell); $("oKm").textContent = km + " km";
+    if (!window.FP || !window.UM) { load(FLIP).then(calc).catch(function () {}); return; }
+    var o = FP.DEFAULTS, x = { title: work ? "needs work" : "", text: "", distKm: km, loc: "" };
+    var est = UM.estimateCosts(x, cat, sell, {}), gov = FP.govtCosts(cat, buy, o, x), sale = sell * (1 - o.haggle / 100);
+    var fees = FP.PLATFORMS.map(function (p) { return FP.sellFee(p[0], cat, sale, o); }).filter(function (f) { return f != null; }), fee = Math.min.apply(null, fees.concat([0]));
+    var rows = [["You pay", buy], ["Travel" + (cat === "car" || cat === "bike" ? "" : " and towing"), est.travel]].concat(est.parts ? [["Repairs set aside", est.parts]] : []).concat(gov.map(function (g) { return [g.name, g.n]; }));
+    var costs = rows.slice(1).reduce(function (a, r) { return a + r[1]; }, 0), profit = sale - buy - costs - fee, roi = profit / (buy + costs), under = 1 - buy / sell;
+    var big = $("cRoi"); big.textContent = (roi < 0 ? "-" : "") + Math.round(Math.abs(roi) * 100) + "%"; big.classList.toggle("neg", profit < 0);
+    var star = under >= 0.3 && profit >= o.minProfit, tag = $("cTag");
+    tag.className = "tag" + (star ? " buy" : ""); tag.textContent = star ? "BUY: " + Math.round(under * 100) + "% under market" : profit < o.minProfit ? (profit > 0 ? "Only " + money(profit) + ": not worth the effort" : "You'd lose money") : Math.round(under * 100) + "% under market";
+    var parts = [["Buy", buy, "#2B2522"], ["Costs and fees", costs + fee, "#C99A3A"], ["Profit", Math.max(0, profit), "#2F6B3A"]], tot = parts.reduce(function (a, q) { return a + q[1]; }, 0) || 1;
+    $("cSplit").innerHTML = parts.map(function (q) { return '<div style="width:' + (q[1] / tot * 100).toFixed(1) + '%;background:' + q[2] + '" title="' + q[0] + ': ' + money(q[1]) + '"></div>'; }).join("");
+    $("cKey").innerHTML = parts.map(function (q) { return '<span><i style="background:' + q[2] + '"></i>' + q[0] + " " + money(q[1]) + "</span>"; }).join("");
+    $("cTab").innerHTML = rows.map(function (r) { return "<tr><td>" + esc(r[0]) + "</td><td>" + money(r[1]) + "</td></tr>"; }).join("") +
+      (fee ? "<tr><td>Selling fee</td><td>" + money(fee) + "</td></tr>" : "") + "<tr><td>Likely sale price</td><td>" + money(sale) + '</td></tr><tr class="t"><td>Net profit</td><td>' + money(profit) + "</td></tr>";
+  }
+  var calcSeen = new ("IntersectionObserver" in window ? IntersectionObserver : function () { this.observe = function () { calc(); }; })(function (es) { if (es[0].isIntersecting) { calc(); calcSeen.disconnect(); } }, { rootMargin: "300px" });
+  calcSeen.observe($("profit"));
+
+  /* VALUE CHART: every point is the real engine valuing a typical ad for that year, on this device */
+  var DEP_TYPES = [
+    ["ute", "Utes and 4WDs", [["Toyota Hilux SR5", "Toyota Hilux SR5 dual cab 4x4 auto"], ["Ford Ranger XLT", "Ford Ranger XLT dual cab"], ["Isuzu D-Max LS-U", "Isuzu D-Max LS-U"], ["Mitsubishi Triton GLS", "Mitsubishi Triton GLS"], ["Mazda BT-50 XT", "Mazda BT-50 XT"], ["VW Amarok V6", "Volkswagen Amarok V6", 2017], ["Toyota Prado GXL", "Toyota Prado GXL"], ["LandCruiser 200 GXL", "Toyota Landcruiser 200 Series GXL", 2008, 2021], ["Nissan Patrol Ti", "Nissan Patrol Ti"]]],
+    ["car", "Cars", [["Toyota Corolla Ascent", "Toyota Corolla Ascent"], ["Hyundai i30 Active", "Hyundai i30 Active"], ["Mazda CX-5 Maxx", "Mazda CX-5 Maxx", 2012], ["Toyota RAV4 GX", "Toyota RAV4 GX"], ["Tesla Model 3", "Tesla Model 3", 2019], ["Ford Mustang GT", "Ford Mustang GT", 2016], ["Ford Falcon XR6", "Ford Falcon XR6", 2002, 2016], ["Holden Commodore SS", "Holden Commodore SS", 2006, 2017]]],
+    ["sxs", "Side-by-sides and quads", [["Polaris RZR XP 1000", "Polaris RZR XP 1000", 2014], ["Can-Am Maverick X3", "Can-Am Maverick X3", 2017], ["Polaris Sportsman 570", "Polaris Sportsman 570 quad", 2014], ["Can-Am Outlander 650", "Can-Am Outlander 650 quad"]]],
+    ["bike", "Motorbikes", [["Honda CRF250L", "Honda CRF250L", 2013], ["Yamaha YZ250F", "Yamaha YZ250F"], ["KTM 300 EXC", "KTM 300 EXC"], ["Suzuki DR650", "Suzuki DR650"], ["Kawasaki Ninja 650", "Kawasaki Ninja 650", 2017], ["Harley Street Glide", "Harley-Davidson Street Glide"]]],
+    ["water", "Jet skis and boats", [["Yamaha WaveRunner VX", "Yamaha WaveRunner VX jet ski"], ["Sea-Doo GTI 130", "Sea-Doo GTI 130 jet ski", 2011], ["Quintrex 420 tinnie", "Quintrex 420 tinnie boat 30hp"]]],
+    ["tow", "Campers and trailers", [["Jayco Swan camper", "Jayco Swan camper trailer"], ["Box trailer 7x5 tandem", "Box trailer 7x5 tandem"]]]
+  ];
+  var DEP_COL = ["#C7362B", "#2B2522", "#2F6B3A", "#C99A3A", "#7D8F99"], NOW = new Date().getFullYear();
+  var dep = { type: 0, on: [0, 1, 2], own: [], from: NOW - 15, to: NOW - 1, view: "dollars", cache: {} };
+  function depVal(text, yr, isCar) {   // the engine's fair price for a typical one from that year
+    var key = text + "|" + yr; if (key in dep.cache) return dep.cache[key];
+    var r = null;
+    try { var x = BF.parse(yr + " " + text + "\n$1" + (isCar ? "\n" + Math.max(5000, (NOW - yr) * 15000) + " km" : "") + "\nListed today in Toowoomba, QLD"), v = BF.value(x, []);
+      if (v && v.fair > 0) r = { v: v.fair, low: v.conf === "low" }; } catch (e) {}
+    return (dep.cache[key] = r);
+  }
+  function depSeries() {
+    var t = DEP_TYPES[dep.type], list = dep.on.map(function (i) { return t[2][i]; }).concat(dep.own), isCar = t[0] === "ute" || t[0] === "car";
+    return list.slice(0, 5).map(function (m, k) {
+      var pts = [];
+      for (var y = dep.from; y <= dep.to; y++) { if ((m[2] && y < m[2]) || (m[3] && y > m[3])) continue; var p = depVal(m[1], y, isCar || m.own); if (p) pts.push({ y: y, v: p.v, low: p.low }); }
+      return { name: m[0], col: DEP_COL[k], pts: pts };
+    });
+  }
+  function depDraw() {
+    // draw at the real on-screen width, so the labels stay readable on a phone instead of shrinking
+    var S = depSeries(), svg = $("depSvg"), W = Math.round(Math.max(300, Math.min(760, svg.parentNode.clientWidth || 760))), H = W < 520 ? 290 : 340, L = W < 520 ? 48 : 66, R = 14, T = 16, B = 46;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var shown = S.filter(function (s) { return s.pts.length; });
+    var newest = function (s) { return s.pts[s.pts.length - 1].v; };
+    var val = function (s, p) { return dep.view === "pct" ? p.v / newest(s) * 100 : p.v; };
+    var max = Math.max.apply(null, [1].concat([].concat.apply([], shown.map(function (s) { return s.pts.map(function (p) { return val(s, p); }); }))));
+    var step = dep.view === "pct" ? 25 : [1000, 2000, 5000, 10000, 20000, 25000].filter(function (st) { return max / st <= 7; })[0] || 50000;
+    var top = Math.ceil(max / step) * step, yrs = dep.to - dep.from || 1;
+    var X = function (y) { return L + (y - dep.from) / yrs * (W - L - R); }, Y = function (v) { return T + (1 - v / top) * (H - T - B); };
+    var lab = function (v) { return dep.view === "pct" ? Math.round(v) + "%" : v >= 1000 ? "$" + (v / 1000) + "k" : "$" + v; };
+    var g = "";
+    for (var v = 0; v <= top; v += step) g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#DDD8D2"/><text x="' + (L - 10) + '" y="' + (Y(v) + 4) + '" text-anchor="end" class="ax">' + lab(v) + "</text>";
+    var every = Math.max(1, Math.ceil(yrs * 46 / (W - L - R)));   // about one year label per 46px
+    for (var y = dep.from; y <= dep.to; y++) if ((dep.to - y) % every === 0) g += '<text x="' + X(y) + '" y="' + (H - B + 20) + '" text-anchor="middle" class="ax">' + y + "</text>";
+    g += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 6) + '" text-anchor="middle" class="ax">' + (W < 520 ? "Year made (cars ~15,000 km/yr)" : "Year it was made (cars at about 15,000 km a year)") + "</text>";
+    shown.forEach(function (s) {
+      g += '<polyline fill="none" stroke="' + s.col + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="' + s.pts.map(function (p) { return X(p.y).toFixed(1) + "," + Y(val(s, p)).toFixed(1); }).join(" ") + '"/>';
+      s.pts.forEach(function (p) { g += '<circle cx="' + X(p.y).toFixed(1) + '" cy="' + Y(val(s, p)).toFixed(1) + '" r="4" fill="' + (p.low ? "#fff" : s.col) + '" stroke="' + s.col + '" stroke-width="2"/>'; });
+    });
+    g += '<line id="depCur" x1="0" x2="0" y1="' + T + '" y2="' + (H - B) + '" stroke="#6E6259" stroke-dasharray="3 4" visibility="hidden"/>';
+    svg.innerHTML = g;
+    $("depLeg").innerHTML = S.map(function (s) { return '<span><i style="background:' + s.col + '"></i>' + esc(s.name) + (s.pts.length ? "" : " (can't value this one)") + "</span>"; }).join("");
+    $("depKeep").innerHTML = shown.filter(function (s) { return s.pts.length > 1; }).map(function (s) {
+      var a = s.pts[0], b = s.pts[s.pts.length - 1], k = Math.round(a.v / b.v * 100);
+      return '<div><small>' + esc(s.name) + ": a " + a.y + " vs a " + b.y + "</small><b>" + k + "% kept</b><small>" + money(b.v) + " → " + money(a.v) + '</small><div class="bar"><span style="width:' + Math.min(100, k) + "%;background:" + s.col + '"></span></div></div>';
+    }).join("");
+    $("depNote").textContent = "Worked out just now by the Bargain Finder engine, for a typical one in good order. Hollow dots are rough guesses. Real ads vary with condition, km and options. Caravans aren't charted: they can't be valued from the model alone.";
+    svg.onpointermove = function (e) {
+      var r = svg.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * W, yr = Math.round(dep.from + (px - L) / (W - L - R) * yrs);
+      yr = Math.max(dep.from, Math.min(dep.to, yr));
+      var rows = shown.map(function (s) { var p = s.pts.filter(function (q) { return q.y === yr; })[0]; return p ? '<div><i style="background:' + s.col + '"></i>' + esc(s.name) + ": " + (dep.view === "pct" ? Math.round(val(s, p)) + "%" : money(p.v)) + (p.low ? " (rough)" : "") + "</div>" : ""; }).join("");
+      var tip = $("depTip"), cur = $("depCur");
+      if (!rows) { tip.hidden = true; cur.setAttribute("visibility", "hidden"); return; }
+      cur.setAttribute("x1", X(yr)); cur.setAttribute("x2", X(yr)); cur.setAttribute("visibility", "visible");
+      tip.innerHTML = "<b>A " + yr + "</b>" + rows; tip.hidden = false;
+      tip.style.left = Math.max(90, Math.min(r.width - 90, X(yr) / W * r.width)) + "px";
+    };
+    svg.onpointerleave = function () { $("depTip").hidden = true; var c = $("depCur"); if (c) c.setAttribute("visibility", "hidden"); };
+  }
+  function depUI() {
+    var t = DEP_TYPES[dep.type];
+    $("depType").innerHTML = DEP_TYPES.map(function (d, i) { return '<button type="button" data-t="' + i + '" aria-pressed="' + (i === dep.type) + '">' + esc(d[1]) + "</button>"; }).join("");
+    var k = 0;
+    $("depPick").innerHTML = t[2].map(function (m, i) { var on = dep.on.indexOf(i) >= 0, c = on ? DEP_COL[k++] : ""; return '<button type="button" data-m="' + i + '" aria-pressed="' + on + '"><i' + (on ? ' style="background:' + c + '"' : "") + "></i>" + esc(m[0]) + "</button>"; }).join("") +
+      dep.own.map(function (m, j) { return '<button type="button" data-own="' + j + '" aria-pressed="true" title="Remove"><i style="background:' + DEP_COL[k++] + '"></i>' + esc(m[0]) + " ✕</button>"; }).join("");
+    [].forEach.call($("depType").children, function (b) { b.onclick = function () { dep.type = +b.dataset.t; dep.on = [0, 1, 2].filter(function (i) { return DEP_TYPES[dep.type][2][i]; }); dep.own = []; depUI(); }; });
+    [].forEach.call(document.querySelectorAll("[data-m]"), function (b) { b.onclick = function () {
+      var i = +b.dataset.m, at = dep.on.indexOf(i);
+      if (at >= 0) { if (dep.on.length + dep.own.length > 1) dep.on.splice(at, 1); } else if (dep.on.length + dep.own.length < 5) dep.on.push(i); else return;
+      dep.on.sort(function (a, c) { return a - c; }); depUI(); }; });
+    [].forEach.call(document.querySelectorAll("[data-own]"), function (b) { b.onclick = function () { dep.own.splice(+b.dataset.own, 1); depUI(); }; });
+    depDraw();
+  }
+  function depStart() {
+    var opts = ""; for (var y = NOW; y >= NOW - 30; y--) opts += "<option>" + y + "</option>";
+    $("depFrom").innerHTML = opts; $("depTo").innerHTML = opts; $("depFrom").value = dep.from; $("depTo").value = dep.to;
+    $("depFrom").onchange = $("depTo").onchange = function () { var a = +$("depFrom").value, b = +$("depTo").value; dep.from = Math.min(a, b); dep.to = Math.max(a, b); if (dep.from === dep.to) dep.from--; depDraw(); };
+    [].forEach.call(document.querySelectorAll("[data-view]"), function (b) { b.onclick = function () { dep.view = b.dataset.view; [].forEach.call(document.querySelectorAll("[data-view]"), function (o) { o.setAttribute("aria-pressed", o === b); }); depDraw(); }; });
+    var rz; addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(depDraw, 150); });
+    $("depOwn").onsubmit = function (e) { e.preventDefault(); var t = $("depOwnT").value.trim(); if (!t) return;
+      if (dep.on.length + dep.own.length >= 5) { if (dep.on.length) dep.on.pop(); else dep.own.shift(); }
+      var m = [t.slice(0, 40), t]; m.own = true; dep.own.push(m); $("depOwnT").value = ""; depUI(); };
+    depUI();
+  }
+  var depOn = false;
+  function depKick() {   // start once; if already started, redraw at the new width (e.g. after the phone fold opens)
+    if (depOn) { depDraw(); return; } depOn = true; depSeen.disconnect();
+    load(ENGINE).then(depStart).catch(function () { depOn = false; $("depNote").textContent = "Couldn't load the engine to draw this chart. Try reloading the page."; });
+  }
+  var depSeen = new ("IntersectionObserver" in window ? IntersectionObserver : function (cb) { this.observe = function () { cb([{ isIntersecting: true }]); }; this.disconnect = function () {}; })(function (es) {
+    if (es[0].isIntersecting && $("depSvg").clientWidth) depKick();
+  }, { rootMargin: "300px" });
+  depSeen.observe($("depSvg"));
+  /* tabs */
+  var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
+  tabs.forEach(function (tb) { tb.onclick = function () {
+    tabs.forEach(function (o) { var on = o === tb; o.setAttribute("aria-selected", on); $(o.getAttribute("aria-controls")).hidden = !on; });
+    document.documentElement.classList.add("tools-open");
+    if (tb.id === "tab-dep") depKick(); if (tb.id === "tab-profit") calc(); }; });
+  if (location.hash === "#profit" || location.hash === "#how") { }
+  var first = function () { setTimeout(calc, 300); };
+  if (document.readyState === "complete") first(); else addEventListener("load", first);
+
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
+})();
+</script>
+</body>
+</html>
