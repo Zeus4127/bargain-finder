@@ -180,3 +180,11 @@ body.fp .card h2::before{content:"";display:inline-block;width:10px;height:10px;
 .top .live{font-family:"BF Body",system-ui,sans-serif!important;letter-spacing:0!important}
 body:not(.fp) .facts div:nth-child(4){display:none}
 body:not(.fp) .facts{grid-template-columns:repeat(3,1fr)!important}
+/* Rebuild: app screens use more of a big laptop screen */
+@media (min-width:1400px){
+  .top{padding-left:max(24px,calc((100vw - 1320px)/2))!important;padding-right:max(24px,calc((100vw - 1320px)/2))!important}
+  .wrap{max-width:1320px!important}
+  body.fp header{padding-left:max(24px,calc((100vw - 1320px)/2))!important;padding-right:max(24px,calc((100vw - 1320px)/2))!important}
+  body.fp main{max-width:1320px!important}
+}
+@media (min-width:960px) and (max-width:1199px){body.fp header .back{font-size:0!important;letter-spacing:0}body.fp header .back::before{content:"← Back";font-size:.78rem;letter-spacing:.1em}body.fp .tabs button{padding:9px 9px!important;font-size:13px!important}}

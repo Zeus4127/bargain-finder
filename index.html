@@ -152,12 +152,14 @@ input[type=range]{width:100%;accent-color:var(--c-sig);height:28px}
   .pbox{flex-direction:column}.pbox textarea{height:78px}.pbox .go{padding:.85rem}
   .fairline b{font-size:2.5rem}
   .nums b{font-size:1.08rem}
-  .proof{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.proof div{min-width:0;padding:8px 10px}.proof b{font-size:1.15rem}.proof div:nth-child(n+4){display:none}
+  .proof{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.proof div{min-width:0;padding:8px 10px}.proof b{font-size:1.15rem}
   .rail{grid-auto-columns:62vw}
   .mini4{grid-template-columns:1fr}
   .vcta{min-height:0}.vcta .in{padding:24px}
 }
 /* Round 3 */
+@media (min-width:901px){.rail{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);grid-auto-columns:auto;overflow:visible}.rail a{aspect-ratio:16/10}}
+@media (min-width:901px) and (max-width:1180px){.hgrid{grid-template-columns:1fr 1.12fr}.pic img{object-position:35% 50%}.pic .lbl span{font-size:.8rem}}
 .calc>*,.rank>*{min-width:0}
 @media (min-width:1000px){#tools [role=tabpanel][hidden]{display:block!important}#tools [role=tabpanel]+[role=tabpanel]{margin-top:28px}#tools .tabs{display:none}}
 .tries button{border:0;border-bottom:2px solid var(--c-line);border-radius:0;padding:.5rem .15rem;margin-right:.5rem;background:transparent}
@@ -176,7 +178,7 @@ input[type=range]{width:100%;accent-color:var(--c-sig);height:28px}
   .pic{height:150px}
   .pic .lbl span{display:inline-block;font-size:.74rem;padding:6px 10px}
   .pic .lbl b{font-size:.78rem;padding:6px 10px}
-  .proof div{padding:10px 10px 2px}.proof b{font-size:1.3rem}
+  .proof{grid-template-columns:1fr 1fr!important}.proof div{padding:10px 10px 8px;border-left:0;border-bottom:1px solid var(--c-line)}.proof div:nth-child(even){border-left:1px solid var(--c-line)}.proof div:nth-child(5){grid-column:1/-1;padding-left:0}.proof b{font-size:1.3rem}
   .tries button{min-height:44px}
   .vbar{flex-direction:column;gap:4px;font-size:.95rem;font-weight:600}
   .proof small{line-height:1.25;letter-spacing:.04em}
@@ -215,7 +217,7 @@ input[type=range]{width:100%;accent-color:var(--c-sig);height:28px}
 <!-- WHAT IT CHECKS: one swipe row -->
 <section class="blk" id="what" aria-labelledby="catH">
   <div class="rowhead"><div><p class="kick">What are you buying?</p><h2 class="ph2" id="catH">From the ute you need to the toys you want.</h2></div>
-    <div class="proof" aria-label="By the numbers"><div><b>1,628</b><small>Real auction results</small></div><div><b>56</b><small>Car makes</small></div><div><b>11</b><small>Red-flag checks</small></div><div><b>55</b><small>Towns mapped</small></div><div><b>Nothing</b><small>Leaves your phone</small></div></div></div>
+    <div class="proof" aria-label="By the numbers"><div><b>1,628</b><small>Real auction results it checks against</small></div><div><b>56</b><small>Car makes it knows</small></div><div><b>11</b><small>Red-flag checks on every ad</small></div><div><b>55</b><small>Towns with real road distances</small></div><div><b>Nothing</b><small>Leaves your phone</small></div></div></div>
   <div class="rail" tabindex="0" aria-label="Things it can value, swipe for more">
     <a href="#demo" data-go="gt"><img src="media/car-challenger.webp" alt="" loading="lazy"><span><b>Sports and muscle cars</b><small>Mustang, Challenger, Porsche</small></span></a>
     <a href="#demo" data-go="rzr"><img src="media/rzr-turbo.webp" alt="" loading="lazy"><span><b>Side-by-sides and buggies</b><small>Polaris RZR and more</small></span></a>

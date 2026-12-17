@@ -158,6 +158,14 @@ input[type=range]{width:100%;accent-color:var(--c-sig);height:28px}
   .vcta{min-height:0}.vcta .in{padding:24px}
 }
 /* Round 3 */
+@media (min-width:601px){
+ .calc .seg{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.calc .seg button{padding:.6rem .2rem;font-size:.8rem;text-align:center}
+ #depType{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#depType button{text-align:center}
+ .depPick{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px}
+ .keep{grid-template-columns:repeat(3,1fr)!important}
+}
+@media (min-width:1280px){#depType{grid-template-columns:repeat(6,1fr)}}
+.calc{align-items:stretch}
 .rank .phone{display:none!important}.rank{grid-template-columns:1fr!important}
 .chart{max-height:400px}
 #tools>.rowhead{margin-bottom:0}

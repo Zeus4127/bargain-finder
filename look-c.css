@@ -83,3 +83,21 @@ h1,h2,h3,.h2{font-family:var(--c-h)!important}
 .tabs button[aria-selected="true"]{background:transparent;box-shadow:none;color:var(--c-ink);border-bottom-color:var(--c-sig)}
 
 @media (max-width:700px){.cfoot .in{grid-template-columns:1fr}.cfoot .in>div:not(:first-child){display:flex;flex-wrap:wrap;gap:0 18px}.cfoot .in>div:not(:first-child) b{width:100%;margin-bottom:2px}.cfoot a{padding:10px 0;min-height:44px;box-sizing:border-box}}
+
+/* Rebuild (17 Dec): a website top menu on laptops, not an app side menu */
+@media (min-width:901px){
+  .has-sb{padding-left:0}
+  .sb{position:sticky;top:0;inset:auto;width:auto;height:64px;flex-direction:row;align-items:center;gap:clamp(14px,2vw,30px);padding:0 clamp(16px,3vw,44px);background:rgba(249,248,246,.96);backdrop-filter:blur(10px);color:var(--c-ink);border-bottom:1px solid var(--c-line)}
+  .sb .br{margin:0;color:var(--c-ink);font-size:1.12rem;white-space:nowrap}
+  .sb .br img{width:30px;height:30px;border-radius:7px}
+  .sb nav{flex-direction:row;gap:2px;align-items:center;flex:1;justify-content:center;flex-wrap:nowrap}
+  .sb nav a{color:var(--c-ink);opacity:.8;padding:22px 11px 19px;border-radius:0;font-size:.93rem;white-space:nowrap;border-bottom:3px solid transparent}
+  .sb nav a svg{display:none}
+  .sb nav a:hover{background:transparent;opacity:1;border-bottom-color:var(--c-line)}
+  .sb nav a[aria-current]{background:transparent;box-shadow:none;opacity:1;border-bottom-color:var(--c-sig)}
+  .sb .sbsep{display:none}
+  .sb .sbfoot{margin:0;flex-direction:row}
+  .sb .sbfoot small{display:none}
+  .sb .sbfoot .cbtn{padding:.7rem 1rem;font-size:.88rem}
+}
+@media (min-width:901px) and (max-width:1199px){.sb .sbfoot{display:none}.sb nav a{padding-left:8px;padding-right:8px;font-size:.88rem}.sb nav{justify-content:flex-end}}
