@@ -2,5 +2,10 @@ function _0x56dd(_0xbee552,_0x4564f2){_0xbee552=_0xbee552-(0x12aa*0x1+0x1*0x81e+
 /* The walk-away price is never shown above what the seller is asking. */
 (function (B) { if (!B || !B.value) return; var value = B.value;
   B.value = function (x) { var v = value.apply(this, arguments), ask = x && (x.price || x.ask);
-    if (v && ask && v.walk > ask) v.walk = ask; return v; };
+    if (v && ask && v.walk > ask) {
+      var was = "$" + Math.round(v.walk).toLocaleString("en-AU"), now = "$" + Math.round(ask).toLocaleString("en-AU");
+      if (v.advice) v.advice = String(v.advice).split(was).join(now);   // the sentence says the same figure as the box
+      v.walk = ask;
+    }
+    return v; };
 })((typeof window !== "undefined" ? window : globalThis).BF);
