@@ -285,5 +285,6 @@ html[data-lay="compact"] .tile{height:200px}
     ["pointerdown", "keydown", "touchstart", "scroll"].forEach(function (ev) { addEventListener(ev, warm, { passive: true, once: true }); }); }
 })();
 </script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});</script>
 </body>
 </html>

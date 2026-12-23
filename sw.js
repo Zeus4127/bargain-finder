@@ -1,5 +1,5 @@
-const CACHE='bf-site-v11';
-const CORE=['./','./index.html','./deals.html','./app.html','./caravan.html','./manifest.webmanifest','./boot.js','./guide.js','./sales.js','./engine.js','./alerts.js','./vision.js','./web.js','./web.css','./flippro.html','./flippro.js','./undermarket.js','./dealtest.js','./flippro-page.js','./pro.css','./app-look.css','./verdict.js','./media/ute-4wd-qld.webp','./fonts/fraunces.woff2','./fonts/fraunces-italic.woff2'];
+const CACHE='bf-site-v13';
+const CORE=['./','./index.html','./deals.html','./app.html','./caravan.html','./manifest.webmanifest','./boot.js','./guide.js','./sales.js','./engine.js','./alerts.js','./vision.js','./web.js','./web.css','./flippro.html','./flippro.js','./undermarket.js','./dealtest.js','./flippro-page.js','./pro.css','./app-look.css','./verdict.js','./media/ute-4wd-qld.webp','./site.css','./site.js','./pages.css','./calc.js','./chart.js','./fonts/archivo.woff2','./fonts/inter-400.woff2','./fonts/inter-500.woff2','./fonts/inter-600.woff2','./fonts/inter-700.woff2','./fonts/mono-500.woff2','./icons/icon-192.png','./media/ute-surf.webp','./media/hero-pickup.webp','./ocr/tesseract.min.js','./fonts/fraunces.woff2','./fonts/fraunces-italic.woff2'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!=='bf-shared').map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
