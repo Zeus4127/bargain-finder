@@ -3,135 +3,149 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1620">
+<meta name="theme-color" content="#9C3D1F">
 <title>Deals board · Bargain Finder</title>
 <meta name="description" content="Paste your saved-search alerts and see every listing as a card: asking price, fair price, how far under market, price drops, km, year and town. Free, and nothing leaves your device.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="site.css"><script src="site.js"></script>
 <style>
-@font-face{font-family:"BF Sans";font-weight:400;font-display:swap;src:url(fonts/inter-400.woff2) format("woff2")}
-@font-face{font-family:"BF Sans";font-weight:600;font-display:swap;src:url(fonts/inter-600.woff2) format("woff2")}
-@font-face{font-family:"BF Sans";font-weight:700 900;font-display:swap;src:url(fonts/inter-700.woff2) format("woff2")}
-@font-face{font-family:"BF Mono";font-weight:500;font-display:swap;src:url(fonts/mono-500.woff2) format("woff2")}
-:root{--ink:#0B1620;--ink2:#22313D;--muted:#5B6975;--line:#E3E9EE;--soft:#F4F7F9;--sun:#FFC23D;--sky:#1677B8;--sky2:#4FB3F0;--grass:#1F8A4C;--red:#C8372D;
-  --f:"BF Sans",system-ui,-apple-system,sans-serif;--m:"BF Mono",ui-monospace,Menlo,monospace;--r:20px;color-scheme:light}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--soft);color:var(--ink);font:400 1rem/1.55 var(--f);-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}a{color:inherit}p{margin:0}h1,h2,h3{margin:0}
-:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
-.wrap{max-width:76rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.75rem}
-.brand{display:flex;align-items:center;gap:.55rem;font:900 1.1rem/1 var(--f);letter-spacing:-.03em;text-decoration:none}.brand img{width:32px;height:32px;border-radius:9px}
-nav{display:flex;gap:1.2rem;font:600 .93rem/1 var(--f)}nav a{text-decoration:none;opacity:.75}nav a[aria-current]{opacity:1;box-shadow:0 2px 0 var(--sun)}
-@media (max-width:560px){nav a.hide-sm{display:none}.brand span{display:none}}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:700 .95rem/1 var(--f);padding:.8rem 1.15rem;border-radius:999px;border:0;cursor:pointer;text-decoration:none;white-space:nowrap}
-.btn.sun{background:var(--sun);color:#1B1300}.btn.ink{background:var(--ink);color:#fff}.btn.line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.sm{padding:.55rem .85rem;font-size:.85rem}
-.top{background:var(--ink);color:#fff;padding:2.4rem 0 2rem}
-.eyebrow{font:600 .72rem/1 var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--sun)}
-.top h1{font:900 clamp(2rem,5vw,3.2rem)/1.02 var(--f);letter-spacing:-.04em;margin-top:.7rem}
-.top p.lead{color:rgba(255,255,255,.75);margin-top:.7rem;max-width:58ch}
-.paste{margin-top:1.4rem;background:#fff;color:var(--ink);border-radius:var(--r);padding:1rem;box-shadow:0 30px 60px rgba(0,0,0,.3)}
-.paste textarea{width:100%;height:5.6rem;resize:vertical;border:1.5px solid var(--line);border-radius:14px;padding:.75rem .85rem;font:500 .95rem/1.45 var(--f);background:var(--soft);color:var(--ink)}
-.paste textarea:focus{outline:none;border-color:var(--sky2);background:#fff}
-.prow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.7rem}.prow .msg{font-size:.88rem;color:var(--muted);flex:1 1 14rem}
-.bar{position:sticky;top:57px;z-index:10;background:var(--soft);padding:.9rem 0 .6rem;border-bottom:1px solid var(--line)}
-.chips{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;padding-bottom:.35rem}.chips::-webkit-scrollbar{display:none}
-@media (min-width:900px){.chips{flex-wrap:wrap;overflow:visible}}
-.chip{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.45rem .8rem;font:700 .84rem/1 var(--f);color:var(--ink2);cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.chips .sep{flex:none;width:1px;background:var(--line);margin:0 .2rem}
-.meta{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:.45rem;font-size:.88rem;color:var(--muted)}
-.meta select{border:1.5px solid var(--line);border-radius:10px;padding:.35rem .5rem;font:600 .86rem/1 var(--f);background:#fff;color:var(--ink)}
-.example{background:#FFF6DC;border:1px dashed #E0B44A;color:#5A4300;border-radius:14px;padding:.7rem .9rem;margin-top:1rem;font-size:.92rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17.5rem,1fr));gap:1rem;padding:1.1rem 0 3rem}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 34px rgba(11,22,32,.06)}
-.ph{position:relative;aspect-ratio:16/10;background:#22313D}.ph img{width:100%;height:100%;object-fit:cover}
-.ph .stock{position:absolute;right:.5rem;bottom:.5rem;font:600 .62rem/1 var(--m);letter-spacing:.08em;text-transform:uppercase;background:rgba(11,22,32,.6);color:#fff;border-radius:6px;padding:.3rem .4rem}
-.badge{position:absolute;left:.6rem;top:.6rem;border-radius:999px;padding:.4rem .7rem;font:900 .9rem/1 var(--f);letter-spacing:-.01em;box-shadow:0 6px 16px rgba(0,0,0,.2)}
-.b-good{background:var(--grass);color:#fff}.b-fair{background:#fff;color:var(--ink)}.b-bad{background:var(--red);color:#fff}.b-none{background:rgba(255,255,255,.9);color:var(--muted)}
-.drop{position:absolute;left:.6rem;top:2.75rem;background:var(--sun);color:#1B1300;border-radius:999px;padding:.32rem .6rem;font:800 .76rem/1 var(--f)}
-.body{padding:.9rem 1rem 1rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
-.body h3{font:800 1.05rem/1.25 var(--f);letter-spacing:-.01em}
-.prices{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}.prices div{background:var(--soft);border-radius:12px;padding:.5rem .6rem}
-.prices span{display:block;font:600 .62rem/1.2 var(--m);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}.prices b{font:900 1.15rem/1.2 var(--f);font-variant-numeric:tabular-nums}
-.facts{display:flex;flex-wrap:wrap;gap:.3rem .9rem;font-size:.86rem;color:var(--ink2)}.facts span{white-space:nowrap}
-.note{font-size:.84rem;color:var(--muted)}.note b{color:var(--ink)}
-.flags{display:flex;flex-wrap:wrap;gap:.3rem}.flags span{background:#FDECEA;color:var(--red);border-radius:999px;padding:.25rem .55rem;font:700 .74rem/1.2 var(--f)}
-.acts{display:flex;gap:.4rem;margin-top:auto;padding-top:.3rem}.acts .btn{flex:1}
-.empty{text-align:center;padding:3rem 1rem;color:var(--muted)}.empty h2{color:var(--ink);font:900 1.5rem/1.2 var(--f);margin-bottom:.5rem}
-footer{background:var(--ink);color:rgba(255,255,255,.7);padding:1.8rem 0;font-size:.88rem}footer a{color:#fff}
-@media (min-width:900px){.chips .chip{flex:1 1 auto;white-space:nowrap}.chips .sep:first-of-type{flex-basis:100%;width:auto;height:0;margin:0;background:none}.card{border-radius:6px!important}.card .ph{border-radius:0}.btn{border-radius:6px!important}}
-/* Round 3: filters wrap on laptop so none are cut off; squarer website edges */
-@media (min-width:900px){.chips{flex-wrap:wrap!important;overflow:visible!important;row-gap:.45rem}}
-.chip{border-radius:5px}
-</style>
-<link rel="stylesheet" href="look-c.css">
-<style>
-/* look C for the Deals board */
-.top{background:transparent;color:var(--c-ink);padding:28px 0 8px}
-.top .wrap,.bar .wrap,main>.wrap{max-width:1440px;padding-left:clamp(16px,3vw,44px);padding-right:clamp(16px,3vw,44px)}
-.top .in{display:grid;grid-template-columns:1fr 1.05fr;gap:24px;align-items:end}
-.top .eyebrow{color:var(--c-sig);font-family:var(--c-m);font-weight:500}
-.top h1{font:800 clamp(2.3rem,4.4vw,4.4rem)/.97 var(--c-h);letter-spacing:-.035em;margin-top:.55rem}
-.top p.lead{color:var(--c-mut)}
-.paste{margin-top:0;background:var(--c-sf);border-radius:24px;padding:18px;box-shadow:0 18px 44px -24px rgba(43,37,34,.3)}
-.paste textarea{background:#fff;border-radius:14px}
-.btn{border-radius:12px}.btn.ink{background:var(--c-deep)}.btn.line{background:transparent}
-.bar{top:0;background:var(--c-bg);border-bottom:1px solid var(--c-line)}
-@media (max-width:900px){.bar{top:60px}.top .in{grid-template-columns:1fr}}
-.chip{background:transparent;color:var(--c-deep)}.chip[aria-pressed="true"]{background:var(--c-deep);border-color:var(--c-deep)}
-.card{border:0;border-radius:20px;background:var(--c-sf)}
-.ph{background:var(--c-deep)}
-.b-good{background:var(--c-ok)}.b-bad{background:var(--c-stop)}
-.drop{background:#C99A3A;color:#1B1917}
-.prices div{background:var(--c-bg)}.prices b{font-family:var(--c-h);font-weight:800}
-.flags span{background:var(--c-stop-s);color:var(--c-stop)}
-.example{background:var(--c-amb-s);border-color:#C99A3A;color:#5A3D0A}
-.more{text-align:center}
-.chips{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:thin}.chip{min-height:40px}
-.body h3{min-height:2.5em}
-@media (max-width:700px){.chip,.meta select{min-height:44px}}
-.ph img{position:absolute;inset:0}
-.facts span+span::before{content:"·";margin-right:.9rem;color:var(--c-line)}.facts{gap:.3rem 0}.facts span{margin-right:.9rem}.facts span+span::before{margin-right:.9rem;margin-left:-.9rem;display:none}
-@media (max-width:700px){.grid{grid-auto-flow:column;grid-auto-columns:82vw;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1.2rem}.grid>.card{scroll-snap-align:start}.grid .empty{grid-column:auto!important;width:calc(100vw - 32px)}}
-.dnote{max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,44px);font-size:.86rem;color:var(--c-mut)}
+:root{--f:"BF Text",sans-serif}
+/* green band opener: what the board is, the totals, and the button to add your own */
+.sm-only,.nx-s{display:none}.t-s{display:none}
+.dt-row{display:flex;align-items:center;gap:1.1rem 2.6rem;flex-wrap:wrap;margin-top:1.1rem}
+.bsum{display:flex;flex-wrap:wrap;gap:8px 30px}
+.bsum span{font-size:.94rem;font-weight:600;color:#fff;white-space:nowrap}
+.bsum b{display:block;font:900 2rem/1 var(--hfont);letter-spacing:-.04em;color:#fff}
+.bsum .bb b{color:var(--brass-l)}
+.dt-ph{margin:0;height:200px;border-radius:20px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.dt-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+html[data-photo="off"] .dt-ph{display:none}
+/* add your own listings (opens under the band) */
+.addbox{margin-top:18px;padding:20px 22px}
+.addbox label{display:block;font:800 .8rem "BF Text";letter-spacing:.14em;text-transform:uppercase;margin-bottom:.55rem}
+.addbox label span{font-weight:600;letter-spacing:0;text-transform:none;color:var(--mute);margin-left:.4rem}
+.prow{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin-top:.8rem}
+.msg{flex:1 1 16rem;font-size:.92rem;color:var(--mute)}
+/* filters */
+.bar{margin-top:16px;padding:10px 14px;display:flex;align-items:center;gap:.6rem 1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem .7rem;align-items:center;flex:1}
+.fchk{display:flex;gap:.55rem;align-items:center;font:700 .96rem "BF Text";margin-left:.5rem;white-space:nowrap;min-height:44px;cursor:pointer}
+.srt{display:flex;align-items:center;gap:.6rem;font:700 .96rem "BF Text";color:var(--mute);margin-left:auto;white-space:nowrap}
+#fBtn{display:none}
+.example{margin:.75rem 2px 0;font-size:.94rem;color:var(--mute)}
+.example b{color:var(--ink)}
+/* one listing = one row: photo, what it is, the saving, the button */
+.grid{display:grid;gap:12px;margin-top:.75rem}
+.dc{display:grid;grid-template-columns:186px 1fr 17.5rem auto;gap:0 28px;align-items:center;padding:10px 24px 10px 10px;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.dc:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+html[data-depth="off"] .dc:hover{transform:none}
+.ph{position:relative;height:118px;background:var(--soft);overflow:hidden;border-radius:12px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.dc .ph img[src*="v15-hilux"]{object-position:22% 72%}
+html[data-photo="off"] .ph img{opacity:0}
+.noph{background:var(--gum);display:flex;align-items:flex-end}.noph .tn{font:900 1.5rem/1 var(--hfont);color:#fff;padding:0 0 .8rem .9rem}
+.drop{position:absolute;left:8px;bottom:8px;border-radius:99px;background:var(--ink);color:#fff;padding:.42rem .7rem;font:800 .8rem/1 "BF Text"}
+.body h3{font-size:1.4rem;margin-bottom:.3rem}
+.lfacts{display:flex;flex-wrap:wrap;gap:.05rem 1.15rem;color:var(--mute);font-size:.98rem}
+.flags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.4rem}.flags span{background:var(--bad);color:#fff;border-radius:99px;padding:.3rem .65rem;font:700 .8rem/1.2 "BF Text"}
+.note{font-size:.92rem;color:var(--mute);margin-top:.2rem}.note b{color:var(--ink)}.note:empty{display:none}
+.deal{padding-left:28px;border-left:1px solid var(--line)}
+.deal .dv{display:block;font:800 1.7rem/1 "BF Text";letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--fair);white-space:nowrap}
+.dc.fair .dv{color:var(--ink)}.dc.good .dv{color:var(--good)}.dc.bad .dv,.dc.flag .dv{color:var(--bad)}.dc.none .dv{color:var(--mute)}
+.deal .dw{display:block;font:750 .98rem/1.3 "BF Text";margin-top:.2rem}
+.deal .pr{display:block;font-size:.94rem;color:var(--mute);margin-top:.3rem;white-space:nowrap}.deal .pr b{color:var(--ink);font-weight:750}
+.acts{display:flex;flex-direction:column;gap:.45rem;align-items:stretch}
+.moreRow{display:flex;justify-content:center;padding-top:.4rem}
+.legend{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;font-size:.92rem;color:var(--mute)}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.4rem}
+@media (min-width:1000px){.dh>div{max-width:min(56%,46rem)}.dh .bsum .bb{display:none}}
+/* quieter row buttons: one outlined action per row, the saving does the shouting */
+.acts [data-check]{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.acts [data-check]:hover{background:var(--accent);color:#fff}
+@media (min-width:1260px){.grid{gap:16px}.dc{grid-template-columns:200px minmax(0,1fr) 17rem auto;gap:0 32px}.ph{height:134px}}
+/* big screens: two columns of cards, bigger photos */
+@media (min-width:1300px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+ .dc{grid-template-columns:260px minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:0 24px;align-items:start;padding:10px 22px 14px 10px}
+ .ph{grid-row:1/4;height:100%;min-height:196px}
+ .body{grid-column:2;padding-top:6px}
+ .ph{min-height:232px}
+ .deal{grid-column:2;align-self:end;border-left:0;padding:.6rem 0 0;margin-top:.7rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .75rem}
+ .deal .dw{margin:0}.deal .pr{flex:1 1 100%}
+ .acts{grid-column:2;flex-direction:row;margin-top:.75rem}
+}
+/* the best deal gets the big card */
+.tlab{display:inline-block;background:var(--gum);color:#fff;border-radius:99px;padding:.36rem .8rem;font:800 .78rem/1 "BF Text";letter-spacing:.1em;text-transform:uppercase;margin-bottom:.6rem}
+.dc.top .body h3{font-size:1.9rem;line-height:1.08}
+.dc.top .deal .dv{font:800 2.7rem/1 "BF Text";letter-spacing:-.03em}
+@media (min-width:1300px){.dc.top .body h3{min-height:0}.dc.top{grid-column:1/-1;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);padding:12px 36px 22px 12px;column-gap:40px}.dc.top .ph{min-height:330px}.dc.top .body{padding-top:22px}.dc.top .lfacts{font-size:1.05rem}}
+@media (min-width:1000px) and (max-width:1299px){.dc.top{grid-template-columns:250px 1fr 14.2rem}.dc.top .ph{height:220px}.dc.top .body h3{font-size:1.32rem;text-wrap:balance}.tlab{white-space:nowrap;font-size:.72rem;letter-spacing:.08em;align-self:flex-start}.dc .note{text-wrap:pretty}.dc.top .deal .dv{font-size:2.4rem}}
+@media (max-width:999px){.dc.top{grid-template-columns:minmax(0,1fr)}.dc.top .ph{grid-column:1;height:200px}.dc.top .body{grid-column:1;padding-top:.75rem}.dc.top .body h3{font-size:1.4rem}.dc.top .deal .dv{font-size:2.1rem}}
+.empty{text-align:center;padding:3rem 1rem;color:var(--mute)}.empty h2{margin-bottom:.5rem}
+@media (min-width:1000px) and (max-width:1299px){
+ .lg-only{display:none}
+ .chips{flex-wrap:nowrap;gap:.5rem}.chips select,.srt select{font-size:.92rem;padding-left:.95rem;padding-right:2.1rem}.fchk{font-size:.92rem;margin-left:.3rem}.srt span{display:none}
+ .bsum .bb{display:none}
+ .dc{grid-template-columns:176px 1fr 15.4rem;gap:0 26px;padding:12px 22px 12px 12px;align-items:center}.ph{height:140px}
+ .body h3{font-size:1.25rem}.deal{padding:0;border-left:0}.deal .dv{font-size:1.6rem}
+ .acts{grid-column:3;padding:.65rem 0 0;border-left:0;flex-direction:row;align-self:start}.deal{align-self:end}
+ .ph{grid-row:span 2}.body{grid-row:span 2;align-self:stretch;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line);padding-right:22px}
+}
+@media (max-width:999px){
+ .lg-only,.nx-l{display:none}
+ .dh .bsum span,.dh .bsum b{color:var(--ink)}.dh .bsum .bb b{color:var(--accent)}.dh #addBtn{background:var(--accent);color:#fff}.sm-only,.nx-s{display:inline}
+ .dt-row{margin-top:1rem;gap:.9rem 1.4rem}.bsum{gap:6px 22px}.bsum b{font-size:1.7rem}.bsum .bb{display:none}
+ .addbox{padding:16px 16px;margin-top:14px}.addbox label span{display:block;margin:.2rem 0 0}
+ .bar{flex-wrap:wrap;padding:10px 12px;margin-top:14px}
+ #fBtn{display:inline-flex}.chips{display:none;order:3;flex:1 1 100%;grid-template-columns:1fr 1fr;gap:.5rem}.bar.open .chips{display:grid}
+ .chips select{width:100%}.fchk{margin-left:.2rem}
+ .srt span{display:none}.srt select{max-width:56vw}
+ .example{font-size:.9rem}
+ .dc{grid-template-columns:112px minmax(0,1fr);gap:0 14px;padding:10px 12px 12px 10px;align-items:start}
+ .ph{grid-column:1;height:96px;margin:0;grid-row:auto}.drop{left:5px;bottom:5px;padding:.3rem .45rem;font-size:.75rem;white-space:nowrap}
+ .body{grid-column:2;padding:2px 0 0}.body h3{font-size:1.1rem;line-height:1.15}.lfacts{font-size:.9rem;gap:0 .8rem}
+ .deal{grid-column:1/-1;border:0;padding:.55rem 2px 0;margin-top:.55rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .7rem}
+ .deal .dv{font-size:1.45rem}.deal .dw{margin:0}.deal .pr{margin:0;flex:1 1 100%}
+ .acts{grid-column:1/-1;flex-direction:row;padding:0 2px;margin-top:.6rem}.acts .btn{flex:1;min-height:44px}
+ .dc .note{display:none}
+ .dc{position:relative}.t-l{display:none}.t-s{display:inline}
+ .acts:has(>[data-check]:only-child){position:absolute;right:12px;bottom:1px;margin:0;padding:0}
+ .acts:has(>[data-check]:only-child) [data-check]{flex:none;min-height:44px;padding:0 0 0 .8rem;background:none;box-shadow:none;color:var(--accent);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+ .deal .pr{font-size:.88rem}
+}
 </style>
 </head>
-<body class="has-sb">
-<div class="mb"><a class="br" href="index.html"><img src="icons/icon-192.png" alt="">Bargain<i>/</i>Finder</a><a class="cbtn sig sm" href="index.html#demo">Check</a><button class="mm" type="button" aria-label="Open the menu" onclick="document.documentElement.classList.toggle('sheet-open')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
-<aside class="sb" aria-label="Main menu" onclick="if(event.target===this)document.documentElement.classList.remove('sheet-open')"><a class="br" href="index.html"><img src="icons/icon-192.png" alt="">Bargain<i>/</i>Finder</a>
-<nav aria-label="Pages"><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Check a listing</a><a href="deals.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Deals board</a><a href="tools.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2"/></svg>Profit tools</a><a href="flippro.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Flip Pro</a><a href="caravan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="15" height="10" rx="2"/><path d="M17 13h5M6 16v2M13 16v2"/><path d="M6 10h4"/></svg>Caravans</a><a href="how.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>How it works</a><span class="sbsep">Your checks</span><a href="app.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Open the checker app</a></nav>
-<div class="sbfoot"><a class="cbtn sig" href="BargainFinder.apk" download>Get the Android app</a><small>Free · no sign-up · works offline · nothing you paste leaves your device</small></div></aside>
+<body class="over">
+
 
 <main>
-<section class="top"><div class="wrap"><div class="in"><div>
-  <p class="eyebrow">Deals board</p>
-  <h1>Every listing, one glance.</h1>
-  <p class="lead">Paste your saved-search alerts or a list of ads. Each one becomes a card with the asking price, the fair price and how far under market it is. Paste the same list again later and price drops are flagged.</p>
-</div>
-  <form class="paste" id="pasteF" autocomplete="off">
-    <textarea id="pasteT" aria-label="Paste listings" placeholder="One listing per line, e.g.&#10;2016 Toyota Hilux SR5 dual cab 168,000 km, $27,500, Warwick QLD&#10;Or paste a whole Carsales, Gumtree or Marketplace alert email"></textarea>
-    <div class="prow"><button class="btn ink" type="submit">Add to the board</button><button class="btn line" type="button" id="exBtn">Show examples</button><span class="msg" id="msg" aria-live="polite">Nothing you paste leaves this device. The board shares its list with Flip Pro.</span></div>
+<header class="banner bs ib dh" style="--bp:50% 60%"><img src="media/v14-beach-troopy.webp" srcset="media/v14-beach-troopy-900.webp 900w, media/v14-beach-troopy.webp 2000w" sizes="(max-width:700px) 100vw, 1000px" alt="LandCruiser Troop Carrier parked on a wide beach at dusk">
+  <div>
+    <p class="kick">Deals board</p>
+    <h1>Your listings, best deal first.</h1>
+    <p class="lead">Paste <span class="lg-only">your saved-search alerts or </span>a list of ads. Each one gets a fair price and how far under market it is.<span class="lg-only"> Paste the same list again later and price drops are flagged.</span></p>
+    <div class="dt-row"><div class="bsum" id="bsum" aria-live="polite"></div><button class="btn sand" type="button" id="addBtn" aria-expanded="false" aria-controls="addbox">Add your own listings</button></div>
+  </div>
+</header>
+
+<div class="addbox card" id="addbox" hidden>
+  <form id="pasteF" autocomplete="off">
+    <label for="pasteT">Paste your listings <span>One per line, or a whole alert email</span></label>
+    <textarea class="field-box" id="pasteT" rows="3" placeholder="2016 Hilux SR5 168,000 km $27,500 Warwick"></textarea>
+    <div class="prow"><button class="btn" type="submit">Add to the board</button><button class="btn line" type="button" id="exBtn">Show examples</button><span class="msg" id="msg" aria-live="polite">Nothing you paste leaves this device. The board shares its list with Flip Pro.</span></div>
   </form>
-</div></div></section>
-
-<div class="bar"><div class="wrap">
-  <div class="chips" role="group" aria-label="Filters" id="chips"></div>
-  <div class="meta"><span id="count"></span><label>Sort <select id="sort" aria-label="Sort by"><option value="under">Most under market</option><option value="drop">Biggest price drop</option><option value="cheap">Cheapest</option><option value="near">Nearest</option><option value="new">Newest</option></select></label></div>
-</div></div>
-
-<div class="wrap">
-  <div class="example" id="exNote" hidden>These are <b>example listings</b> to show how the board works. They aren't real ads. Paste your own above to replace them.</div>
-  <div class="grid" id="grid" aria-live="polite"></div>
 </div>
+
+<div class="bar card" id="bar">
+  <button class="btn line sm" type="button" id="fBtn" aria-expanded="false" aria-controls="chips">Filters</button>
+  <div class="chips" role="group" aria-label="Filters" id="chips"></div>
+  <label class="srt"><span>Sort</span><select id="sort" aria-label="Sort by"><option value="under">Most under market</option><option value="drop">Biggest drop</option><option value="cheap">Cheapest</option><option value="near">Nearest</option><option value="new">Newest</option></select></label>
+</div>
+
+<p class="example"><b id="count"></b> <span id="exNote" hidden><span class="nx-l">These are example listings with stock photos, to show how the board works.</span><span class="nx-s">Example listings with stock photos.</span> <a href="#addbox" id="addLink">Add your own</a> to replace them.</span><span class="nx-l"> Green is 5% or more under market, red is 5% or more over.</span></p>
+<div class="grid" id="grid" aria-live="polite"></div>
 </main>
 
-<p class="dnote">Values come from the Bargain Finder engine on this device: sold prices you've added in <a href="flippro.html">Flip Pro</a> first, then the built-in price guide and auction results. Photos are stock pictures of that kind of vehicle, not the ad's own photo. <a href="index.html">Back to the home page</a>.</p>
-<footer class="cfoot"><div class="in">
-<div><b style="font:800 1.3rem/1 var(--c-h)">Bargain<span style="color:#E5604F">/</span>Finder</b><p style="max-width:36ch;font-size:.93rem">The fair price of any listing in seconds, and the profit after every cost.</p></div>
-<div><b>Product</b><a href="index.html#demo">Check a listing</a><a href="app.html">The checker app</a><a href="flippro.html">Flip Pro</a><a href="flippro.html#rank">Under market finder</a><a href="BargainFinder.apk" download>Get the app</a></div>
-<div><b>About</b><a href="how.html">How it works</a><a href="how.html#trust">Why trust it</a><a href="how.html#expert">Under the hood</a><a href="how.html#faq">FAQ</a><a href="deals.html">Deals board</a><a href="privacy.html">Privacy</a></div>
-<div class="bot"><span>© 2026 Bargain Finder · Queensland, Australia</span><span>Photos: Pexels</span></div></div></footer>
+
 
 <script src="guide.js"></script>
 <script src="sales.js"></script>
@@ -152,19 +166,28 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:1.8rem 0;font-si
   var cfg = Object.assign({}, UM.CFG, store.get("fp_um", {})), examples = null;
   var F = { type: "all", price: "any", dist: "any", under: false }, sortBy = "under";
 
-  var TYPES = [["all", "All"], ["car", "Cars and utes"], ["bike", "Bikes and quads"], ["caravan", "Caravans"], ["boat", "Boats and jet skis"], ["trailer", "Trailers"], ["other", "Other"]];
+  var TYPES = [["all", "All types"], ["car", "Cars and utes"], ["bike", "Bikes and quads"], ["caravan", "Caravans"], ["boat", "Boats, jet skis"], ["trailer", "Trailers"], ["other", "Other"]];
   var PRICES = [["any", "Any price"], ["5", "Under $5k"], ["20", "$5k to $20k"], ["50", "$20k to $50k"], ["50+", "$50k+"]];
   var DISTS = [["any", "Any distance"], ["100", "Within 100 km"], ["300", "Within 300 km"]];
   var FLAG = { wovr: "Written off", nopapers: "No papers", stolen: "Stolen check", finance: "Finance owing", scam: "Scam signs", odometer: "Low km for its age", rust: "Rust", needswork: "Needs work", norego: "No rego", flood: "Flood damage", hail: "Hail damage", toogood: "Too good to be true" };
 
-  function photo(r, e) {   // a stock photo of that kind of thing (the ad's own photo isn't in pasted text)
+  function photo(r, e) {   // a stock photo only when it really shows that kind of thing; otherwise null (a plain type block)
     var t = (r.title || "").toLowerCase();
-    if (r.cat === "caravan") return "caravan-modern"; if (r.cat === "trailer") return "trailer-hitch"; if (r.cat === "boat") return "boat-trailer";
-    if (r.cat === "bike") return /rzr|maverick|side.?by|buggy|sxs|utv|can.?am x3/.test(t) ? "rzr-turbo" : /quad|atv|sportsman|outlander|four.?wheeler/.test(t) ? "buggy-orange" : /crf|yz|kx|ktm|exc|dirt|mx|enduro|wr\d/.test(t) ? "motocross-air" : "motorbike";
-    if (e && e.cat === "car") return /hilux|ranger|d.?max|triton|navara|bt.?50|amarok|land.?cruiser|patrol|prado|pajero|ute|4x4|4wd/.test(t) ? "ute-ranger" : /mustang|camaro|corvette|challenger|gt\b|ss\b|v8/.test(t) ? "car-challenger" : "car-white-garage";
-    if (/mower/.test(t)) return "mower"; if (/rolex|omega|watch/.test(t)) return "watch-rolex-gold";
-    return "car-key";
+    if (r.cat === "caravan") return /camper/.test(t) ? "v15-camper" : "prado-jayco";
+    if (r.cat === "boat") return /waverunner/.test(t) ? "v15-jetski" : /jet.?ski|sea.?doo|pwc/.test(t) ? "jetski" : "boat-tinnie-tas";
+    if (r.cat === "trailer") return "box-trailer";
+    if (r.cat === "bike") return /rzr|maverick|side.?by|sxs|utv|can.?am x3/.test(t) ? "v14-deal-rzr" : /quad|atv|sportsman|outlander|four.?wheeler/.test(t) ? (/honda|trx/.test(t) ? "v15-quad" : "quad-blue") : /crf250l/.test(t) ? "v15-crf" : /crf|yz|kx|ktm|exc|dirt|mx|enduro|wr\d/.test(t) ? "dirtbike-dust" : "motorbike";
+    if (/d.?max/.test(t)) return "v15-dmax"; if (/triton/.test(t)) return "ute-triton"; if (/landcruiser|prado|patrol/.test(t)) return "v15-lc80";
+    if (/hilux/.test(t)) return "v15-hilux"; if (/ranger/.test(t)) return "v15-ranger";
+    if (/navara|bt.?50|amarok|ute|dual cab|tray/.test(t)) return "ute-tray-nsw";
+    if (e && e.cat === "car") return /challenger/.test(t) ? "car-challenger" : /corvette/.test(t) ? "car-corvette-red" : "corolla-ascent";
+    if (/mower/.test(t)) return "mower"; if (/rolex/.test(t)) return "watch-rolex-gold";
+    return "corolla-ascent";
   }
+  function typeName(r, e) { var t = (r.title || "").toLowerCase();
+    if (/hilux|d.?max|triton|navara|bt.?50|amarok|ute|dual cab/.test(t)) return "Ute";
+    if (/quad|atv|outlander|sportsman/.test(t)) return "Quad"; if (/jet.?ski|waverunner|sea.?doo/.test(t)) return "Jet ski";
+    return { car: "Car", bike: "Bike", caravan: "Caravan", boat: "Boat", trailer: "Trailer" }[r.cat] || (e && e.cat === "car" ? "Car" : "Listing"); }
   function typeOf(r) { return ["car", "bike", "caravan", "boat", "trailer"].indexOf(r.cat) >= 0 ? r.cat : "other"; }
 
   function build(list) {   // value every listing: Flip Pro's ranking (sold prices, costs), with the engine's guide price where there are no sold prices yet
@@ -185,12 +208,12 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:1.8rem 0;font-si
     });
   }
 
-  function chipsUI() {
-    var row = function (key, list) { return list.map(function (c) { return '<button type="button" class="chip" data-k="' + key + '" data-v="' + c[0] + '" aria-pressed="' + (F[key] === c[0]) + '">' + esc(c[1]) + "</button>"; }).join(""); };
-    $("chips").innerHTML = row("type", TYPES) + '<span class="sep"></span>' + row("price", PRICES) + '<span class="sep"></span>' + row("dist", DISTS) +
-      '<span class="sep"></span><button type="button" class="chip" data-k="under" aria-pressed="' + F.under + '">15%+ under market</button>';
-    [].forEach.call($("chips").querySelectorAll(".chip"), function (b) { b.onclick = function () {
-      if (b.dataset.k === "under") F.under = !F.under; else F[b.dataset.k] = b.dataset.v; chipsUI(); draw(); }; });
+  function chipsUI() {   // filters as drop-downs and one switch (a website form, not app chips)
+    var sel = function (key, label, list) { return '<select data-k="' + key + '" aria-label="' + label + '">' + list.map(function (c) { return '<option value="' + c[0] + '"' + (F[key] === c[0] ? " selected" : "") + ">" + esc(c[1]) + "</option>"; }).join("") + "</select>"; };
+    $("chips").innerHTML = sel("type", "Type", TYPES) + sel("price", "Price", PRICES) + sel("dist", "Distance", DISTS) +
+      '<label class="fchk"><input type="checkbox" data-k="under"' + (F.under ? " checked" : "") + "> <span>15%+ under<span class=\"lg-only\"> only</span></span></label>";
+    [].forEach.call($("chips").querySelectorAll("select"), function (s) { s.onchange = function () { F[s.dataset.k] = s.value; showAll = false; draw(); }; });
+    $("chips").querySelector("[data-k=under]").onchange = function (e) { F.under = e.target.checked; draw(); };
   }
 
   function keep(d) {
@@ -211,20 +234,25 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:1.8rem 0;font-si
   };
 
   function card(d) {
-    var u = d.under, cls = d.major ? "b-bad" : u == null ? "b-none" : u >= 0.15 ? "b-good" : u >= -0.05 ? "b-fair" : "b-bad";
-    var badge = u == null ? "No value yet" : u >= 0 ? Math.round(u * 100) + "% under market" : Math.round(-u * 100) + "% over market";
-    if (d.major) badge = "Red flag · " + badge;   // cheap because something is wrong: never shown as a green deal
-    var facts = [d.year ? "" + d.year : "", d.km ? "" + d.km.toLocaleString("en-AU") + " km" : "", d.town ? "" + esc(d.town) : "", d.dist != null ? (d.distGuess ? "about " : "") + d.dist + " km from you" : ""].filter(Boolean);
-    var note = d.profit != null ? "Flip it: <b>" + UM.pct(d.roi) + " profit, about " + money(d.profit) + "</b> after costs" + (d.star ? " · a BUY" : "")
-      : d.from === "guide" ? "Fair price from the built-in guide" + (d.conf === "low" ? " (rough guess)" : "") + "." : "Not enough to value it yet. Add sold prices in Flip Pro.";
+    var u = d.under, cls = d.major ? "flag" : u == null ? "none" : u >= 0.05 ? "good" : u > -0.05 ? "fair" : "bad";
+    var gap = d.fair ? Math.abs(d.fair - d.x.price) : 0, pct = u == null ? 0 : Math.round(Math.abs(u) * 100);
+    // the saving leads; asking and fair price sit under it. Cheap because something is wrong is never shown as a green deal.
+    var big = d.major ? "Red flag" : u == null ? "No value yet" : Math.abs(u) < 0.05 ? "Fair price" : pct + "% " + (u > 0 ? "under" : "over");
+    var sub = d.major ? "Cheap for a reason" : u == null ? "Add sold prices in Flip Pro" : gap < 100 ? "Right on market" : money(gap) + (u > 0 ? " under" : " over") + " market";
+    var facts = [d.year ? d.year : "", d.km ? "" + d.km.toLocaleString("en-AU") + " km" : "", d.town ? esc(d.town) : "", d.dist != null ? (d.dist < 5 ? "Local" : (d.distGuess ? "about " : "") + d.dist + " km away") : ""].filter(Boolean);
+    var note = d.profit != null ? "Flip it: <b>" + UM.pct(d.roi) + " profit, about " + money(d.profit) + "</b> after costs"
+      : d.from === "guide" ? (d.conf === "low" ? "Rough guess: compare it with a few similar listings." : "") : "";
     var link = d.x.link && /^https?:\/\//.test(d.x.link) ? '<a class="btn line sm" href="' + esc(d.x.link) + '" target="_blank" rel="noopener">See the ad</a>' : "";
-    return '<article class="card"><div class="ph"><img src="media/' + photo(d.r.cat ? d.r : { cat: d.cat, title: d.x.title }, d.e) + '.webp" alt="" loading="lazy"><span class="stock">Stock photo</span>' +
-      '<span class="badge ' + cls + '">' + badge + "</span>" + (d.drop ? '<span class="drop">▼ Down ' + money(d.drop) + "</span>" : "") + "</div>" +
-      '<div class="body"><h3>' + esc(d.x.title) + '</h3><div class="prices"><div><span>Asking</span><b>' + money(d.x.price) + '</b></div><div><span>Fair price</span><b>' + (d.fair ? money(d.fair) : "?") + "</b></div></div>" +
-      (facts.length ? '<div class="facts">' + facts.map(function (f) { return "<span>" + f + "</span>"; }).join("") + "</div>" : "") +
+    var pr = d.r.cat ? d.r : { cat: d.cat, title: d.x.title }, pf = photo(pr, d.e);
+    var title = esc(d.x.title.replace(/\s*\d{1,3},?\d{3}\s?km\b/i, "").replace(/\s+(statutory|repairable) write-?off\b/i, "")).replace(/(\S+-\S+)/g, '<span class="nb">$1</span>');
+    return '<article class="card dc ' + cls + '"><div class="ph' + (pf ? "" : " noph") + '">' + (pf ? '<img src="media/' + pf + '.webp" alt="" loading="lazy">' : '<span class="tn">' + typeName(pr, d.e) + "</span>") +
+      (d.drop ? '<span class="drop">▼ Down ' + money(d.drop) + "</span>" : "") + "</div>" +
+      '<div class="body"><h3 role="heading" aria-level="2">' + title + "</h3>" +
+      (facts.length ? '<div class="lfacts">' + facts.map(function (f) { return "<span>" + f + "</span>"; }).join("") + "</div>" : "") +
       (d.flags.length ? '<div class="flags">' + d.flags.map(function (k) { return "<span>" + esc(FLAG[k] || k) + "</span>"; }).join("") + "</div>" : "") +
-      (d.drop ? '<p class="note">' + esc(UM.priceNote(d.x)) + "</p>" : "") + '<p class="note">' + note + "</p>" +
-      '<div class="acts"><button class="btn ink sm" data-check="' + d.n + '">Check it in full</button>' + link + (examples ? "" : '<button class="btn line sm" data-gone="' + esc(d.x.id) + '" aria-label="Remove ' + esc(d.x.title) + '">Gone</button>') + "</div></div></article>";
+      (d.drop ? '<p class="note dn">' + esc(UM.priceNote(d.x)) + "</p>" : "") + '<p class="note">' + note + "</p></div>" +
+      '<div class="deal"><b class="dv">' + big + '</b><span class="dw">' + sub + '</span><span class="pr">Asking <b>' + money(d.x.price) + "</b> · Fair <b>" + (d.fair ? money(d.fair) : "?") + "</b></span></div>" +
+      '<div class="acts"><button class="btn sm" data-check="' + d.n + '"><span class="t-l">Check it in full</span><span class="t-s">Check it \u2192</span></button>' + link + (examples ? "" : '<button class="btn line sm" data-gone="' + esc(d.x.id) + '" aria-label="Remove ' + esc(d.x.title) + '">Gone</button>') + "</div></article>";
   }
 
   var built = [], showAll = false;
@@ -232,13 +260,17 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:1.8rem 0;font-si
   function draw() {
     $("exNote").hidden = !examples;
     var list = built.filter(keep).sort(SORTS[sortBy]), grid = $("grid");
-    $("count").textContent = built.length ? list.length + " of " + built.length + " listings" : "";
-    if (!built.length) { grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><h2>No listings yet</h2><p>Paste a saved-search alert or a list of ads above, or tap <b>Show examples</b> to see how it works.</p></div>'; return; }
+    var shown = Math.min(list.length, showAll ? list.length : (innerWidth < 1000 ? 5 : innerWidth < 1300 ? 6 : (sortBy === "under" ? 9 : 10)));
+    (function () { var b = $("bsum"); if (!b) return; if (!built.length) { b.innerHTML = ""; return; }
+      var u = built.filter(function (d) { return d.under != null && d.under >= 0.03 && !d.major; }), best = list[0], dr = built.filter(function (d) { return d.drop > 0; }).length;
+      b.innerHTML = "<span><b>" + built.length + "</b>listings</span><span><b>" + u.length + "</b>under market</span><span><b>" + dr + "</b>price drops</span>" +
+        (best && best.under > 0 && !best.major ? '<span class="bb"><b>' + Math.round(best.under * 100) + "% under</b>Top pick: " + BFS.esc(best.x.title.split(/ \d{2,3},?\d{3} ?km/)[0]) + "</span>" : ""); })();
+    $("count").textContent = built.length ? "Showing " + shown + " of " + list.length + (list.length < built.length ? " (" + built.length + " in all)" : "") + "." : "";
+    if (!built.length) { grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><h2>No listings yet</h2><p>Tap <b>Add your own listings</b> above and paste a saved-search alert or a list of ads.</p></div>'; return; }
     if (!list.length) { grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><h2>Nothing matches those filters</h2><p>Try fewer filters.</p></div>'; return; }
-    var lim = showAll || matchMedia("(max-width:700px)").matches ? list.length : matchMedia("(min-width:1300px)").matches ? 8 : 6;   // long lists: first rows, then "Show all"
-    if (lim < list.length) $("count").textContent = "Showing " + lim + " of " + list.length + " listings" + (list.length < built.length ? " (" + built.length + " in all)" : "");
-    grid.innerHTML = list.slice(0, lim).map(card).join("") + (list.length > lim ? '<div class="more" style="grid-column:1/-1"><button class="btn line" type="button" id="allBtn">Show all ' + list.length + " listings</button></div>" : "");
-    if ($("allBtn")) $("allBtn").onclick = function () { showAll = true; draw(); };
+    var lim = innerWidth < 1000 ? 5 : innerWidth < 1300 ? 6 : (sortBy === "under" ? 9 : 10), more = list.length > lim && !showAll; grid.innerHTML = (more ? list.slice(0, lim) : list).map(card).join("") + (more ? '<div class="moreRow" style="grid-column:1/-1"><button class="btn line" type="button" id="showAll">Show all ' + list.length + ' listings</button></div>' : "");
+    (function () { var f = grid.firstElementChild; if (sortBy === "under" && f && f.classList.contains("good")) { f.classList.add("top"); var b = f.querySelector(".body"); if (b) b.insertAdjacentHTML("afterbegin", '<span class="tlab">Best deal on the board</span>'); } })();
+    if (more) $("showAll").onclick = function () { showAll = true; draw(); };
     [].forEach.call(grid.querySelectorAll("[data-check]"), function (b) { b.onclick = function () {
       var d = built[+b.dataset.check]; store.set("bf_web_paste", null);
       try { localStorage.setItem("bf_web_paste", (d.x.text || d.x.title) + "\n$" + d.x.price + (d.x.loc ? "\n" + d.x.loc : "")); } catch (e) {}
@@ -261,22 +293,25 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:1.8rem 0;font-si
     examples = UM.readListings([
       "2016 Toyota Hilux SR5 dual cab 4x4 auto 168,000 km, $27,500, Warwick QLD",
       "2019 Ford Ranger XLT dual cab 92,000 km, $38,900, Toowoomba QLD",
-      "2014 Hyundai i30 Active 155,000 km statutory write-off, $6,900, Tenterfield NSW",
+      "2012 Toyota Corolla Ascent 180,000 km statutory write-off, $5,900, Tenterfield NSW",
       "2020 Polaris RZR XP 1000 registered, $18,000, Toowoomba QLD",
       "2018 Honda CRF250L 14,000 km, $4,200, Stanthorpe QLD",
-      "2017 Can-Am Outlander 650 quad, $7,900, Inverell NSW",
+      "2019 Honda TRX420 quad, $6,600, Inverell NSW",
       "2015 Yamaha WaveRunner VX jet ski, $7,500, Gold Coast QLD",
       "2019 Isuzu D-Max LS-U 110,000 km, $26,000, Armidale NSW",
-      "Box trailer 7x5 tandem, $950, Stanthorpe QLD",
-      "2012 Toyota Corolla Ascent 180,000 km, $8,990, Brisbane QLD"
+      "2019 Jayco Swan Outback camper trailer, $21,000, Stanthorpe QLD",
+      "1996 Toyota LandCruiser 80 Series GXL 4.2 diesel 340,000 km, $36,500, Gympie QLD"
     ].join("\n"));
     // two of the examples were seen before at a higher price, to show the price-drop tag
     examples[0].first = 29500; examples[0].seen = "12 Nov"; examples[3].first = 19500; examples[3].seen = "10 Nov"; examples[3].drops = 2;
     $("exBtn").textContent = "Hide examples"; rebuild();
   };
   $("sort").onchange = function () { sortBy = $("sort").value; draw(); };
-  chipsUI(); rebuild();
-  if (!items.length) $("exBtn").click();   // an empty board shows the labelled examples, so new visitors see what it does
+  function openAdd(o) { $("addbox").hidden = !o; $("addBtn").setAttribute("aria-expanded", o); $("addBtn").textContent = o ? "Close" : "Add your own listings"; if (o) { try { $("pasteT").focus({ preventScroll: true }); } catch (e) {} } }
+  $("addBtn").onclick = function () { openAdd($("addbox").hidden); };
+  $("addLink").onclick = function (e) { e.preventDefault(); openAdd(true); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  $("fBtn").onclick = function () { var o = $("bar").classList.toggle("open"); $("fBtn").setAttribute("aria-expanded", o); };
+  chipsUI(); if (!items.length) $("exBtn").onclick(); else rebuild();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
 })();
 </script>

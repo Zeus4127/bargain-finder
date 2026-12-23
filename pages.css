@@ -1,0 +1,43 @@
+/* Bargain Finder 9: Gum and Dirt. Calculator and chart pieces. */
+.panel{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:clamp(1.1rem,2.4vw,1.9rem)}
+.seg{display:flex;flex-wrap:nowrap;gap:.25rem;margin-bottom:1.4rem;background:rgba(30,27,24,.08);border-radius:99px;padding:4px}
+.seg button{flex:1;border:0;border-radius:99px;background:transparent;padding:.6rem .5rem;font:700 .95rem/1 "BF Text";cursor:pointer;color:var(--ink);white-space:nowrap;transition:background .2s}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:0 4px 10px rgba(30,27,24,.25)}
+.seg.mini{margin:0;display:inline-flex}.seg.mini button{font-size:.88rem;padding:.5rem .8rem}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:var(--soft);box-shadow:inset 0 1px 3px rgba(0,0,0,.2)}
+input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:var(--soft)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;background:var(--accent);border:4px solid #fff;border-radius:50%;box-shadow:0 4px 10px rgba(70,40,15,.4)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;background:var(--accent);border:4px solid #fff;border-radius:50%;box-shadow:0 4px 10px rgba(70,40,15,.4)}
+.fine{font-size:.88rem;color:var(--mute);margin-top:.9rem}
+/* chart */
+.chart{width:100%;height:auto;display:block}
+.chart .ax{font:600 13px "BF Text";fill:#473C31}
+.chart .el{font:750 13.5px "BF Text";fill:#1E1B18}.chart .ev{font:600 12.5px "BF Text";fill:#473C31}
+.legend{display:none}
+.depPick{display:flex;flex-wrap:wrap;gap:.4rem .5rem;margin-bottom:1rem}
+.depPick button{border:0;border-radius:99px;background:rgba(30,27,24,.07);padding:.5rem .85rem;font:650 .92rem/1 "BF Text";cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;gap:.45rem;transition:background .15s}
+.depPick button:hover{background:rgba(30,27,24,.13)}
+.depPick button i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--mute);flex:none}
+.depPick button i.s1{border-radius:2px}.depPick button i.s2{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}.depPick button i.s3{border-radius:1px;transform:rotate(45deg) scale(.86)}.depPick button i.s4{border-radius:0;clip-path:polygon(0 0,100% 0,50% 100%)}
+.depPick button[aria-pressed="true"]{background:var(--card);box-shadow:0 4px 12px rgba(70,40,15,.18)}
+.mk{display:inline-block;flex:none;width:12px;height:12px;border-radius:50%}.mk.s1{border-radius:2px}.mk.s2{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}.mk.s3{border-radius:1px;transform:rotate(45deg) scale(.86)}.mk.s4{border-radius:0;clip-path:polygon(0 0,100% 0,50% 100%)}
+.depPick button[aria-pressed="true"] i{box-shadow:none}
+.depBar{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:center;margin-bottom:1rem}
+.depOwn{display:flex;gap:.5rem;flex:0 1 26rem}
+.depOwn input{flex:1;min-width:0;border:0;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--line);padding:.7rem 1.1rem;font:500 1rem/1 "BF Text";background:var(--card);color:var(--ink);outline:0}
+.depOwn input:focus{box-shadow:inset 0 0 0 2px var(--ink)}
+.depOwn input::placeholder{color:var(--mute)}
+.depYrs{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-weight:700;font-size:.95rem;margin-left:auto}
+.depYrs select{margin-left:.3rem}
+.depChart{position:relative}
+.depTip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:#fff;border-radius:12px;padding:.6rem .8rem;font-size:.84rem;line-height:1.45;min-width:11rem;transform:translateX(-50%);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.depTip b{display:block;font-size:.9rem;margin-bottom:.2rem}
+.depTip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:.4rem}
+.keep{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:16px;margin-top:1.4rem}
+.keep>div{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:1rem 1.1rem}
+.keep small{display:block;font-weight:650;color:var(--mute);font-size:.88rem}
+.keep b{font:900 2.2rem/1.1 var(--hfont);letter-spacing:-.03em}
+.keep .bar{height:8px;border-radius:99px;overflow:hidden;background:var(--soft);margin-top:.5rem}
+.keep .bar span{display:block;height:100%;border-radius:99px}
+@media (max-width:999px){.depYrs{margin-left:0}.seg button{font-size:.84rem;padding:.55rem .2rem}}

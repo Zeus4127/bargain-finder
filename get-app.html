@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get the app · Bargain Finder</title>
+<meta name="description" content="Download the free Bargain Finder app for Android. Share any ad to check its price, works offline, no account.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><meta name="theme-color" content="#9C3D1F">
+<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="pages.css">
+<script src="site.js"></script>
+<style>
+.gh{display:grid;grid-template-columns:1.1fr 1fr;align-items:end;gap:1rem 24px}
+.gh h1{font-size:clamp(2.2rem,3.4vw,3.2rem);max-width:12em}
+.gh .lead{max-width:29rem;margin:0 0 .25rem;font-size:1.06rem}
+/* photo beside the install card */
+.ga{display:grid;grid-template-columns:1fr;gap:24px;margin-top:1.6rem}
+@media (min-width:1260px){.ga-dl{padding:44px 48px!important}.ga-dl .inst li{padding-top:1.25rem;padding-bottom:1.25rem}.gx li{padding:1.6rem 0 1.7rem}.gx{margin-top:4.6rem}.facts{margin-top:4.2rem}}
+@media (min-width:1000px){.ga-dl{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);column-gap:48px;align-items:start}.ga-dl h2{grid-column:1}.ga-dl .inst{grid-column:2;grid-row:1/span 3;margin:0!important}.ga-dl .btn{grid-column:1;margin-top:1rem}.ga-n{grid-column:1;margin-top:1.2rem!important}}
+.ga-ph{margin:0;min-height:380px;box-shadow:var(--sh2)}
+.ga-ph img{position:absolute;inset:0;object-position:50% 46%}
+.ga-ph .cap{font:900 1.5rem/1.1 var(--hfont);letter-spacing:-.02em;padding:70px 24px 22px}
+.ga-dl{display:flex;flex-direction:column;padding:26px 30px 26px}
+.ga-dl h2{font-size:1.9rem}
+.inst{counter-reset:i;list-style:none;margin:1rem 0 1.4rem}
+.inst li{counter-increment:i;position:relative;padding:.85rem 0 .85rem 3rem;border-top:1px solid var(--line);font-size:1.04rem;line-height:1.4}
+.inst li:first-child{border-top:0}
+.inst li::before{content:counter(i);position:absolute;left:0;top:.75rem;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gum);color:#fff;font:800 1rem/1 "BF Text"}
+.ga-dl .btn{align-self:flex-start;min-height:54px;padding:.8rem 1.8rem;font-size:1.08rem}
+.ga-n{margin-top:1.4rem;padding-top:1.1rem;border-top:1px solid var(--line);font-size:.96rem;color:var(--mute);line-height:1.5}
+.ga-n a{color:var(--ink);font-weight:700}
+/* what the app adds */
+.gx{margin-top:3rem}
+.gx ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0 32px;margin-top:1.2rem;border-top:2px solid var(--ink)}
+.gx li{padding:1.05rem 0 1.15rem;border-bottom:1px solid var(--line);color:var(--mute);font-size:1rem;line-height:1.45}
+.gx li:nth-last-child(-n+4){border-bottom:0}
+.gx b{display:block;font:900 1.3rem/1.15 var(--hfont);letter-spacing:-.02em;color:var(--ink);margin-bottom:.3rem}
+.gx a{color:var(--ink);font-weight:700}
+.facts{margin-top:2.6rem;border-radius:var(--r);padding-left:34px;padding-right:34px;box-shadow:var(--sh2)}
+@media (min-width:1260px){
+ .ga{margin-top:2rem}.ga-ph{min-height:600px}
+ .ga-dl{padding:36px 40px 34px}.ga-dl h2{font-size:2.3rem}
+ .inst{margin:1.4rem 0 1.9rem}.inst li{padding:1.35rem 0 1.35rem 3.5rem;font-size:1.16rem}.inst li::before{top:1.15rem;width:40px;height:40px}
+ .ga-n{margin-top:auto;font-size:1rem}
+ .gx{margin-top:5rem}.gx ul{margin-top:1.4rem}.gx li{padding:1.5rem 0 1.6rem;font-size:1.06rem}.gx b{font-size:1.5rem;margin-bottom:.4rem}
+ .facts{margin-top:4.6rem;padding-top:44px;padding-bottom:44px}
+}
+@media (max-width:1259px){.ga-dl{padding:22px 22px}.gx ul{gap:0 22px}}
+@media (max-width:999px){
+ .gh{display:block}.gh h1{font-size:2rem}.gh .lead{margin-top:.6rem;font-size:1rem;max-width:none}
+ .ga{grid-template-columns:1fr;gap:12px;margin-top:1.1rem}
+ .ga-ph{min-height:0;height:170px}.ga-ph img{object-position:50% 52%}.ga-ph .cap{font-size:1.25rem;padding:40px 16px 14px}
+ .ga-dl{padding:18px 16px 18px}.ga-dl h2{font-size:1.5rem}
+ .inst{margin:.6rem 0 1.1rem}.inst li{padding:.7rem 0 .7rem 2.7rem;font-size:1rem}.inst li::before{width:30px;height:30px;top:.65rem}
+ .ga-dl .btn{align-self:stretch}
+ .gx{margin-top:2rem}
+ .gx ul{grid-template-columns:1fr 1fr;gap:0 18px;margin-top:.9rem}
+ .gx li{padding:.8rem 0 .9rem;font-size:.94rem}.gx li:nth-last-child(-n+4){border-bottom:1px solid var(--line)}.gx li:nth-last-child(-n+2){border-bottom:0}
+ .gx b{font-size:1.12rem}
+ .facts{margin-top:1.6rem;padding-left:18px;padding-right:18px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="op op-app"><div class="wd"><p class="kick">Get the app</p><h1>Check listings the second they appear.</h1>
+    <p class="lead">The same checker as this website, on your Android phone. Share an ad straight from Facebook or Gumtree, and get deal alerts if you want them.</p><a class="btn sand" style="margin-top:20px" href="BargainFinder.apk" download>Download for Android (19 MB)</a></div>
+    <div class="shot"><img class="bg" src="media/phone-field.webp" alt="Holding a phone out in a grassy paddock"><img class="ph" src="media/app-result.webp" width="780" height="1688" alt="The app's answer for a 2016 HiLux: bargain, fair price $38,100, offer about $25,600"></div>
+  </header>
+  <section class="ga">
+    <div class="card ga-dl">
+      <h2>Install it on Android</h2>
+      <ol class="inst">
+        <li>Tap the download button on your Android phone.</li>
+        <li>Open the file when it finishes.</li>
+        <li>Allow installing from your browser when Android asks. It isn't on the Play Store yet.</li>
+      </ol>
+      <a class="btn" href="BargainFinder.apk" download>Download for Android (19 MB)</a>
+      <p class="ga-n">On an iPhone or a computer? Use the checker on this website: <a href="index.html">Check a listing</a>. You can also add it to your home screen from the browser's share menu.</p>
+    </div>
+  </section>
+  <section class="gx" aria-labelledby="gxH">
+    <h2 id="gxH">What the app adds.</h2>
+    <ul>
+      <li><b>Share to check</b>Share an ad from any app and see the price.</li>
+      <li><b>Deal alerts</b>Optional, off until you turn it on.</li>
+      <li><b>Works offline</b>Check a listing in a paddock.</li>
+      <li><b>No account</b>Nothing you paste is uploaded. <a href="privacy.html">Privacy</a></li>
+      <li><b>Reads screenshots</b>It reads the text in a screenshot on your phone. Your pictures are not uploaded.</li>
+      <li><b>Saved items and history</b>What you save stays on your phone.</li>
+      <li><b>Inspection checklists</b>For when you go to see it in person.</li>
+      <li><b>Backups</b>Keep a copy of everything you've saved.</li>
+    </ul>
+  </section>
+  <section class="facts" aria-label="What is built into the app">
+    <div><b>1,628</b><span>real auction results</span><small>built in, so it works offline</small></div>
+    <div><b>56</b><span>car makes</span><small>Corolla to Porsche</small></div>
+    <div><b>55</b><span>towns mapped</span><small>with real road distances</small></div>
+    <div><b>11</b><span>red-flag checks</span><small>write-offs, money owing, scams</small></div>
+  </section>
+</main>
+</body>
+</html>

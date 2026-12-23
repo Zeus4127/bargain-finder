@@ -4,3 +4,23 @@ Photos (Pexels ids): 8229756 hero road, 38212765 caravan road, 35751901 Tenterfi
 15267106 boat, 37517717 trailer hitch, 20296343 motorbike, 9229821 mower, 6870295 mechanic, 7144207 keys handshake, 97075 car key.
 Videos (Pexels ids): 27025794 outback drive, 8152829 caravan dirt road, 8987018 man inspecting a car.
 Added 17 Nov 2026 (Pexels ids): 3809175 Rolex, 20706251 Dodge Challenger, 24589327 Corvette, 5028193 Toyota 86 at night, 27639784 white sports car, 19133798 RZR Turbo R, 12608565 RZR in sand (hero), 9718176 motocross, 14585894 + 35112800 dune buggies.
+Added 24 Nov 2026 with zac OK ("Yes, start fixes") (Pexels ids): 37934196 4WD at Rainbow Beach QLD (ute-4wd-qld), 12231771 tray-back ute at Rosebank NSW (ute-tray-nsw, cropped), 14936593 brass and coins (collect-brass).
+Removed from media 24 Nov: ute-ranger.webp (Ford badge) -> media_unused\.
+Added 25 Nov 2026 (Pexels ids, free licence): 16530753 Isuzu D-Max (ute-dmax), 15244414 Mitsubishi Triton/L200 in Victoria, plate blurred (ute-triton), 37436475 quad bike (quad-red), 14088842 jet ski (jetski), 8957803 tinnie in Tasmania (boat-tinnie-tas), 7163672 caravan in hills at sunset (caravan-sunset).
+Added 25 Nov 2026 (6.4 redesign): caravan-day.webp = the sunny caravan-lake photo above (Pexels, already in media_raw\caravan-lake.jpg), with the brand names, number plate, spare-tyre logo and the child in the window blurred (tools: _review_2026-11-25_redesign\tools\make_caravan_day.py). Used for the Caravans header, caravan cards and the van check, labelled Stock photo. No new download used. Photos are swappable.
+px_tow-caravan-outback.jpg - Pexels photo 15823488, https://www.pexels.com/photo/15823488/ (free Pexels licence), downloaded 15 Dec 2026
+px_4wd-beach.jpg - Pexels photo 37934191, https://www.pexels.com/photo/37934191/ (free Pexels licence), downloaded 15 Dec 2026
+px_4wd-sunrise.jpg - Pexels photo 37934196, https://www.pexels.com/photo/37934196/ (free Pexels licence), downloaded 15 Dec 2026
+px_dirtbike-dust.jpg - Pexels photo 28610195, https://www.pexels.com/photo/28610195/ (free Pexels licence), downloaded 15 Dec 2026
+px_mechanic-outdoor.jpg - Pexels photo 8478220, https://www.pexels.com/photo/8478220/ (free Pexels licence), downloaded 15 Dec 2026
+px_quad-blue.jpg - Pexels photo 33479106, https://www.pexels.com/photo/33479106/ (free Pexels licence), downloaded 15 Dec 2026
+px_car-sunset.jpg - Pexels photo 34450841, https://www.pexels.com/photo/34450841/ (free Pexels licence), downloaded 15 Dec 2026
+px_car-gosses-bluff.jpg - Pexels photo 4993163, https://www.pexels.com/photo/4993163/ (free Pexels licence), downloaded 15 Dec 2026
+Added 15 Dec 2026 (Pexels ids): 5447474 silver hatchback at sunset (car-sunset; badge blurred), plus tow-caravan-outback, 4wd-beach, 4wd-sunrise, dirtbike-dust, mechanic-outdoor, quad-blue, car-gosses-bluff (px_ files in media_raw; plates blurred where readable). Replaced the earlier Seat photo (kept in media_raw as px_car-sunset_seat-turkey.jpg only).
+corolla-ascent.webp - "2012-2014 Toyota Corolla (ZRE182R) Ascent hatchback" by Mic from Reading, CC BY 2.0, https://commons.wikimedia.org/wiki/File:2012-2014_Toyota_Corolla_(ZRE182R)_Ascent_hatchback_(16680130331).jpg - downloaded 15 Dec 2026 (resized, plate blurred)
+dmax-ute.webp - "Isuzu D-Max Ute" by Jeremy from Sydney, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Isuzu_D-Max_Ute_(16030029076).jpg - downloaded 15 Dec 2026 (resized, plate blurred)
+prado-jayco.webp - "Toyota Land Cruiser Prado + Jayco Starcraft, Bunda Cliffs, 2017 (01)" by Bahnfrend, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Toyota_Land_Cruiser_Prado_%2B_Jayco_Starcraft,_Bunda_Cliffs,_2017_(01).jpg - downloaded 15 Dec 2026 (resized, plate blurred)
+hilux-sr5-2016.webp - "2016 Toyota HiLux (GUN136R) SR5 4-door utility (2018-09-03) 01" by EurovisionNim, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2016_Toyota_HiLux_(GUN136R)_SR5_4-door_utility_(2018-09-03)_01.jpg - downloaded 15 Dec 2026 (resized, plate blurred)
+offroad-caravan.webp - "Masterpiece-caravans-4" by GoRV (Max Taylor), CC0, https://commons.wikimedia.org/wiki/File:Masterpiece-caravans-4.jpg - downloaded 15 Dec 2026
+box-trailer.webp - Pexels photo 40952511, Pexels licence (free to use), https://www.pexels.com/photo/40952511/ - downloaded 15 Dec 2026 (resized, rear plate area blurred)
+mechanic-hilux.webp - Pexels photo 12555013, Pexels licence (free to use), https://www.pexels.com/photo/12555013/ - downloaded 15 Dec 2026 (resized)

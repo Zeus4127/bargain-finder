@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Price guides · Bargain Finder</title>
+<meta name="description" content="How fast utes, cars, side-by-sides, motorbikes and more lose value, worked out live by the Bargain Finder engine.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><meta name="theme-color" content="#9C3D1F">
+<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="pages.css">
+<script src="site.js"></script>
+<style>
+.gh{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;gap:1rem 14px}.gh>div{grid-column:span 4}.gh .lead{grid-column:span 2}
+.gh h1{font-size:clamp(2.2rem,3.4vw,3.2rem)}
+.gh .lead{max-width:27rem;margin:0 0 .25rem;font-size:1.08rem;text-wrap:balance}
+/* pick a type: six photos */
+.types{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:1.5rem}
+.types figure{height:200px;cursor:pointer;margin:0;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.types figure:hover{transform:translateY(-5px);box-shadow:var(--sh2)}
+html[data-depth="off"] .types figure:hover{transform:none}
+.types .cap{z-index:1;font:900 1.3rem/1.05 var(--hfont);letter-spacing:-.02em;padding:44px 14px 12px}
+.types .cap small{display:block;font:600 .84rem/1.3 "BF Text";letter-spacing:0;margin-top:.25rem}
+.types figure[aria-pressed="true"]{outline:4px solid var(--brass);outline-offset:-4px}
+.types figure:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#depType{display:none!important}
+.swipe{display:none;font:700 .92rem "BF Text";color:var(--mute);margin:16px 0 0}
+/* models on the left, chart on the right */
+.depGrid{display:grid;grid-template-columns:350px 1fr;grid-template-rows:auto 1fr;gap:16px 20px;margin-top:1.6rem;align-items:start}
+.depGrid>*{min-width:0}
+.band-g .depGrid{margin-top:0}
+.band-g+.legend{margin-top:1rem}
+.gp{padding:16px 18px}
+.gp-models{grid-column:1;grid-row:1}.gp-ctl{grid-column:1;grid-row:2}
+.depChart{grid-column:2;grid-row:1/span 2;align-self:stretch;padding:16px 16px 8px;position:relative}
+.sl{font:800 .8rem "BF Text";letter-spacing:.14em;text-transform:uppercase;margin-bottom:.6rem}
+.sl span{font-weight:600;letter-spacing:0;text-transform:none;color:var(--mute);margin-left:.4rem}
+.cg+.cg{margin-top:1rem}
+.depPick{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0}
+.depPick button{min-height:44px;justify-content:flex-start;padding:.4rem .65rem;font-size:.86rem;text-align:left;line-height:1.15;white-space:nowrap;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.depPick button:last-child:nth-child(odd){grid-column:1/-1}
+.depPick button:hover{background:rgba(30,27,24,.06)}
+.depPick button[aria-pressed="true"]{background:var(--field);box-shadow:inset 0 0 0 2px var(--ink),0 4px 12px rgba(70,40,15,.14)}
+.depOwn{display:flex;gap:.5rem;flex:none}
+.depOwn input{min-height:44px;border-radius:99px;background:var(--field);box-shadow:inset 0 0 0 1.5px rgba(30,27,24,.32)}
+.depYrs{margin:0;gap:.5rem .8rem;flex-wrap:nowrap}
+.depYrs label{white-space:nowrap}
+.depYrs select{margin-left:.35rem;box-shadow:inset 0 0 0 1.5px rgba(30,27,24,.32);padding:.45rem 2.2rem .45rem 1rem}
+.gp-ctl .seg.mini{display:flex}
+/* how much each one kept */
+.keep{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.keep small.n{display:flex;align-items:center;gap:.5rem;color:var(--ink);font-weight:750;font-size:.98rem}
+/* the numbers behind the chart */
+.gtab{margin-top:16px;padding:18px 22px 14px}
+.gt-h{display:flex;align-items:baseline;gap:.3rem 1.2rem;flex-wrap:wrap;margin-bottom:.5rem}
+.gt-h h2{font-size:1.5rem}
+.gt-h p{color:var(--mute);font-size:.96rem}
+.gt{table-layout:fixed;font-size:.95rem}
+.gt th,.gt td{padding:.72rem .3rem;text-align:right;white-space:nowrap;vertical-align:middle}
+.gt thead th{font:800 .8rem "BF Text";letter-spacing:.06em;border-bottom:2px solid var(--ink)}
+.gt thead th:first-child,.gt tbody th{text-align:left;padding-left:0}
+.gt tbody th{font:750 .95rem/1.2 "BF Text";letter-spacing:0;text-transform:none;border-bottom:1px solid var(--line);white-space:normal}
+.gt tbody th span{display:flex;align-items:center;gap:.5rem}
+.gt td{font-weight:600}
+.gt td.new{font-weight:850}
+.gt td.rough{color:var(--mute);font-style:italic;font-weight:500}
+.gt td.none{color:var(--mute);font-weight:500}
+.gt tbody tr:last-child th,.gt tbody tr:last-child td{border-bottom:0}
+.gt+.gt{margin-top:.9rem}
+#depAll{margin:.7rem 0 .3rem}
+#depNote{margin-top:.8rem}
+/* how to read it */
+.gnote{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 36px;margin-top:2.2rem;padding-top:1.6rem;border-top:1px solid var(--line)}
+.gnote div{font-size:.98rem;color:var(--mute);line-height:1.45}
+.gnote b{display:block;font:900 1.2rem/1.2 var(--hfont);letter-spacing:-.02em;color:var(--ink);margin-bottom:.25rem}
+.gnote a{color:var(--ink);font-weight:700}
+@media (max-width:1299px){
+ .types figure{height:120px}.types .cap{font-size:1rem;padding:36px 10px 10px;text-wrap:balance}.types .cap small{display:none}.types{gap:10px}.gh{column-gap:10px}
+ .depGrid{grid-template-columns:330px 1fr}
+}
+/* narrow laptops and tablets: the models become a list beside the chart, the settings a bar under it */
+@media (max-width:1199px){
+ .depGrid{grid-template-columns:204px 1fr;grid-template-rows:auto auto;gap:14px 16px}
+ .gp-models{grid-column:1;grid-row:1;padding:14px 12px}.gp-models .sl{margin-left:6px}.gp-models .sl span{display:block;margin:.15rem 0 0}
+ .depChart{grid-column:2;grid-row:1}
+ .gp-ctl{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:wrap;gap:12px 30px;align-items:end;padding:14px 18px 16px}
+ .cg+.cg{margin-top:0}.cg-own{flex:1 1 240px}
+ .depPick{grid-template-columns:1fr}
+ .depPick button{min-height:42px}
+}
+@media (max-width:999px){
+ .gh{display:block}.gh h1{font-size:2rem}.gh .lead{margin-top:.6rem;font-size:1rem;max-width:none}
+ .types .cap{font-size:.98rem}
+}
+@media (max-width:699px){
+ .lg-only{display:none}
+ .types{display:flex;overflow-x:auto;gap:10px;margin:1rem -18px 0;padding:4px 18px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}.types::-webkit-scrollbar{display:none}
+ .types figure{flex:0 0 40%;height:92px;scroll-snap-align:start}.swipe{display:block!important}.swipe+.types{margin-top:.5rem}.types .cap{font-size:1rem;padding:28px 10px 8px}
+ .types figure[aria-pressed="true"]{outline-width:3px;outline-offset:-3px}
+ .depGrid{grid-template-columns:1fr;grid-template-rows:auto;gap:12px;margin-top:.8rem}
+ .gp-models,.gp-ctl,.depChart{grid-column:1;grid-row:auto}
+ .gp-models{background:none;box-shadow:none;padding:0;border-radius:0}.gp-models .sl{display:none}
+ .depPick{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none}.depPick::-webkit-scrollbar{display:none}
+ .depPick{gap:6px}.depPick button{flex:none;min-height:44px;padding:.4rem .62rem;background:var(--card);box-shadow:var(--sh)}
+ .depChart{padding:12px 8px 6px}
+ .gp-ctl{display:block;padding:14px 16px 16px}.cg+.cg{margin-top:.9rem}
+ /* one card, a row per model */
+ .keep{display:block;background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:2px 16px;margin-top:12px}
+ .keep>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px;background:none;box-shadow:none;border-radius:0;padding:12px 0;border-top:1px solid var(--line)}
+ .keep>div:first-child{border-top:0}
+ .keep b{font-size:1.35rem;line-height:1}
+ .keep small.d{display:none}
+ .keep .bar{grid-column:1/-1;margin-top:0}
+ .gtab{margin-top:12px;padding:14px 14px 10px}
+ .gt-h h2{font-size:1.3rem}.gt-h p{font-size:.92rem}
+ .gt{font-size:.9rem}.gt tbody th{font-size:.9rem}.gt th,.gt td{padding:.62rem .15rem}
+ .gnote{grid-template-columns:1fr;gap:12px;margin-top:1.5rem;padding-top:1.2rem}
+}
+</style>
+</head>
+<body class="over">
+<main>
+  <header class="banner bs ib" style="--bp:50% 80%;--bpm:70% 75%"><img src="media/v15-guides-hero.webp" srcset="media/v15-guides-hero-900.webp 900w, media/v15-guides-hero.webp 2000w" sizes="(max-width:700px) 100vw, 1000px" alt="White Toyota HiLux dual cab driving through dry grass">
+    <div><p class="kick">Price guides</p><h1 id="depH">What each model year is worth today.</h1>
+    <p class="lead">Pick a type, then up to 5 models. <span class="lg-only">Every point is the real engine valuing a typical one from that year, on this device.</span></p></div>
+  </header>
+  <p class="swipe">Tap a type to see its prices. Swipe for more.</p>
+  <div class="types" id="tiles">
+    <figure class="photo" role="button" tabindex="0" data-tile="0" aria-pressed="true"><img loading="lazy" decoding="async" src="media/v14-tile-camper.webp" srcset="media/v14-tile-camper-900.webp 900w, media/v14-tile-camper.webp 2000w" sizes="(max-width:700px) 100vw, 1000px" alt="Isuzu D-Max with a camper trailer on the Nullarbor cliffs" style="object-position:62% 60%"><figcaption class="cap">Utes and 4WDs<small>Model and trim level</small></figcaption></figure>
+    <figure class="photo" role="button" tabindex="0" data-tile="1" aria-pressed="false"><img loading="lazy" decoding="async" src="media/v15-car.webp" srcset="media/v15-car-900.webp 900w, media/v15-car.webp 2000w" sizes="(max-width:700px) 100vw, 1000px" alt="White Toyota Corolla sedan parked by the sea" style="object-position:45% 70%"><figcaption class="cap">Cars<small>56 makes, Corolla to Porsche</small></figcaption></figure>
+    <figure class="photo" role="button" tabindex="0" data-tile="2" aria-pressed="false"><img loading="lazy" decoding="async" src="media/hero-rzr.webp" srcset="media/hero-rzr-900.webp 900w, media/hero-rzr.webp 2000w" sizes="(max-width:700px) 100vw, 1000px" alt="Polaris RZR throwing sand"><figcaption class="cap">Side-by-sides<small>RZR, Maverick, quads</small></figcaption></figure>
+    <figure class="photo" role="button" tabindex="0" data-tile="3" aria-pressed="false"><img loading="lazy" decoding="async" src="media/dirtbike-dust.webp" srcset="media/dirtbike-dust-900.webp 900w, media/dirtbike-dust.webp 2000w" sizes="(max-width:700px) 100vw, 1000px" alt="Dirt bike rider kicking up dust"><figcaption class="cap">Motorbikes<small>KTM, Yamaha, Honda</small></figcaption></figure>
+    <figure class="photo" role="button" tabindex="0" data-tile="4" aria-pressed="false"><img loading="lazy" decoding="async" src="media/jetski.webp" srcset="media/jetski-900.webp 900w, media/jetski.webp 2000w" sizes="(max-width:700px) 100vw, 1000px" alt="Jet ski spraying water at speed"><figcaption class="cap">Boats<small>Sea-Doo, Yamaha, tinnies</small></figcaption></figure>
+    <figure class="photo" role="button" tabindex="0" data-tile="5" aria-pressed="false"><img loading="lazy" decoding="async" src="media/v14-guide-caravan.webp" srcset="media/v14-guide-caravan-900.webp 900w, media/v14-guide-caravan.webp 2000w" sizes="(max-width:700px) 100vw, 1000px" alt="Toyota Prado hitched to a Jayco pop-top caravan" style="object-position:50% 62%"><figcaption class="cap">Campers<small>Jayco Swan, box trailers</small></figcaption></figure>
+  </div>
+
+  <section class="dep" aria-labelledby="depH">
+    <div class="seg" role="group" aria-label="What kind of vehicle?" id="depType"></div>
+    <div class="bleed band-g"><div class="depGrid">
+      <div class="gp gp-models card">
+        <p class="sl">Models <span>pick up to 5</span></p>
+        <div class="depPick" id="depPick" role="group" aria-label="Models to compare (up to 5)"></div>
+      </div>
+      <div class="depChart card"><svg id="depSvg" viewBox="0 0 760 340" role="img" aria-labelledby="depH" class="chart"></svg><div class="depTip" id="depTip" hidden></div></div>
+      <div class="gp gp-ctl card">
+        <div class="cg cg-own"><p class="sl">Add your own</p>
+          <form id="depOwn" class="depOwn" autocomplete="off"><input id="depOwnT" placeholder="Any make and model" aria-label="Add your own make and model"><button class="btn sm" type="submit">Add</button></form></div>
+        <div class="cg"><p class="sl">Years made</p>
+          <div class="depYrs"><label>From <select id="depFrom" aria-label="From year"></select></label><label>to <select id="depTo" aria-label="To year"></select></label></div></div>
+        <div class="cg"><p class="sl">Show as</p>
+          <div class="seg mini" role="group" aria-label="Show as"><button type="button" data-view="dollars" aria-pressed="true">$ value</button><button type="button" data-view="pct" aria-pressed="false">% kept</button></div></div>
+      </div>
+    </div></div>
+    <div class="legend" id="depLeg"></div>
+    <div class="keep" id="depKeep"></div>
+    <div class="gtab card" id="depTab">
+      <div class="gt-h"><h2>The numbers</h2><p id="depTabSub">What a typical one from each year is worth today.</p></div>
+      <div id="depRows"></div>
+      <button class="btn sm line" type="button" id="depAll" hidden>Show all years</button>
+    </div>
+    <p class="fine" id="depNote">Starting the engine on your device.</p>
+  </section>
+
+  <section class="gnote" aria-label="How to read the chart">
+    <div><b>Typical, not exact</b>Values are for a typical one in good order. Real ads vary with condition, kilometres and options.</div>
+    <div><b>Worked out on your device</b>Every point is the same engine that checks an ad, valuing that model and year just now.</div>
+    <div><b>Caravans aren't charted</b>They can't be valued from the model alone. <a href="index.html#top">Paste the ad</a> and it prices that one.</div>
+  </section>
+</main>
+<script src="chart.js"></script>
+<script>(function(){var T=document.getElementById("tiles");function pick(f){var b=document.querySelector('#depType [data-t="'+f.dataset.tile+'"]');if(!b)return;b.click();[].forEach.call(T.children,function(o){o.setAttribute("aria-pressed",o===f)});}
+T.addEventListener("click",function(e){var f=e.target.closest("figure");if(f)pick(f)});T.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){var f=e.target.closest("figure");if(f){e.preventDefault();pick(f)}}});})();</script>
+</body>
+</html>

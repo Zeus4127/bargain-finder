@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Questions · Bargain Finder</title>
+<meta name="description" content="Answers about Bargain Finder: where prices come from, privacy, what it can check, and exactly how a value is worked out.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><meta name="theme-color" content="#9C3D1F">
+<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="pages.css">
+<script src="site.js"></script>
+<style>
+/* the common questions are answered in the open, no clicking */
+.qa{columns:3 19rem;column-gap:20px;margin-top:1.6rem}
+.qa>*{break-inside:avoid;margin:0 0 20px}
+.qc{padding:20px 22px 22px}
+.qc h2{font-size:1.4rem;margin-bottom:.5rem}
+.qc p{font-size:1rem;line-height:1.5;color:var(--mute)}
+.qc a{color:var(--ink);font-weight:700}
+.qc.who{background:var(--gum);box-shadow:var(--sh2)}
+.qc.who h2,.qc.who p{color:#fff}.qc.who a{color:#fff}
+/* the detail, for anyone who wants to check the working */
+.xp{display:grid;grid-template-columns:1fr 2.1fr;gap:48px;margin-top:2.6rem;align-items:start}
+.xp-h h2{margin-bottom:.7rem}
+.xp-h p{color:var(--mute);max-width:24rem}
+.xp-l{padding:6px 26px}
+.xp-l details:first-child{border-top:0}
+.xp-l summary{align-items:center;min-height:44px}
+.xp-l ol{margin:.7rem 0 .2rem;padding:0;list-style:none;counter-reset:w;max-width:46rem}
+.xp-l ol li{counter-increment:w;position:relative;padding:.5rem 0 .5rem 2.7rem;border-top:1px solid var(--line);font-size:1rem;line-height:1.45}
+.xp-l ol li:first-child{border-top:0}
+.xp-l ol li::before{content:counter(w);position:absolute;left:0;top:.5rem;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gum);color:#fff;font:800 .9rem/1 "BF Text"}
+.xp-l table{font-size:.95rem}
+@media (max-width:1259px){.xp{gap:32px;grid-template-columns:1fr 2.4fr}}
+@media (max-width:999px){
+ .qa{margin-top:1.1rem;column-gap:12px}.qa>*{margin-bottom:12px}
+ .qc{padding:16px 16px 18px}.qc h2{font-size:1.25rem}
+ .xp{grid-template-columns:1fr;gap:12px;margin-top:1.8rem}
+ .xp-h p{max-width:none}
+ .xp-l{padding:2px 16px}
+ .xp-l table{font-size:.86rem}
+}
+</style>
+</head>
+<body class="over">
+<main>
+  <header class="banner bs ib q-b" style="--bp:50% 58%"><img src="media/hero.webp" srcset="media/hero-900.webp 900w, media/hero.webp 2000w" sizes="(max-width:700px) 100vw, 1000px" alt="Country road winding through green hills">
+    <div><p class="kick">Questions</p>
+    <h1>Good to know.</h1>
+    <p class="lead">Straight answers first. Everything about how a value is worked out is under "For experts", with nothing hidden.</p></div>
+  </header>
+  <section class="qa" aria-label="Common questions">
+    <div class="card qc"><h2>Where do the prices come from?</h2><p>1,628 real auction results built into the app, the sold prices you add (eBay's Terapeak research is free for sellers), and your own sales. Asking prices count for much less than sales, because sellers ask high.</p></div>
+    <div class="card qc"><h2>Is it really free?</h2><p>Yes. No ads, no account and no paid version.</p></div>
+    <div class="card qc"><h2>Is my data sent anywhere?</h2><p>No. Everything is worked out on your device, even the checker on this website. The only thing that ever goes online is the optional deal alert, and only if you switch it on.</p></div>
+    <div class="card qc"><h2>What can it check?</h2><p>Cars from Corollas to Porsches, utes and 4WDs, side-by-sides like the Polaris RZR, dirt bikes, jet skis, boats, caravans and trailers, luxury watches like Rolex and Omega, mowers and tools. For collectables like trading cards, Flip Pro values them from the sold prices you add.</p></div>
+    <div class="card qc"><h2>How do I get the Android app?</h2><p>See <a href="get-app.html">Get the app</a>. It isn't on the Play Store. It's the same app as this website, plus sharing from Facebook and deal alerts.</p></div>
+    <div class="card qc who"><h2>Who makes it?</h2><p>Bargain Finder is made in Queensland, Australia. The contact email is on the <a href="privacy.html#contact">Privacy</a> page.</p></div>
+  </section>
+  <section class="xp" aria-labelledby="xpH">
+    <div class="xp-h"><p class="kick">Show your working</p><h2 id="xpH">For experts.</h2><p>Every source, cost and rule the engine uses, written out in full. Open any line to check it.</p></div>
+    <div class="card xp-l">
+    <details id="xp1"><summary>How a value is worked out</summary><ol><li>The ad is read: make, model, trim, year, kilometres, place, and warning words.</li><li>A new price comes from the built-in price guide for that model and trim.</li><li>An age and kilometre curve gives what a typical one keeps (for example about 55% at 10 years for a Hilux).</li><li>Brand strength nudges it (Toyota holds value better).</li><li>Real auction results for the same model check the answer.</li><li>The fair price, an opening offer (worked out from the asking price and the fair price) and a walk-away price follow, with a confidence level: fairly sure, somewhat sure, or rough guess.</li></ol></details>
+    <details id="sources"><summary>Data sources</summary><div><table><tr><th>Source</th><th>What it gives</th><th>How much it counts</th></tr><tr><td>Built-in auction results</td><td>1,628 real vehicle auction results</td><td>Checks values for that model</td></tr><tr><td>Your sold prices (eBay Terapeak, free for sellers)</td><td>What things really sold for</td><td>Full weight in Flip Pro</td></tr><tr><td>Your own sales</td><td>Your real results</td><td>Full weight, plus they train the deal test</td></tr><tr><td>Asking prices (including eBay's free Browse API)</td><td>What sellers hope for</td><td>About a third of a sale, cut by the asking-vs-sold gap</td></tr></table></div></details>
+    <details><summary>Where the front-page numbers come from</summary><p>1,628 real vehicle auction results are built into the price engine. It covers 56 car makes, from Corolla to Porsche. Distances use real road distances for 55 towns. The 11 red-flag checks are listed in the next section. Counts last checked December 2026.</p></details>
+    <details><summary>The 11 red-flag checks</summary><p>Statutory or repairable write-off, no papers, stolen check reminder, finance owing, scam patterns (deposit first, shipping only, seller away), odometer too low for the age, rust, needs work or not running, no rego or no safety certificate, flood damage, hail damage. Plus "too good to be true" when the price is under 40% of value, and a PPSR reminder for every vehicle.</p></details>
+    <details><summary>Costs Flip Pro counts</summary><div><table><tr><th>Cost</th><th>Amount</th><th>Applies to</th></tr><tr><td>QLD duty</td><td>$3 per $100</td><td>Cars, utes, motorbikes</td></tr><tr><td>Rego transfer</td><td>$33.65</td><td>Anything registered</td></tr><tr><td>Safety certificate</td><td>$110</td><td>Cars, utes, motorbikes</td></tr><tr><td>Safety certificate, over 750 kg</td><td>$90</td><td>Caravans and heavy trailers</td></tr><tr><td>Gas certificate</td><td>$150</td><td>Caravans</td></tr><tr><td>Travel</td><td>30c/km each way, 45c/km towing back</td><td>Everything, from real road distances for 55 towns</td></tr><tr><td>Repairs set aside</td><td>15% (needs work), 30% (not running)</td><td>When the ad says so</td></tr><tr><td>Buyer haggling</td><td>3% off the sale price</td><td>Every sale</td></tr><tr><td>Selling fee</td><td>Cheapest of Marketplace, Gumtree, eBay, carsales</td><td>Every sale</td></tr></table><p class="muted" style="font-size:.9rem">QLD costs checked 14 Nov 2026. Every number can be changed in the app under Flip Pro, Costs.</p></div></details>
+    <details><summary>How it keeps itself honest</summary><p>Every deal it flags is saved once with only what was known that day. When it sells (or a similar one does), the real profit % after costs is scored against "flag nothing". Older deals (70%) tune the rule; newer deals (30%) get one look; the luck bar rises with the number of rules tried (z of at least 2.87 for 24 rules). Under 30 followed-up deals it says "too few to tell". Values are only corrected after the correction proves itself on newer deals.</p></details>
+    <details><summary>Limits</summary><p>Trading cards and some caravans can't be valued from the ad alone: it says "need more info", and Flip Pro values them from sold prices you add. If a bike, quad or buggy ad leaves out the year, it guesses a typical age, says so, and marks the price as low confidence. Values assume good order; condition, options and modifications change them. Costs are set for Queensland. It isn't financial advice: always inspect in person and do a PPSR check.</p></details>
+    <details><summary>Changelog</summary><div><table><tr><th>Version</th><th>What changed</th></tr><tr><td>7.0 (Dec 2026)</td><td>New website: real pages, one clear below / fair / above verdict</td></tr><tr><td>6.0 (17 Nov 2026)</td><td>New design and brand, live demo on the website</td></tr><tr><td>5.8.5 (16 Nov)</td><td>eBay comparison, real road distances, paper test, price drops, self-correcting values</td></tr><tr><td>5.8.3 (15 Nov)</td><td>Under market finder, ranked by profit % after costs</td></tr><tr><td>5.8.2 (14 Nov)</td><td>Specialist cars, state-by-state roadworthy tips, profit % first</td></tr><tr><td>5.8 (14 Nov)</td><td>Flip Pro: values from sold prices, fees, red flags, flip tracker</td></tr></table></div></details>
+    </div>
+  </section>
+</main>
+<script>/* on a wide screen the first answer starts open; on a phone it stays shut to keep the page short */
+if (innerWidth >= 1000) document.getElementById("xp1").open = true;</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+/* App look (23 Dec 2026). Loaded last on the app screens. Same colours as pro.css; this adds the site's lettering,
+   a real photo behind the first screen, and a verdict that leads the result. */
+@font-face{font-family:"BF Display";src:url(fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"BF Display";src:url(fonts/fraunces-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+:root{--bf-d:"BF Display",Georgia,serif}
+
+/* ---------- one brand on every app screen ---------- */
+.top{justify-content:flex-start!important}
+.bfbrand{font:900 21px/1 var(--bf-d);letter-spacing:-.03em;color:var(--bf-ink);white-space:nowrap}
+.bfbrand i{font-weight:500}
+.top h1{font-size:16px!important;font-weight:600!important;letter-spacing:0!important;color:var(--bf-muted);padding-left:10px;border-left:1.5px solid var(--bf-line)}
+.top .live{margin-left:auto;font:600 14px var(--f-body)!important}
+.bhero h2.big,.panel>.ph h2,.panel>h2,.sheethead h2,.panel .flip>h3,body.fp header h1,body.fp .card>h2,.foot b{font-family:var(--bf-d)!important;font-weight:900!important;letter-spacing:-.025em!important;line-height:1.1}
+.panel>.ph h2,.panel>h2,body.fp .card>h2{font-size:24px}
+.lbl{font:700 14px var(--f-body)!important;letter-spacing:.01em!important;text-transform:none!important}
+
+/* ---------- first screen: a real 4WD at Rainbow Beach, words in the sky ---------- */
+.bhero{background:#0B1620 url(media/ute-4wd-qld.webp) no-repeat!important}
+.bhero::after{display:block!important;content:"";inset:0;opacity:1!important;z-index:-1;background-size:auto!important}
+.bhero .ey{font:700 14px var(--f-body)!important;letter-spacing:.01em!important;text-transform:none!important}
+.bhero .corner{display:none}
+.bhero .bigbtn{font-size:17px}
+
+/* photos on the two cards that open another tool */
+.pic{display:block;margin:-18px -18px 2px;height:150px;overflow:hidden;border-radius:15px 15px 0 0;min-width:0}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.panel>.ph{align-items:flex-end}
+
+/* ---------- the result: verdict, fair price, price line, then the rows ---------- */
+.panel{--v:var(--bf-ink)}#results>.panel,#itemB>.panel{overflow:hidden}
+.panel:has(>.verdict.ok){--v:var(--bf-ok)}.panel:has(>.verdict.wr){--v:var(--bf-warn)}.panel:has(>.verdict.bad){--v:var(--bf-stop)}
+.panel.vp>*{order:5}
+.panel.vp>.vcar{order:1;margin:-18px -18px -12px;padding:18px 18px 0;background:var(--v);color:#fff;font-weight:600;font-size:17px}
+.panel.vp>.verdict{order:2;margin:0 -18px -12px;padding:4px 18px 16px;background:var(--v);color:#fff!important;font:900 clamp(42px,12.4vw,58px)/.98 var(--bf-d);letter-spacing:-.04em;text-transform:lowercase}
+.panel.vp>.verdict::first-letter{text-transform:uppercase}
+.panel.vp>.vgap{order:3;margin:0 -18px 2px;padding:0 18px 18px;background:var(--v);color:#fff;font-size:18px;font-weight:600}
+.panel.vp:not(:has(>.vgap))>.verdict{padding-bottom:18px;margin-bottom:2px}
+.panel.vp>.nums{order:4;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px}
+.panel.vp>.nums .num{background:none;border-radius:0;padding:0;display:flex;flex-direction:column;justify-content:flex-end}
+.panel.vp>.nums .num:nth-child(2){grid-column:1/-1;order:-2}
+.panel.vp>.nums .pline{grid-column:1/-1;order:-1}
+.panel.vp>.nums .num span{font:600 16px/1.25 var(--f-body);letter-spacing:0;text-transform:none;color:var(--bf-muted)}
+.panel.vp>.nums .num b{font:800 21px/1.25 var(--f-body);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.panel.vp>.nums .num:nth-child(2) b{display:block;font-size:clamp(54px,16vw,72px);line-height:1;letter-spacing:-.055em}
+.panel.vp>.nums .num:nth-child(n+3){border-left:1px solid var(--bf-line);padding-left:12px}
+.pline{position:relative;height:52px;margin:0 2px}
+.pline .tr{position:absolute;left:0;right:0;bottom:10px;height:12px;border-radius:99px;background:linear-gradient(90deg,var(--bf-ok) 0 var(--f),#D79A1E var(--f) var(--w),var(--bf-stop) var(--w))}
+.pline .fm{position:absolute;bottom:5px;left:var(--f);width:4px;height:22px;margin-left:-2px;background:var(--bf-ink);border-radius:2px;box-shadow:0 0 0 2px #fff}
+.pline .am{position:absolute;bottom:3px;left:var(--a);width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#fff;border:7px solid var(--bf-ink);box-shadow:0 2px 6px rgba(11,22,32,.35)}
+.pline .al{position:absolute;top:0;left:var(--a);transform:translateX(var(--s,-50%));font:700 16px/1 var(--f-body);white-space:nowrap}
+.panel.vp>.advice{order:4;margin:4px 0 0;background:var(--bf-bg)!important;color:var(--bf-ink);font-size:17px;line-height:1.45;padding:14px 16px;border-radius:14px}
+.panel.vp>.advice b{font-size:16px;letter-spacing:0;text-transform:none;opacity:1;color:var(--v)}
+.panel.vp>.scam{order:4;margin:0}
+.panel.vp>.chips{order:6}.panel.vp>.fpline{order:6;margin:0}
+.panel.vp>:is(.flip,h3,.hist,.insp){order:7}
+.panel.vp>.x7{order:7}
+.flip{margin-top:10px!important;padding-top:22px!important;border-top:1px solid var(--bf-line)}
+.panel .flip>h3{font-size:24px!important;margin-bottom:8px}
+.fr b,.hist .h b,td.n,th.n,.num b{font-family:var(--f-body)!important;font-weight:700!important;font-variant-numeric:tabular-nums}
+/* boxes inside a result had their words touching the edge */
+.panel .panel{padding:16px!important}
+.btn{display:inline-flex!important;align-items:center;justify-content:center}.btn[hidden]{display:none!important}
+.sheethead{position:sticky;top:0;z-index:5;background:var(--bf-bg);margin:0 -16px;padding:10px 16px!important}
+
+/* ---------- Flip Pro opens on a ute, not an empty bar ---------- */
+body.fp header{background:linear-gradient(90deg,#0B1620 130px,rgba(11,22,32,.35) 235px,rgba(11,22,32,0) 330px),linear-gradient(0deg,rgba(11,22,32,.75),rgba(11,22,32,0) 60px),#0B1620 url(media/hero-pickup.webp) 128px -78px/380px auto no-repeat!important}
+body.fp header p{color:#fff!important}
+body.fp header h1{font-size:34px!important}
+
+/* ---------- phone ---------- */
+@media (max-width:959px){
+  .bhero{padding:20px 18px 18px!important;background-size:auto 540px!important;background-position:79% 118px!important}
+  .bhero::after{background:linear-gradient(180deg,#0B1620 0,#0B1620 118px,rgba(11,22,32,.72) 300px,rgba(11,22,32,.5) 340px,rgba(11,22,32,0) 390px)!important}
+  .bhero h2.big{font-size:42px!important;line-height:1!important;margin:12px 0 10px!important}
+  .bhero .lede{font-size:17px;line-height:1.4}
+  .bhero .quick{margin-top:140px}
+  .bhero .quick .bigbtn{padding:14px 8px!important}
+  /* the answer comes first; the ad you pasted moves under it */
+  #check .wrap{display:flex;flex-direction:column}
+  #check .wrap>*{flex:none;min-width:0}
+  #check .wrap:has(#results>*) #inPanel{order:5}
+  #check .wrap:has(#results>*) #afterRes{order:4;margin-bottom:14px}
+  /* 16px words and thumb-size targets */
+  .small,.hdate,.what,.gets span,.lbl,.live,.row .t span,.pill,label.f,.mbar small,.foot,.facts small,.chip,#saK .chip,table,.why,.fr,.fr i,.fr.fc,.advice,.tpl p,.hist .h,.hist .h span,.insp .iv,.insp .iv span,.insp .links a,.pf dt,.travel p,.stat span,.lg,.chart .tip,.hstat span,.trow small,.adbox textarea,.msgbox textarea,.drop p,.btn.sm,.trow .ar,.row .amt,.bhero .ey,
+  .top .live,.fpline,.fpline .small,.fpline span,body.fp .what,body.fp .small,body.fp p,body.fp li,body.fp label,body.fp .msg,body.fp header p,body.fp .fchip,body.fp .conf,body.fp .num span,body.fp .num b+*,body.fp header .back,body.fp td,body.fp th{font-size:16px!important}
+  .top .live{letter-spacing:-.02em}
+  .tabs button,body.fp .tabs button{font-size:16px!important;letter-spacing:-.045em;line-height:1.15;min-height:52px}
+  .linkbtn{padding:12px 0!important;color:var(--bf-blue)!important;text-decoration:underline}
+  .nums .num span{font-size:16px!important;letter-spacing:0!important;text-transform:none!important}
+  .link,.insp .links a,.foot a,summary{min-height:44px!important;min-width:44px;display:inline-flex!important;align-items:center}
+  summary{display:flex!important}.link{padding:0 4px;margin:-10px -4px}
+  p>.link{display:inline!important;padding:12px 0;margin:0}
+  .chip,.tpl .btn,.btn{min-height:44px}.iconbtn{min-width:46px}
+  body.fp header .back{min-height:44px;display:inline-flex;align-items:center}
+  .facts b{font-size:26px!important}.facts{padding:16px 10px!important}.facts small{letter-spacing:-.02em}
+  .mbar small{letter-spacing:-.02em;white-space:nowrap}.mbar .go{padding:0 14px}
+  .panel.vp>.nums .num:not(:nth-child(2)) b{font-size:19px}
+  .chart .tk{font-size:15px}
+}
+
+/* ---------- laptop ---------- */
+@media (min-width:960px){
+  .top{padding-left:max(24px,calc((100vw - 1180px)/2 + 16px))!important;padding-right:max(24px,calc((100vw - 1180px)/2 + 16px))!important;min-height:56px}
+  .bfbrand{font-size:24px}
+  body:not(.fp) .tabs{top:8px!important}
+  .wrap{max-width:1180px!important}
+  section[data-v="home"]>.bhero{margin:0 calc(50% - 50vw)!important;border-radius:0!important;min-height:min(520px,62vh);padding:44px max(24px,calc((100vw - 1180px)/2 + 16px)) 40px!important;background-size:100vw auto!important;background-position:13vw 60%!important;grid-template-columns:minmax(0,600px) 1fr!important;align-content:center!important}
+  .bhero::after{background:linear-gradient(90deg,#0B1620 0,#0B1620 13.2vw,rgba(11,22,32,.7) 36%,rgba(11,22,32,0) 56%,rgba(11,22,32,0) 100%)!important}
+  section[data-v="home"]>.bhero h2.big{font-size:clamp(48px,4.4vw,76px)!important;line-height:.98!important;margin:12px 0 14px!important}
+  .bhero .lede{font-size:18px!important;max-width:520px;margin-bottom:22px!important}
+  section[data-v="home"]>.bhero>.quick{grid-column:1!important;grid-row:auto!important;width:440px;justify-self:start}
+  section[data-v="home"]>.facts{margin:0 calc(50% - 50vw) 20px!important;border-radius:0!important;padding:20px max(24px,calc((100vw - 1180px)/2 + 16px))!important}
+  .facts b{font-size:32px!important}.facts small{font-size:16px!important}
+  .pic{height:190px}
+  /* the floating bar sat over the cards; it is now a proper bar along the bottom edge */
+  .mbar{left:0!important;right:0!important;bottom:0!important;transform:none!important;width:auto!important;border-radius:0!important;border-width:1px 0 0!important;padding:9px max(24px,calc((100vw - 1180px)/2 + 16px))!important;box-shadow:0 -4px 20px rgba(11,22,32,.06)!important}
+  /* the ad on the left, the answer beside it */
+  #check .wrap:has(#results>*){max-width:1180px!important;display:grid;grid-template-columns:380px minmax(0,1fr);gap:0 24px;align-items:start}
+  #check .wrap:has(#results>*)>.sheethead{grid-column:1/-1}
+  #check .wrap:has(#results>*)>:is(#inPanel,#prog,#groupPanel){grid-column:1}
+  #check .wrap:has(#results>*)>#inPanel{position:sticky;top:76px}
+  #check .wrap:has(#results>*)>#results{grid-column:2;grid-row:2/span 4}
+  #check .wrap:has(#results>*)>#afterRes{grid-column:2}
+  #check .wrap:has(#results>*) #paste{min-height:190px}
+  .panel.vp>.verdict{font-size:72px}
+  .panel.vp>.nums .num:nth-child(2) b{font-size:80px}
+  .panel.vp>.nums .num b{font-size:28px}
+  body.fp header{background:linear-gradient(90deg,#0B1620 40vw,rgba(11,22,32,.4) 52vw,rgba(11,22,32,0) 64vw),#0B1620 url(media/hero-pickup.webp) 100% 46%/61vw auto no-repeat!important}
+  body.fp header{padding-top:22px!important;padding-bottom:30px!important}
+  body.fp header h1{font-size:52px!important;margin-top:16px!important}
+}
+@media (min-width:960px) and (max-width:1180px){.top h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+/* three numbers sit in one row, not two and a stray */
+.nums:not(.vp>.nums):has(>.num:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nums:not(.vp>.nums):has(>.num:nth-child(3):last-child) .num{display:flex;flex-direction:column;justify-content:space-between;padding:10px}
+@media (max-width:959px){.nums:not(.vp>.nums):has(>.num:nth-child(3):last-child) .num b{font-size:18px;letter-spacing:-.02em}}
