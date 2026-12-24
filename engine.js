@@ -4,8 +4,11 @@ function _0x56dd(_0xbee552,_0x4564f2){_0xbee552=_0xbee552-(0x12aa*0x1+0x1*0x81e+
   B.value = function (x) { var v = value.apply(this, arguments), ask = x && (x.price || x.ask);
     if (v && ask) {
       if (v.walk > ask) v.walk = ask;
+      if (ask < 300 && /^ADD THE PRICE/i.test(v.verdict || "")) { v.offer = null; v.walk = null; return v; }   // $1 isn't a real price, so there's nothing to offer against yet
       if (v.advice) v.advice = String(v.advice).replace(/(pay no more than |walk away over |walk away above )\$([\d,]+)/i, function (all, words, n) {   // the sentence says no more than the box
         return +n.replace(/,/g, "") > ask ? words + "$" + Math.round(ask).toLocaleString("en-AU") : all; });
+      var most = String(v.advice || "").match(/pay no more than \$([\d,]+)/i);   // and the box says no more than the sentence
+      if (most && v.walk > +most[1].replace(/,/g, "")) v.walk = +most[1].replace(/,/g, "");
     }
     return v; };
 })((typeof window !== "undefined" ? window : globalThis).BF);

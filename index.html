@@ -257,7 +257,7 @@ html[data-lay="compact"] .tile{height:200px}
       var whyH = pick.length ? '<ul class="why v-why">' + pick.map(function (w) { return '<li class="' + (w[0] === "bad" ? "bad" : w[0] === "warn" ? "warn" : w[0] === "good" ? "good" : "") + '">' + esc(w[1]) + "</li>"; }).join("") + "</ul>" : "";
       var more = '<p class="v-more"><a href="flip-pro.html" id="dMore">Reselling it? See the profit after costs</a></p>';
       var h, cls = "", word;
-      if (v.fair && price) {
+      if (v.fair && price && !/^ADD THE PRICE/.test(vd)) {   // $1 is a placeholder, so there is no verdict yet
         var r = price / v.fair, gap = Math.abs(price - v.fair), diff = Math.round((r - 1) * 100);
         var pos = Math.max(6, Math.min(94, 50 + (r - 1) / 0.3 * 50));
         cls = r <= 0.95 ? "good" : r >= 1.06 ? "bad" : "";
