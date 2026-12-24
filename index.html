@@ -276,7 +276,8 @@ html[data-lay="compact"] .tile{height:200px}
       out.className = "verdict done " + cls;
       out.innerHTML = h;
       var kn = out.querySelector(".meter i"); if (kn) requestAnimationFrame(function () { requestAnimationFrame(function () { kn.style.left = kn.dataset.to + "%"; }); });
-      $("dMore").onclick = function () { try { localStorage.setItem("bf_web_paste", t); } catch (er) {} };
+      $("dMore").onclick = function () { try { localStorage.setItem("bf_web_paste", t);   // take this ad's numbers to the profit page
+        if (v.fair && price >= 300) sessionStorage.setItem("bf_resell", JSON.stringify({ buy: price, sell: v.fair, cat: x.moto ? "bike" : x.cat, name: [x.year, x.make, x.model].filter(Boolean).join(" ") })); else sessionStorage.removeItem("bf_resell"); } catch (er) {} };
     }).catch(function () { out.innerHTML = '<p class="idle">Couldn\'t load the checker. <a href="app.html">Open the full checker</a></p>'; });
   }
   var fresh = !ta.value.trim(); if (fresh) ta.value = EX.ute;

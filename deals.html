@@ -159,7 +159,7 @@ html[data-photo="off"] .ph img{opacity:0}
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   var money = function (n) { return n == null ? "-" : (n < 0 ? "-$" : "$") + Math.abs(Math.round(n)).toLocaleString("en-AU"); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-  var today = function () { return new Date().toISOString().slice(0, 10); };
+  var today = function () { var d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };   // the date where you are
 
   // the same saved list, sold prices and settings as Flip Pro, so both pages agree
   var items = store.get("fp_um_items", []), db = store.get("fp_sold", []), opts = Object.assign({}, FP.DEFAULTS, store.get("fp_opts", {}));
@@ -307,11 +307,14 @@ html[data-photo="off"] .ph img{opacity:0}
     $("exBtn").textContent = "Hide examples"; rebuild();
   };
   $("sort").onchange = function () { sortBy = $("sort").value; draw(); };
+  function same(t) { return String(t || "").toLowerCase().replace(/[\d,.]+ ?km\b.*$/, "").replace(/[^a-z0-9]+/g, " ").trim().split(" ").slice(0, 3).join(" "); }
   function openAdd(o) { $("addbox").hidden = !o; $("addBtn").setAttribute("aria-expanded", o); $("addBtn").textContent = o ? "Close" : "Add your own listings"; if (o) { try { $("pasteT").focus({ preventScroll: true }); } catch (e) {} } }
   $("addBtn").onclick = function () { openAdd($("addbox").hidden); };
   $("addLink").onclick = function (e) { e.preventDefault(); openAdd(true); window.scrollTo({ top: 0, behavior: "smooth" }); };
   $("fBtn").onclick = function () { var o = $("bar").classList.toggle("open"); $("fBtn").setAttribute("aria-expanded", o); };
-  chipsUI(); if (!items.length) $("exBtn").onclick(); else rebuild();
+  chipsUI(); $("exBtn").onclick();
+  // checking an example saves it, so a list holding nothing but examples still shows the examples
+  if (items.length && !items.every(function (i) { return examples.some(function (x) { return x.price === i.price && same(x.title) === same(i.title); }); })) $("exBtn").onclick();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
 })();
 </script>

@@ -52,5 +52,12 @@ var money = BFS.money, esc = BFS.esc, load = BFS.load, FLIP = BFS.FLIP;
       rows.map(function (r) { return line([r[0], neg(r[1]), r[2]]); }).join("") +
       line(["Net profit", (profit < 0 ? "−" : "") + money(Math.abs(Math.round(profit))), ""], "t" + (profit < 0 ? " neg" : ""));
   }
+  /* Came from "Reselling it?" on the front page: start with that ad's asking and fair price, not the sample */
+  try { var ad = JSON.parse(sessionStorage.getItem("bf_resell") || "null"); sessionStorage.removeItem("bf_resell");
+    if (ad && ad.buy > 0 && ad.sell > 0) {
+      var tab = document.querySelector('[data-cat="' + String(ad.cat).replace(/[^a-z]/g, "") + '"]'); if (tab) tab.click();
+      st.Buy = Math.max(LOW.Buy, Math.min(TOP.Buy, ad.buy)); st.Sell = Math.max(LOW.Sell, Math.min(TOP.Sell, ad.sell)); show("Buy"); show("Sell");
+      var from = document.createElement("p"); from.className = "from-ad"; from.style.cssText = "margin:0 0 12px;font-weight:600"; from.textContent = "From the ad you just checked" + (ad.name ? ": " + ad.name : "") + ". You pay is the asking price, and the sale price is our fair price."; $("calcIn").insertBefore(from, $("calcIn").firstChild);
+    } } catch (e) {}
   calc();
 })();

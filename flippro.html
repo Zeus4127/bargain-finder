@@ -189,6 +189,17 @@ ol.steps li{margin:4px 0}
 <script src="undermarket.js"></script>
 <script src="dealtest.js"></script>
 <script src="ocr/tesseract.min.js"></script>
-<script src="flippro-page.js"></script>
+<script src="flippro-page.js"></script><script>/* Add one sale by hand: today's date where you are, and no silly prices */
+(function () {
+  var d = document.getElementById("mDate"), b = document.getElementById("mAdd"), p = document.getElementById("mPrice"), k = document.getElementById("mAsked"), m = document.getElementById("mMsg"), n = new Date();
+  if (!d || !b || !p) return;
+  var utc = n.toISOString().slice(0, 10), here = new Date(n - n.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  if (!d.value || d.value === utc) d.value = here;
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest("#mAdd")) return;
+    if (+p.value > 2000000 || +p.value < 0 || (k && (+k.value > 2000000 || +k.value < 0))) { e.stopImmediatePropagation(); e.preventDefault(); m.textContent = "That price doesn't look right. Check it and try again."; }
+  }, true);
+})();
+</script>
 <script src="web.js"></script></body>
 </html>
