@@ -114,7 +114,7 @@
  .more .btn{margin-top:.4rem}
 }
 </style>
-</head>
+<style>.eng select{-webkit-appearance:none;appearance:none;min-height:44px;padding:0 38px 0 12px;border:1.5px solid currentColor;border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B2522' stroke-width='3'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px;color:inherit;font:700 1rem/1.2 inherit;font-family:inherit;max-width:100%}.eng[hidden]{display:none!important}</style></head>
 <body class="over">
 <main>
   <header class="banner bs ib fp-b" style="--bp:50% 62%;--bpm:50% 69%"><img src="media/4wd-sunrise.webp" srcset="media/4wd-sunrise-900.webp 900w, media/4wd-sunrise.webp 2000w" sizes="(max-width:700px) 100vw, 1000px" alt="4WD parked on an Australian beach at sunrise">
@@ -132,8 +132,8 @@
         <input type="range" id="cSell" min="500" max="80000" step="100" value="24000" aria-label="These sell for, slider"><div class="ticks" aria-hidden="true"><span>$500</span><span>$80,000</span></div></div>
       <div class="field"><label for="nKm">Distance to pick it up</label><span class="amt km"><input id="nKm" inputmode="numeric" value="60"><i>km</i></span>
         <input type="range" id="cKm" min="0" max="1500" step="10" value="60" aria-label="Distance to pick it up, slider"><div class="ticks" aria-hidden="true"><span>0 km</span><span>1,500 km</span></div></div>
-      <label class="tog"><input type="checkbox" id="cWork"><span>It needs work<small>Sets 15% aside for repairs</small></span></label>
-      <p class="fine">Type an amount or drag. QLD costs, checked 14 Nov 2026.</p>
+      <div class="field eng" id="engF"><label for="cEng">Engine</label><select id="cEng"><option value="4 cylinder">4 cylinders</option><option value="6 cylinder">5 or 6 cylinders</option><option value="V8">V8 or bigger</option><option value="hybrid">Hybrid or electric</option></select></div><label class="tog"><input type="checkbox" id="cWork"><span>It needs work<small>Sets 15% aside for repairs</small></span></label>
+      <p class="fine">Type an amount or drag. Duty rates from the <a href="https://www.qld.gov.au/transport/registration/fees/duty/rates" target="_blank" rel="noopener">Queensland Government duty rates</a>, checked 25 Dec 2026. Other QLD costs checked 14 Nov 2026.</p>
     </form>
     <div class="res good" id="fpRes">
       <div class="sum" aria-live="polite">

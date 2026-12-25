@@ -198,7 +198,7 @@ input[type=range]{width:100%;accent-color:var(--c-sig);height:28px}
 }
 </style>
 
-<style>@media(max-width:699px){a.cbtn.cbtn,p.kick,p.kick.kick,.tabs button,.seg button,p.mean,div.tag,td,th,.cfoot b,.cfoot a,.cfoot .bot span{font-size:1rem!important}.cfoot a,.mb a.br{min-height:44px;min-width:44px;display:inline-flex;align-items:center}}</style></head>
+<style>@media(max-width:699px){a.cbtn.cbtn,p.kick,p.kick.kick,.tabs button,.seg button,p.mean,div.tag,td,th,.cfoot b,.cfoot a,.cfoot .bot span{font-size:1rem!important}.cfoot a,.mb a.br{min-height:44px;min-width:44px;display:inline-flex;align-items:center}}</style><style>.eng select{-webkit-appearance:none;appearance:none;min-height:44px;padding:0 38px 0 12px;border:1.5px solid currentColor;border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B2522' stroke-width='3'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px;color:inherit;font:700 1rem/1.2 inherit;font-family:inherit;max-width:100%}.eng[hidden]{display:none!important}</style></head>
 <body class="has-sb">
 <div class="mb"><a class="br" href="index.html"><img src="icons/icon-192.png" alt="">Bargain<i>/</i>Finder</a><a class="cbtn sig sm" href="index.html#demo">Check</a><button class="mm" type="button" aria-label="Open the menu" onclick="document.documentElement.classList.toggle('sheet-open')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 <aside class="sb" aria-label="Main menu" onclick="if(event.target===this)document.documentElement.classList.remove('sheet-open')"><a class="br" href="index.html"><img src="icons/icon-192.png" alt="">Bargain<i>/</i>Finder</a>
@@ -223,15 +223,15 @@ input[type=range]{width:100%;accent-color:var(--c-sig);height:28px}
       <div class="field"><label for="cBuy">You pay <output id="oBuy">$14,500</output></label><input type="range" id="cBuy" min="500" max="60000" step="250" value="14500"></div>
       <div class="field"><label for="cSell">These sell for <output id="oSell">$24,000</output></label><input type="range" id="cSell" min="500" max="80000" step="250" value="24000"></div>
       <div class="field"><label for="cKm">Distance to pick it up <output id="oKm">60 km</output></label><input type="range" id="cKm" min="0" max="1500" step="10" value="60"></div>
-      <label class="tog"><input type="checkbox" id="cWork"> It needs work (15% set aside for repairs)</label>
-      <dl class="mean3"><dt>QLD duty</dt><dd>The state's stamp duty when a vehicle goes into your name: $3 per $100.</dd><dt>Rego transfer</dt><dd>The fee to move the registration into your name.</dd><dt>Safety certificate</dt><dd>The roadworthy you need before you can sell it.</dd><dt>Selling fee</dt><dd>The cheapest of Marketplace, Gumtree, eBay and carsales, taken off the sale.</dd></dl>
+      <div class="field eng" id="engF"><label for="cEng">Engine</label><select id="cEng"><option value="4 cylinder">4 cylinders</option><option value="6 cylinder">5 or 6 cylinders</option><option value="V8">V8 or bigger</option><option value="hybrid">Hybrid or electric</option></select></div><label class="tog"><input type="checkbox" id="cWork"> It needs work (15% set aside for repairs)</label>
+      <dl class="mean3"><dt>QLD duty</dt><dd>The state's stamp duty when a vehicle goes into your name: $2 to $4 per $100, set by the engine. None on caravans, trailers or boats. <a href="https://www.qld.gov.au/transport/registration/fees/duty/rates" target="_blank" rel="noopener">Queensland Government duty rates</a>.</dd><dt>Rego transfer</dt><dd>The fee to move the registration into your name.</dd><dt>Safety certificate</dt><dd>The roadworthy you need before you can sell it.</dd><dt>Selling fee</dt><dd>The cheapest of Marketplace, Gumtree, eBay and carsales, taken off the sale.</dd></dl>
     </div>
     <div class="panel out" aria-live="polite">
       <p class="kick" style="color:var(--c-mut)">Profit after every cost</p>
       <div class="big" id="cRoi">54%</div><p class="mean">profit on everything you put in: the price plus every cost below</p>
       <div class="tag" id="cTag">BUY: 40% under market</div>
       <div class="split" id="cSplit" aria-hidden="true"></div><div class="splitkey" id="cKey"></div><table id="cTab"></table>
-      <p class="fine">Sale price allows for 3% haggling. QLD costs, checked 14 Nov 2026. In the app you set your own fees and costs.</p>
+      <p class="fine">Sale price allows for 3% haggling. QLD duty checked 25 Dec 2026, other costs 14 Nov 2026. In the app you set your own fees and costs.</p>
     </div>
   </div></div>
 
@@ -255,7 +255,7 @@ input[type=range]{width:100%;accent-color:var(--c-sig);height:28px}
   <div class="panel rank">
     <div><h3 class="ph2" style="font-size:clamp(1.6rem,2.4vw,2.3rem)">Fifty listings in. The best three out.</h3>
       <p class="plead">Paste your saved-search alerts, or share a whole list to the app. Every listing is ranked by real profit % after all costs, with road distances from home and price drops flagged.</p>
-      <ol class="mini4"><li><b>1</b>Paste the ad, or share it to the app</li><li><b>2</b>It reads make, model, year, km and warning words</li><li><b>3</b>It values it from the price guide and 1,628 auction results</li><li><b>4</b>You get the fair price, the offer and the walk-away line</li></ol>
+      <ol class="mini4"><li><b>1</b>Paste the ad, or share it to the app</li><li><b>2</b>It reads make, model, year, km and warning words</li><li><b>3</b>It values it from the price guide and 1,628 car, ute and motorbike auction results</li><li><b>4</b>You get the fair price, the offer and the walk-away line</li></ol>
       <p style="margin-top:1.2rem;display:flex;gap:.6rem;flex-wrap:wrap"><a class="cbtn ink" href="deals.html">Open the Deals board</a><a class="cbtn line" href="flippro.html#rank">Rank in Flip Pro</a></p></div>
     <div class="phone"><img src="media/app-ranked.webp" alt="Flip Pro's Ranked tab listing deals by profit %" loading="lazy"></div>
   </div></div>
@@ -296,20 +296,20 @@ input[type=range]{width:100%;accent-color:var(--c-sig);height:28px}
   var loads = {};
   function load(srcs) { var key = srcs.join(); if (loads[key]) return loads[key];
     return (loads[key] = srcs.reduce(function (p, s) { return p.then(function () { return new Promise(function (ok, bad) { var e = document.createElement("script"); e.src = s; e.onload = ok; e.onerror = bad; document.head.appendChild(e); }); }); }, Promise.resolve())); }
-  var ENGINE = ["guide.js", "sales.js", "engine.js"], FLIP = ["flippro.js", "undermarket.js"];
+  var ENGINE = ["duty.js", "guide.js", "sales.js", "engine.js"], FLIP = ["duty.js", "flippro.js", "undermarket.js"];
 
   /* PROFIT CALCULATOR: Flip Pro's own maths (flippro.js + undermarket.js) */
   var cat = "car";
   [].forEach.call(document.querySelectorAll("[data-cat]"), function (b) { b.onclick = function () {
-    cat = b.dataset.cat; [].forEach.call(document.querySelectorAll("[data-cat]"), function (o) { o.setAttribute("aria-pressed", o === b); });
+    cat = b.dataset.cat; $("engF").hidden = cat !== "car"; [].forEach.call(document.querySelectorAll("[data-cat]"), function (o) { o.setAttribute("aria-pressed", o === b); });
     var d = { car: [14500, 24000], caravan: [17000, 27000], trailer: [750, 1450], boat: [6500, 11000], bike: [3800, 6200] }[cat];
     $("cBuy").value = d[0]; $("cSell").value = d[1]; calc(); }; });
-  ["cBuy", "cSell", "cKm", "cWork"].forEach(function (id) { $(id).addEventListener("input", calc); });
+  ["cBuy", "cSell", "cKm", "cWork", "cEng"].forEach(function (id) { $(id).addEventListener("input", calc); });
   function calc() {
     var buy = +$("cBuy").value, sell = +$("cSell").value, km = +$("cKm").value, work = $("cWork").checked;
     $("oBuy").textContent = money(buy); $("oSell").textContent = money(sell); $("oKm").textContent = km + " km";
     if (!window.FP || !window.UM) { load(FLIP).then(calc).catch(function () {}); return; }
-    var o = FP.DEFAULTS, x = { title: work ? "needs work" : "", text: "", distKm: km, loc: "" };
+    var o = FP.DEFAULTS, x = { title: work ? "needs work" : "", text: "", engine: cat === "car" ? $("cEng").value : "", distKm: km, loc: "" };
     var est = UM.estimateCosts(x, cat, sell, {}), gov = FP.govtCosts(cat, buy, o, x), sale = sell * (1 - o.haggle / 100);
     var fees = FP.PLATFORMS.map(function (p) { return FP.sellFee(p[0], cat, sale, o); }).filter(function (f) { return f != null; }), fee = Math.min.apply(null, fees.concat([0]));
     var rows = [["You pay", buy], ["Travel" + (cat === "car" || cat === "bike" ? "" : " and towing"), est.travel]].concat(est.parts ? [["Repairs set aside", est.parts]] : []).concat(gov.map(function (g) { return [g.name, g.n]; }));

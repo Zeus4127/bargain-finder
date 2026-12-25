@@ -29,7 +29,7 @@
     side.className = "side"; side.id = "side";
     side.innerHTML = brand + '<button type="button" class="side-x" aria-label="Close menu">Close &times;</button><nav aria-label="Pages">' + PAGES.map(function (p) {
       return '<a href="' + p[0] + '"' + (p[0] === here ? ' aria-current="page"' : "") + ">" + icon(p[2]) + p[1] + "</a>";
-    }).join("") + '</nav><div class="foot"><a class="nav-cta" href="index.html#top">Check a price</a><button class="design-btn" type="button" data-design>Design options</button><b>1,628</b><span class="ft">real auction results behind every price</span></div>';
+    }).join("") + '</nav><div class="foot"><a class="nav-cta" href="index.html#top">Check a price</a><button class="design-btn" type="button" data-design>Design options</button><b>1,628</b><span class="ft">real car, ute and motorbike auction results built in</span></div>';
     var top = document.createElement("header");
     top.className = "topbar";
     top.innerHTML = brand + '<button type="button" aria-controls="side" aria-expanded="false">Menu</button>';
@@ -101,7 +101,7 @@
   function footer() {
     var m = document.querySelector("main"); if (!m || m.querySelector(".foot-line")) return;
     var f = document.createElement("footer"); f.className = "foot-line";
-    f.innerHTML = '<div class="fl-top"><div class="fl-big">Bargain <em>Finder</em></div><div class="fl-cta"><p>Got an ad open? Paste it and get the real price. Free, no account, nothing uploaded.</p><a class="btn sand" href="index.html#top">Check a price</a></div></div><div class="fl-row"><a href="how.html">How we price it</a><a href="questions.html">Questions</a><a href="privacy.html">Privacy</a><a href="privacy.html#contact">Contact</a><a href="credits.html">Photo credits</a><a href="tools.html">Profit tools</a><a href="caravan.html">Caravans</a><a href="flippro.html#rank">Under market finder</a><button type="button" class="foot-design" data-design>Design options</button><span class="fl-sp">Made in Queensland · 2026 · Questions? ryan.hull@megaelectrics.com</span></div>';
+    f.innerHTML = '<div class="fl-top"><div class="fl-big">Bargain <em>Finder</em></div><div class="fl-cta"><p>Got an ad open? Paste it and get the real price. Free, no account, nothing uploaded.</p><a class="btn sand" href="index.html#top">Check a price</a></div></div><div class="fl-row"><a href="how.html">How we price it</a><a href="questions.html">Questions</a><a href="privacy.html">Privacy</a><a href="privacy.html#contact">Contact</a><a href="credits.html">Photo credits</a><a href="tools.html">Profit tools</a><a href="caravan.html">Caravans</a><a href="flippro.html#rank">Under market finder</a><button type="button" class="foot-design" data-design>Design options</button><span class="fl-sp">Made in Queensland · 2026</span></div>';
     m.appendChild(f);
   }
 
@@ -117,8 +117,8 @@
         return loaded[s];
       }); }, Promise.resolve());
     },
-    ENGINE: ["guide.js", "sales.js", "engine.js"],
-    FLIP: ["flippro.js", "undermarket.js"]
+    ENGINE: ["duty.js", "guide.js", "sales.js", "engine.js"],
+    FLIP: ["duty.js", "flippro.js", "undermarket.js"]
   };
 
   function jump() {

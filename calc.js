@@ -14,29 +14,33 @@ var money = BFS.money, esc = BFS.esc, load = BFS.load, FLIP = BFS.FLIP;
     $("n" + k).addEventListener("input", function () {
       var n = parseInt(this.value.replace(/[^\d]/g, ""), 10);
       if (isNaN(n)) return;
-      st[k] = Math.max(LOW[k], Math.min(TOP[k], n)); show(k, true); calc();
+      st[k] = Math.max(LOW[k], Math.min(TOP[k], n)); if (/^\s*[-\u2212]/.test(this.value)) st[k] = LOW[k];
+      var c = document.getElementById("cLim"), slip = st[k] !== n || /^\s*[-\u2212]/.test(this.value), pre = k === "Km" ? "" : "$";
+      if (!c && slip) { c = document.createElement("p"); c.id = "cLim"; c.setAttribute("role", "alert"); c.style.cssText = "margin:0;color:#A3271D;font-weight:600"; }
+      if (c) { if (slip) { this.closest(".field").after(c); c.textContent = "That goes from " + pre + fmt(LOW[k]) + " to " + pre + fmt(TOP[k]) + (pre ? "" : " km") + ", so we've used " + pre + fmt(st[k]) + (pre ? "" : " km") + "."; } else c.remove(); }
+      show(k, true); calc();
     });
     $("n" + k).addEventListener("blur", function () { show(k); });
     $("n" + k).addEventListener("focus", function () { var el = this; setTimeout(function () { try { el.select(); } catch (e) {} }, 0); });
     $("n" + k).addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); this.blur(); } });
   });
-  $("cWork").addEventListener("input", calc);
+  $("cWork").addEventListener("input", calc); $("cEng").addEventListener("input", calc);
   [].forEach.call(document.querySelectorAll("[data-cat]"), function (b) { b.onclick = function () {
-    cat = b.dataset.cat; [].forEach.call(document.querySelectorAll("[data-cat]"), function (o) { o.setAttribute("aria-pressed", o === b); });
+    cat = b.dataset.cat; $("engF").hidden = cat !== "car"; [].forEach.call(document.querySelectorAll("[data-cat]"), function (o) { o.setAttribute("aria-pressed", o === b); });
     var d = { car: [14500, 24000], caravan: [17000, 27000], trailer: [750, 1450], boat: [6500, 11000], bike: [3800, 6200] }[cat];
     st.Buy = d[0]; st.Sell = d[1]; show("Buy"); show("Sell"); calc(); }; });
   var neg = function (n) { return Math.round(n) ? "−" + money(n) : money(0); };
   function calc() {
     var buy = st.Buy, sell = st.Sell, km = st.Km, work = $("cWork").checked;
     if (!window.FP || !window.UM) { load(FLIP).then(calc).catch(function () { $("cTag").textContent = "Couldn't start the calculator. Try reloading the page."; }); return; }
-    var o = FP.DEFAULTS, x = { title: work ? "needs work" : "", text: "", distKm: km, loc: "" };
+    var o = FP.DEFAULTS, x = { title: work ? "needs work" : "", text: "", engine: cat === "car" ? $("cEng").value : "", distKm: km, loc: "" };
     var est = UM.estimateCosts(x, cat, sell, {}), gov = FP.govtCosts(cat, buy, o, x), sale = sell * (1 - o.haggle / 100);
     var fees = FP.PLATFORMS.map(function (p) { return [FP.sellFee(p[0], cat, sale, o), p[1]]; }).filter(function (f) { return f[0] != null; }).sort(function (a, b) { return a[0] - b[0]; });
     var fee = fees.length ? fees[0][0] : 0, tow = !(cat === "car" || cat === "bike");
     // every cost, in the order the money goes out: [name, amount, note]
     var rows = [["Travel" + (tow ? " and towing" : ""), est.travel, km ? fmt(km) + " km to " + (tow ? "tow it home" : "pick it up") : "No distance set"]]
       .concat(est.parts ? [["Repairs set aside", est.parts, "15% of what these sell for, because it needs work"]] : [])
-      .concat(gov.map(function (g) { return [g.name, g.n, g.note ? g.note + " you pay" : ""]; }))
+      .concat(gov.map(function (g) { return [g.name, g.n, g.note ? g.note : ""]; }))
       .concat(fees.length ? [["Selling fee", fee, "Cheapest place to list: " + fees[0][1]]] : []);
     var costs = rows.reduce(function (a, r) { return a + r[1]; }, 0), profit = sale - buy - costs, roi = profit / (buy + costs - (fees.length ? fee : 0)), under = 1 - buy / sell;   // return is on money laid out before the sale, as in the app
     var big = $("cRoi"); big.textContent = (profit < 0 ? "−" : "") + money(Math.abs(Math.round(profit)));

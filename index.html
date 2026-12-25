@@ -180,8 +180,8 @@ html[data-lay="compact"] .tile{height:200px}
     <button type="button" class="tile lift" data-ex="camper" aria-pressed="false"><img src="media/v14-guide-caravan.webp" alt="Toyota Prado hitched to a Jayco pop-top caravan" style="object-position:50% 62%"><span class="cap"><b>Campers</b><small>Try a Jayco Swan</small></span></button>
   </div>
 
-  <section class="facts bleed" aria-label="What is behind every price">
-    <div><b>1,628</b><span>real auction results</span><small>behind every price</small></div>
+  <section class="facts bleed" aria-label="What is built in">
+    <div><b>1,628</b><span>car, ute and bike auction results</span><small>caravans and boats are estimates</small></div>
     <div><b>56</b><span>car makes</span><small>Corolla to Porsche</small></div>
     <div><b>55</b><span>towns mapped</span><small>with real road distances</small></div>
     <div><b>11</b><span>red-flag checks</span><small>write-offs, money owing, scams</small></div>
@@ -191,9 +191,9 @@ html[data-lay="compact"] .tile{height:200px}
   <section class="sec trust">
     <figure class="tr-ph"><img src="media/hero-pickup.webp" alt="Dual cab ute on a gravel road through dry grass at dusk" style="object-position:40% 60%" loading="lazy"><figcaption><b>Sold</b>prices, not what sellers hope to get.</figcaption></figure>
     <div>
-      <p class="kick">Where the prices come from</p><h2>Real sales, not asking prices.</h2>
-      <p class="tr-p">Every guide price is checked against real sold prices from vehicle auctions, matched by model, year and kilometres. No account, and the ads you paste never leave your device.</p>
-      <ol class="s3"><li><b>Paste the ad</b>From Marketplace, Gumtree, carsales or eBay.</li><li><b>It checks real sales</b>Same model, year and kilometres.</li><li><b>You get the price</b>Fair price, offer and walk-away line.</li></ol>
+      <p class="kick">Where the prices come from</p><h2>Cars, utes and bikes, checked against real sales.</h2>
+      <p class="tr-p">Cars, utes and motorbikes are checked against real auction prices when the same model has sold. Caravans, boats and trailers are estimates, worked out from the new price, age and condition. No account, and the ads you paste never leave your device.</p>
+      <ol class="s3"><li><b>Paste the ad</b>From Marketplace, Gumtree, carsales or eBay.</li><li><b>It works out the price</b>From the model, year and kilometres.</li><li><b>You get the price</b>Fair price, offer and walk-away line.</li></ol>
       <a class="btn alt" href="how.html">How we price it</a>
     </div>
   </section>
@@ -242,7 +242,7 @@ html[data-lay="compact"] .tile{height:200px}
     var t = ta.value.trim(), money = BFS.money, esc = BFS.esc;
     if (!t) { ta.focus(); return; }
     out.className = "verdict";
-    out.innerHTML = '<p class="idle"><span class="spin"></span>Checking real sales…</p>';
+    out.innerHTML = '<p class="idle"><span class="spin"></span>Working out the price…</p>';
     BFS.load(BFS.ENGINE).then(function () {
       var x = BF.parse(t), v = BF.value(x, []);
       var rd = [x.year, [x.make, x.model].filter(Boolean).join(" "), x.trim && x.trim.name, x.km ? Math.round(x.km).toLocaleString("en-AU") + " km" : "", x.loc].filter(Boolean);

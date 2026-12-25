@@ -2,6 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1F6F5C">
 <title>Bargain Finder</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="description" content="Is it a bargain? Paste or screenshot any listing for a fair price, an opening offer and a walk-away price."><link rel="stylesheet" href="web.css">
+<script src="limits.js"></script>
 <script src="boot.js"></script>
 <style>
 @font-face{font-family:"BF Sans";font-weight:400;font-display:swap;src:url(fonts/inter-400.woff2) format("woff2")}
@@ -289,8 +290,8 @@ td.n,th.n{text-align:right;font-family:var(--f-mono)}
       <p class="muted small" id="ver"></p></div>
   
     <div class="panel reveal" id="alertsPanel" hidden><h2><span class="lbl">On this phone</span>Deal alerts</h2>
-      <p>Get a notification when your caravan PC finds a new bargain. Tap it to open the listing. Free, and only your alert name is used: nothing else leaves this phone.</p>
-      <label for="alertTopic" class="muted small">Your alert name (it is in CARAVAN_NTFY_TOPIC.txt next to the Caravan_Site folder on your PC)</label>
+      <p>Get a notification when your PC finds a new bargain. Tap it to open the listing. Free, and only your alert name is used: nothing else leaves this phone.</p>
+      <label for="alertTopic" class="muted small">Your alert name (from your PC setup)</label>
       <input id="alertTopic" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="caravans-..." style="width:100%;font:500 16px var(--f-mono);padding:10px 12px;border-radius:12px;border:1px solid var(--line);margin:6px 0 10px;background:var(--surface);color:var(--ink)">
       <div class="big2"><button class="bigbtn solid" id="alertOn">Turn on deal alerts</button><button class="bigbtn" id="alertOff">Turn off</button></div>
       <p class="muted small" id="alertState"></p>
@@ -354,6 +355,7 @@ td.n,th.n{text-align:right;font-family:var(--f-mono)}
 
 <div class="sheet" id="item" hidden><div class="wrap"><div class="sheethead"><h2 id="itemT"></h2><button class="iconbtn" data-close aria-label="Close">✕</button></div><div id="itemB"></div></div></div>
 
+<script src="duty.js"></script>
 <script src="guide.js"></script>
 <script src="sales.js"></script>
 <script src="engine.js"></script>
