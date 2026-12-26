@@ -181,7 +181,7 @@ html[data-lay="compact"] .tile{height:200px}
   </div>
 
   <section class="facts bleed" aria-label="What is built in">
-    <div><b>1,628</b><span>car, ute and bike auction results</span><small>caravans and boats are estimates</small></div>
+    <div><b>1,390</b><span>car, ute and bike auction results</span><small>caravans and boats are estimates</small></div>
     <div><b>56</b><span>car makes</span><small>Corolla to Porsche</small></div>
     <div><b>55</b><span>towns mapped</span><small>with real road distances</small></div>
     <div><b>11</b><span>red-flag checks</span><small>write-offs, money owing, scams</small></div>
@@ -255,7 +255,7 @@ html[data-lay="compact"] .tile{height:200px}
       var bad = of("bad"), flagged = bad.length > 0;
       var pick = flagged ? bad.slice(0, 2) : (of("warn")[0] || of("good")[0] || why[0] ? [of("warn")[0] || of("good")[0] || why[0]] : []);
       var whyH = pick.length ? '<ul class="why v-why">' + pick.map(function (w) { return '<li class="' + (w[0] === "bad" ? "bad" : w[0] === "warn" ? "warn" : w[0] === "good" ? "good" : "") + '">' + esc(w[1]) + "</li>"; }).join("") + "</ul>" : "";
-      var more = '<p class="v-more"><a href="flip-pro.html" id="dMore">Reselling it? See the profit after costs</a></p>';
+      var more = '<p class="v-more"><a href="flip-pro.html" id="dMore">Reselling it? See the profit after costs</a></p>' + (v.fair ? '<p class="v-more">Fair price means a private sale. Auctions usually sell for less.</p>' : "");
       var h, cls = "", word;
       if (v.fair && price && !/^ADD THE PRICE/.test(vd)) {   // $1 is a placeholder, so there is no verdict yet
         var r = price / v.fair, gap = Math.abs(price - v.fair), diff = Math.round((r - 1) * 100);
@@ -277,7 +277,7 @@ html[data-lay="compact"] .tile{height:200px}
       out.innerHTML = h;
       var kn = out.querySelector(".meter i"); if (kn) requestAnimationFrame(function () { requestAnimationFrame(function () { kn.style.left = kn.dataset.to + "%"; }); });
       $("dMore").onclick = function () { try { localStorage.setItem("bf_web_paste", t);   // take this ad's numbers to the profit page
-        if (v.fair && price >= 300) sessionStorage.setItem("bf_resell", JSON.stringify({ buy: price, sell: v.fair, cat: x.moto ? "bike" : x.cat, name: [x.year, x.make, x.model].filter(Boolean).join(" ") })); else sessionStorage.removeItem("bf_resell"); } catch (er) {} };
+        if (v.fair && price >= 300) sessionStorage.setItem("bf_resell", JSON.stringify({ buy: price, sell: v.fair, cat: x.moto ? "bike" : x.cat, eng: window.QDUTY && !x.moto ? QDUTY(price, t).engine : null, name: [x.year, x.make, x.model].filter(Boolean).join(" ") })); else sessionStorage.removeItem("bf_resell"); } catch (er) {} };
     }).catch(function () { out.innerHTML = '<p class="idle">Couldn\'t load the checker. <a href="app.html">Open the full checker</a></p>'; });
   }
   var fresh = !ta.value.trim(); if (fresh) ta.value = EX.ute;

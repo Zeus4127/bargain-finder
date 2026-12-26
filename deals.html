@@ -274,7 +274,7 @@ html[data-photo="off"] .ph img{opacity:0}
     if (more) $("showAll").onclick = function () { showAll = true; draw(); };
     [].forEach.call(grid.querySelectorAll("[data-check]"), function (b) { b.onclick = function () {
       var d = built[+b.dataset.check]; store.set("bf_web_paste", null);
-      try { localStorage.setItem("bf_web_paste", (d.x.text || d.x.title) + "\n$" + d.x.price + (d.x.loc ? "\n" + d.x.loc : "")); } catch (e) {}
+      try { localStorage.setItem("bf_web_paste", String(d.x.text || d.x.title).replace(/\s*\n\s*/g, ", ") + (/\$\s?\d/.test(d.x.text || d.x.title) ? "" : ", $" + d.x.price) + (d.x.loc && String(d.x.text || d.x.title).toLowerCase().indexOf(String(d.x.loc).toLowerCase()) < 0 ? ", " + d.x.loc : "")); } catch (e) {}
       location.href = "app.html"; }; });
     [].forEach.call(grid.querySelectorAll("[data-gone]"), function (b) { b.onclick = function () {
       items = items.filter(function (i) { return i.id !== b.dataset.gone; }); store.set("fp_um_items", items); rebuild(); }; });

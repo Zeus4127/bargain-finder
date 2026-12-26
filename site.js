@@ -29,7 +29,7 @@
     side.className = "side"; side.id = "side";
     side.innerHTML = brand + '<button type="button" class="side-x" aria-label="Close menu">Close &times;</button><nav aria-label="Pages">' + PAGES.map(function (p) {
       return '<a href="' + p[0] + '"' + (p[0] === here ? ' aria-current="page"' : "") + ">" + icon(p[2]) + p[1] + "</a>";
-    }).join("") + '</nav><div class="foot"><a class="nav-cta" href="index.html#top">Check a price</a><button class="design-btn" type="button" data-design>Design options</button><b>1,628</b><span class="ft">real car, ute and motorbike auction results built in</span></div>';
+    }).join("") + '</nav><div class="foot"><a class="nav-cta" href="index.html#top">Check a price</a><button class="design-btn" type="button" data-design>Design options</button><b>1,390</b><span class="ft">real car, ute and motorbike auction results built in</span></div>';
     var top = document.createElement("header");
     top.className = "topbar";
     top.innerHTML = brand + '<button type="button" aria-controls="side" aria-expanded="false">Menu</button>';

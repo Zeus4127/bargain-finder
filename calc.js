@@ -62,6 +62,9 @@ var money = BFS.money, esc = BFS.esc, load = BFS.load, FLIP = BFS.FLIP;
       var tab = document.querySelector('[data-cat="' + String(ad.cat).replace(/[^a-z]/g, "") + '"]'); if (tab) tab.click();
       st.Buy = Math.max(LOW.Buy, Math.min(TOP.Buy, ad.buy)); st.Sell = Math.max(LOW.Sell, Math.min(TOP.Sell, ad.sell)); show("Buy"); show("Sell");
       var from = document.createElement("p"); from.className = "from-ad"; from.style.cssText = "margin:0 0 12px;font-weight:600"; from.textContent = "From the ad you just checked" + (ad.name ? ": " + ad.name : "") + ". You pay is the asking price, and the sale price is our fair price."; $("calcIn").insertBefore(from, $("calcIn").firstChild);
+      if (cat === "car" && typeof ad.eng === "string") {   // the duty rate follows the ad's engine
+        if (ad.eng) $("cEng").value = { "V8": "V8", "5 or 6 cylinders": "6 cylinder", "hybrid or electric": "hybrid" }[ad.eng] || "4 cylinder";
+        else from.textContent += " The ad doesn't say what engine it has, so pick it below. It changes the duty."; }
     } } catch (e) {}
   calc();
 })();

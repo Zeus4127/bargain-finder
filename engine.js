@@ -29,3 +29,42 @@ function _0x56dd(_0xbee552,_0x4564f2){_0xbee552=_0xbee552-(0x12aa*0x1+0x1*0x81e+
       if (v.advice) v.advice = String(v.advice).replace(/(pay no more than |walk away over |walk away above )\$([\d,]+)/i, function (all, words, n) { return +n.replace(/,/g, "") > v.fair ? words + "$" + Math.round(v.fair).toLocaleString("en-AU") : all; }); }
     return v; };
 })((typeof window !== "undefined" ? window : globalThis).BF);
+/* The haggling messages never offer more than the walk-away price. A $12,000 ad for a $5,800 car said "meet in the middle at $8,500". */
+(function (B) { if (!B || !B.sellerMsgs) return; var was = B.sellerMsgs, cash = function (n) { return "$" + Math.round(n).toLocaleString("en-AU"); };
+  B.sellerMsgs = function (x, v, f, g) { var list = was.apply(this, arguments), top = v && v.walk; if (!(top > 0) || !list || !list.forEach) return list;
+    list.forEach(function (m) { if (!m || !m.text) return; var over = false;
+      var text = String(m.text).replace(/\$(\d[\d,]*)/g, function (all, n) { n = +n.replace(/,/g, ""); if (!(n > top) || n === (x && (x.price || x.ask))) return all; over = true; return cash(top); });
+      if (!over) return; m.text = text;
+      if (/meet in the middle/i.test(m.label + m.text)) { var next = g && g.target > 0 && g.target < top ? g.target : top;   // halfway is over the limit, so come up a little instead
+        m.label = "Come up a little"; m.text = m.text.replace(/How about we meet in the middle at \$[\d,]+\?/i, function () { return "Would you take " + cash(next) + "?"; }); } });
+    return list; };
+})((typeof window !== "undefined" ? window : globalThis).BF);
+/* One set of haggling numbers: "aim for" is the same amount as the offer at the top, and the opening offer is never above it. */
+(function (B) { if (!B || !B.negotiate) return; var was = B.negotiate, value = B.value;
+  B.negotiate = function (x, v) { var g = was.apply(this, arguments), aim = v && v.offer;
+    if (g && aim > 0) { if (g.walk > 0 && aim > g.walk) aim = g.walk; g.target = aim;
+      if (g.first > aim) { var old = "$" + Math.round(g.first).toLocaleString("en-AU"); g.first = aim; if (g.msg) g.msg = String(g.msg).replace(old, "$" + Math.round(aim).toLocaleString("en-AU")); } }
+    return g; };
+  // The guide reads high on these: our own auction sales of the utes, X-Trails, Tucsons and i30s came in well under it, and the other SUVs have nothing to check against
+  var HIGH = { Toyota: /prado|rav4|kluger|c-hr/i, Ford: /ranger|territory|focus|kuga|escape|ecosport/i, Mazda: /bt-?50|cx-|tribute/i, Mitsubishi: /outlander|asx|triton|pajero|challenger/i,
+    Nissan: /x-?trail|qashqai|dualis|murano|pathfinder|juke|navara/i, Holden: /captiva|cruze|equinox|trax|colorado/i, Subaru: /forester|outback|xv|tribeca/i, Hyundai: /santa fe|tucson|ix35|i30/i,
+    Kia: /sportage|sorento/i, Honda: /cr-?v|hr-?v/i, Isuzu: /d-?max/i, Volkswagen: /amarok|golf|tiguan/i, Jeep: /./, Suzuki: /grand vitara/i };
+  B.value = function (x) { var v = value.apply(this, arguments);   // say what kind of sale the fair price means
+    if (v && v.fair > 0 && Array.isArray(v.why) && x && x.model && x.year && new Date().getFullYear() - x.year >= 4 && HIGH[x.make] && HIGH[x.make].test(x.model) && !v.why.some(function (w) { return w && /can read high/.test(w[1]); })) {
+      v.why.unshift(["warn", "Our price for this model can read high. See what similar ones ask before you make an offer."]);
+      if (v.advice) v.advice = String(v.advice).replace(/^Yes, worth buying[^.]*\./i, "It could be worth buying."); }
+    if (v && v.fair > 0 && Array.isArray(v.why) && x && (!x.cat || x.cat === "car" || x.moto) && !v.why.some(function (w) { return w && /at auction than privately|means a private sale/.test(w[1]); })) v.why.push(["info", "Fair price means a private sale. Auctions usually sell for less."]);
+    return v; };
+})((typeof window !== "undefined" ? window : globalThis).BF);
+/* A few cars are too rare to price once their only sale is gone. A $150,000 Impreza 22B must never be called worth $3,500, so these get no price. */
+(function (B) { if (!B || !B.value) return;
+  function rare(x) { if (!x || (x.cat && x.cat !== "car") || x.moto) return false; var t = String(x.title || x.text || "").slice(0, 160) + " " + (x.model || "") + " " + (x.trim || "");
+    return x.make === "Subaru" ? /\b22b\b|\bgroup a\b|possum bourne/i.test(t) : x.make === "BMW" ? /\bm3\b/i.test(t) && x.year > 1984 && x.year < 1993 : x.make === "Porsche" ? /\bgt[23]\b/i.test(t) : /\bv8 supercar\b|\bsupercar race ?car\b/i.test(t); }
+  ["flip", "carModelValue", "valueCurve"].forEach(function (n) { var was = B[n]; if (was) B[n] = function (x) { return rare(x) ? null : was.apply(this, arguments); }; });
+  var hist = B.historyFor, value = B.value;
+  if (hist) B.historyFor = function (x) { var h = hist.apply(this, arguments); if (h && rare(x)) h.curve = null; return h; };
+  B.value = function (x) { var v = value.apply(this, arguments); if (!v || !rare(x)) return v;
+    v.fair = v.diff = v.offer = v.walk = v.conf = null; v.verdict = "NEED MORE INFO"; v.cls = "ok"; v.confWhy = ""; v.score = -99; v.sales = null;
+    v.why = [["warn", "This version is too rare for me to price. Look up what the same version has sold for before you make an offer."]].concat((v.why || []).filter(function (w) { return w && !/\$|keeps about|fair price|similar car|auction/i.test(w[1]); }));
+    v.advice = "I can't price this one. Rare versions sell for very different money to the ordinary car."; return v; };
+})((typeof window !== "undefined" ? window : globalThis).BF);
