@@ -68,3 +68,41 @@ function _0x56dd(_0xbee552,_0x4564f2){_0xbee552=_0xbee552-(0x12aa*0x1+0x1*0x81e+
     v.why = [["warn", "This version is too rare for me to price. Look up what the same version has sold for before you make an offer."]].concat((v.why || []).filter(function (w) { return w && !/\$|keeps about|fair price|similar car|auction/i.test(w[1]); }));
     v.advice = "I can't price this one. Rare versions sell for very different money to the ordinary car."; return v; };
 })((typeof window !== "undefined" ? window : globalThis).BF);
+/* Factory specials and rare versions. The guide only knows the ordinary car, so the same GT-HO came out at $140,500 or $826,700 depending on the
+   year typed, and a GT-HO copy at $458,800. One of these keeps a price only when it sits near our own past sales of that same version. */
+(function (B) { if (!B || !B.value || !B.SALES || !B.SALES.R) return;
+  var COPY = /\b(tribute|replica|clone|copy|recreation|look ?alike|style|tribut)\b/i, HO = /\bgt[- ]?h\.?o\b/i;
+  // [maker, words in the ad, from, to, never priced]
+  var SPECIAL = [
+    [/^ford$/i, HO, 1968, 1974], [/^ford$/i, /\bcobra\b/i, 1977, 1979], [/^ford$/i, /\b(ac|shelby) cobra\b|\bcobra (289|427)\b/i, 1961, 1969, 1], [/^ford$/i, /\bx[rtwyab]\b.*\bgt\b(?![- ]?s|[- ]?h)|\bgt\b(?![- ]?s|[- ]?h).*\bx[rtwyab]\b|\brpo ?83\b/i, 1966, 1976],
+    [/^ford$/i, /\b(falcon|e[bdl])\b.*\bgt\b/i, 1992, 1998], [/^ford$/i, /\brs ?1600\b|\btwin ?cam\b|\brs ?500\b/i, 1966, 1990],
+    [/^holden$/i, /\ba9x\b/i, 1976, 1980, 1], [/^holden$/i, /\bl34\b/i, 1973, 1977], [/^holden$/i, /\bxu-?1\b/i, 1969, 1975], [/^holden$/i, /\bgts\b.*\b(327|350)\b|\b(327|350)\b.*\bgts\b|\bbathurst\b/i, 1967, 1975],
+    [/^holden$/i, /\bhdt\b|\bbrock\b|\bgroup (3|three)\b/i, 1979, 1988], [/^(holden|hsv)$/i, /\bgroup a\b|\bwalkinshaw\b/i, 1984, 1993],
+    [/^(holden|hsv)$/i, /\bgts-?r\b/i, 1995, 2018], [/^(holden|hsv)$/i, /\b(hrt ?)?427\b/i, 2001, 2009, 1], [/^(holden|hsv)$/i, /\bgts ?300\b/i, 1999, 2003],
+    [/^chrysler$/i, /\be(37|38|49)\b/i, 1970, 1974], [/^nissan$/i, /\bgt-?r\b/i, 1968, 2003], [/^nissan$/i, /\br34\b/i, 1998, 2003], [/^mitsubishi$/i, /\bevo(lution)?\b/i, 1992, 2017, 1], [/^subaru$/i, /\bsti\b/i, 1993, 2010],
+    [/^toyota$/i, /\bae ?86\b/i, 1983, 1988, 1], [/^mazda$/i, /\brx-?7\b.*\bsp\b/i, 1992, 1997, 1], [/^porsche$/i, /\bcarrera rs\b|\brs ?2\.7\b/i, 1972, 1996, 1]];
+  function has(q, t) { return q.test(t); }
+  function year(t) { return +(t.match(/\b(19[5-9]\d|20[0-2]\d)\b/) || [0])[0]; }
+  function text(x) { return String(x.title || x.text || "").slice(0, 160); }   // not x.model: the guide's own name for a plain Torana says "SS / A9X"
+  function phase(t) { var m = t.match(/\bphase ?(iv|iii|ii|i|[1-4])\b/i), p = m && m[1].toLowerCase(); return p ? ({ i: 1, ii: 2, iii: 3, iv: 4 })[p] || +p : 0; }
+  function holden(t) { return [/\bgroup (3|three)\b/i.test(t), /\bdirector\b/i.test(t), /\bgroup a\b|\bwalkinshaw\b/i.test(t)].join(); }   // a Director or Group Three isn't priced from other HDTs
+  var rows = null;
+  function rare(x, fair) { if (!x || !(fair > 0) || x.moto || (x.cat && x.cat !== "car")) return false;
+    var t = text(x), y = x.year || year(t), copy = COPY.test(t), make = String(x.make || ""), hits = SPECIAL.filter(function (s) { return s[0].test(make) && y >= s[2] && y <= s[3] && has(s[1], t); });
+    if (!hits.length) return false;
+    if (hits.some(function (s) { return s[4]; })) return true;
+    if (!rows) rows = B.SALES.R.map(function (r) { return B.saleRow(r); });
+    var ho = HO.test(t), like = rows.filter(function (r) { return r.price > 0 && r.type !== "race" && COPY.test(r.model) === copy && (ho ? HO.test(r.model) && (!phase(t) || copy || phase(r.model) === phase(t)) : Math.abs(r.year - y) <= 2) &&
+      (!/^(holden|hsv)$/i.test(make) || holden(r.model) === holden(t)) && hits.every(function (s) { return s[0].test(r.make) && has(s[1], r.model); }); });
+    if (!like.some(function (r) { return !r.passed; })) return true;
+    var p = like.map(function (r) { return r.price; }), lo = Math.min.apply(null, p), hi = Math.max.apply(null, p);
+    return fair < lo * 0.75 || fair > hi * 1.25; }
+  var value = B.value;
+  function no(x) { var v; if (!x || !x.make || !x.year) return false; v = value.call(B, x, []); return !!v && rare(x, v.fair); }
+  ["flip", "carModelValue", "valueCurve"].forEach(function (n) { var was = B[n]; if (was) B[n] = function (x) { return no(x) ? null : was.apply(this, arguments); }; });
+  var hist = B.historyFor; if (hist) B.historyFor = function (x) { var h = hist.apply(this, arguments); if (h && no(x)) h.curve = null; return h; };
+  B.value = function (x) { var v = value.apply(this, arguments); if (!v || !(v.fair > 0) || !rare(x, v.fair)) return v;
+    v.fair = v.diff = v.offer = v.walk = v.conf = null; v.verdict = "NEED MORE INFO"; v.cls = "ok"; v.confWhy = ""; v.score = -99;
+    v.why = [["warn", COPY.test(text(x)) ? "A copy of a rare car is hard to price. Look up what similar copies have sold for before you make an offer." : "This version is too rare for me to price. Look up what the same version has sold for before you make an offer, and get proof it's genuine."]].concat((v.why || []).filter(function (w) { return w && !/\$|keeps about|fair price|similar car|auction|price for this model|worth (up|about)/i.test(w[1]); }));
+    v.advice = "I can't price this one. Rare versions sell for very different money to the ordinary car."; return v; };
+})((typeof window !== "undefined" ? window : globalThis).BF);
