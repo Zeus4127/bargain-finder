@@ -238,7 +238,7 @@ html[data-lay="compact"] .tile{height:200px}
   ta.addEventListener("input", function () { fit(); mark(null); });
   addEventListener("load", fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   function name(x) {   // what the ad is for, in plain words
-    var m = String(x.model || ""); if (x.make) return !m ? x.make : m.toLowerCase().indexOf(x.make.toLowerCase() + " ") === 0 ? m : x.make + " " + m;
+    var m = String(x.model || ""); if (x.make) return !m ? x.make : m.toLowerCase().indexOf(x.make.toLowerCase()) === 0 ? m : x.make + " " + m;
     return (x.moto && x.moto.name) || String(x.title || "").replace(/^\s*(19|20)\d\d\s+/, "").slice(0, 60);
   }
   function check() {

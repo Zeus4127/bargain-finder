@@ -74,26 +74,28 @@ function _0x56dd(_0xbee552,_0x4564f2){_0xbee552=_0xbee552-(0x12aa*0x1+0x1*0x81e+
   var COPY = /\b(tribute|replica|clone|copy|recreation|look ?alike|style|tribut)\b/i, HO = /\bgt[- ]?h\.?o\b/i;
   // [maker, words in the ad, from, to, never priced]
   var SPECIAL = [
-    [/^ford$/i, HO, 1968, 1974], [/^ford$/i, /\bcobra\b/i, 1977, 1979], [/^ford$/i, /\b(ac|shelby) cobra\b|\bcobra (289|427)\b/i, 1961, 1969, 1], [/^ford$/i, /\bx[rtwyab]\b.*\bgt\b(?![- ]?s|[- ]?h)|\bgt\b(?![- ]?s|[- ]?h).*\bx[rtwyab]\b|\brpo ?83\b/i, 1966, 1976],
+    [/^ford$/i, HO, 1968, 1974], [/^ford$/i, /\bcobra\b/i, 1977, 1979], [/^ford$/i, /\b(ac|shelby) cobra\b|\bcobra (289|427)\b/i, 1961, 1969, 1], [/^ford$/i, /\b(x[rtwyab]|falcon|fairmont)\b.*\bgt\b(?![- ]?s|[- ]?h)|\bgt\b(?![- ]?s|[- ]?h).*\b(x[rtwyab]|falcon|fairmont)\b|\brpo ?83\b/i, 1966, 1976],
     [/^ford$/i, /\b(falcon|e[bdl])\b.*\bgt\b/i, 1992, 1998], [/^ford$/i, /\brs ?1600\b|\btwin ?cam\b|\brs ?500\b/i, 1966, 1990],
     [/^holden$/i, /\ba9x\b/i, 1976, 1980, 1], [/^holden$/i, /\bl34\b/i, 1973, 1977], [/^holden$/i, /\bxu-?1\b/i, 1969, 1975], [/^holden$/i, /\bgts\b.*\b(327|350)\b|\b(327|350)\b.*\bgts\b|\bbathurst\b/i, 1967, 1975],
     [/^holden$/i, /\bhdt\b|\bbrock\b|\bgroup (3|three)\b/i, 1979, 1988], [/^(holden|hsv)$/i, /\bgroup a\b|\bwalkinshaw\b/i, 1984, 1993],
     [/^(holden|hsv)$/i, /\bgts-?r\b/i, 1995, 2018], [/^(holden|hsv)$/i, /\b(hrt ?)?427\b/i, 2001, 2009, 1], [/^(holden|hsv)$/i, /\bgts ?300\b/i, 1999, 2003],
-    [/^chrysler$/i, /\be(37|38|49)\b/i, 1970, 1974], [/^nissan$/i, /\bgt-?r\b/i, 1968, 2003], [/^nissan$/i, /\br34\b/i, 1998, 2003], [/^mitsubishi$/i, /\bevo(lution)?\b/i, 1992, 2017, 1], [/^subaru$/i, /\bsti\b/i, 1993, 2010],
+    [/^chrysler$/i, /\be(37|38|49)\b/i, 1970, 1974], [/^nissan$/i, /\bgt-?r\b/i, 1968, 2003], [/^nissan$/i, /\bskyline\b/i, 1989, 2002], [/^mitsubishi$/i, /\bevo(lution)?\b/i, 1992, 2017, 1], [/^subaru$/i, /\bsti\b/i, 1993, 2010],
     [/^toyota$/i, /\bae ?86\b/i, 1983, 1988, 1], [/^mazda$/i, /\brx-?7\b.*\bsp\b/i, 1992, 1997, 1], [/^porsche$/i, /\bcarrera rs\b|\brs ?2\.7\b/i, 1972, 1996, 1]];
   function has(q, t) { return q.test(t); }
   function year(t) { return +(t.match(/\b(19[5-9]\d|20[0-2]\d)\b/) || [0])[0]; }
   function text(x) { return String(x.title || x.text || "").slice(0, 160); }   // not x.model: the guide's own name for a plain Torana says "SS / A9X"
   function phase(t) { var m = t.match(/\bphase ?(iv|iii|ii|i|[1-4])\b/i), p = m && m[1].toLowerCase(); return p ? ({ i: 1, ii: 2, iii: 3, iv: 4 })[p] || +p : 0; }
   function holden(t) { return [/\bgroup (3|three)\b/i.test(t), /\bdirector\b/i.test(t), /\bgroup a\b|\bwalkinshaw\b/i.test(t)].join(); }   // a Director or Group Three isn't priced from other HDTs
+  function gtr(t) { return /\bgt-?r\b/i.test(t); }   // an ordinary Skyline is never priced from a GT-R
+  function shape(t) { return (t.match(/\bx[rtwyabc]\b/i) || [""])[0].toUpperCase(); }   // an XT or XW Falcon GT is never priced from an XY
   var rows = null;
   function rare(x, fair) { if (!x || !(fair > 0) || x.moto || (x.cat && x.cat !== "car")) return false;
     var t = text(x), y = x.year || year(t), copy = COPY.test(t), make = String(x.make || ""), hits = SPECIAL.filter(function (s) { return s[0].test(make) && y >= s[2] && y <= s[3] && has(s[1], t); });
     if (!hits.length) return false;
     if (hits.some(function (s) { return s[4]; })) return true;
     if (!rows) rows = B.SALES.R.map(function (r) { return B.saleRow(r); });
-    var ho = HO.test(t), like = rows.filter(function (r) { return r.price > 0 && r.type !== "race" && COPY.test(r.model) === copy && (ho ? HO.test(r.model) && (!phase(t) || copy || phase(r.model) === phase(t)) : Math.abs(r.year - y) <= 2) &&
-      (!/^(holden|hsv)$/i.test(make) || holden(r.model) === holden(t)) && hits.every(function (s) { return s[0].test(r.make) && has(s[1], r.model); }); });
+    var ho = HO.test(t), form = shape(t) || ({ 1966: "XR", 1967: "XR", 1968: "XT" })[y], like = rows.filter(function (r) { return r.price > 0 && r.type !== "race" && COPY.test(r.model) === copy && (ho ? HO.test(r.model) && (!phase(t) || copy || phase(r.model) === phase(t)) : Math.abs(r.year - y) <= 2) &&
+      (!/^(holden|hsv)$/i.test(make) || holden(r.model) === holden(t)) && (!/^nissan$/i.test(make) || gtr(r.model) === gtr(t)) && (!/^ford$/i.test(make) || !form || shape(r.model) === form) && hits.every(function (s) { return s[0].test(r.make) && has(s[1], r.model); }); });
     if (!like.some(function (r) { return !r.passed; })) return true;
     var p = like.map(function (r) { return r.price; }), lo = Math.min.apply(null, p), hi = Math.max.apply(null, p);
     return fair < lo * 0.75 || fair > hi * 1.25; }
@@ -111,7 +113,13 @@ function _0x56dd(_0xbee552,_0x4564f2){_0xbee552=_0xbee552-(0x12aa*0x1+0x1*0x81e+
   if (B.SALES && B.SALES.R && B.SALES.length === undefined) Object.defineProperty(B.SALES, "length", { get: function () { return this.R.length; } });   // the app page counts the sales this way
   var AWAY = /(^|[^\d,.])\d{1,3}(?:\.\d+)?\s?(?:kms?|kilomet(?:re|er)s?)\b(?=\s*(?:away|from|radius|drive|out of|(?:north|south|east|west)\b))/gi, TINY = /(?:^|[^\d,.])([12]?\d|30)\s?(?:kms?|kilomet(?:re|er)s?)\b/i;
   var parse = B.parse;
-  B.parse = function (t) { var x = parse.apply(this, arguments), a, small; if (!x || !x.km || typeof t !== "string") return x;
+  function tidy(t) {   // "A9-X", "XU 1" and "E-38" are the same cars as A9X, XU-1 and E38
+    t = t.replace(/\ba9[- ]x\b/gi, "A9X").replace(/\bxu 1\b/gi, "XU-1").replace(/\bg\.?t[- .]?h\.?o\b\.?/gi, "GT-HO").replace(/\bae[- ]86\b/gi, "AE86").replace(/\bgroup-(a|3|three)\b/gi, "Group $1");
+    if (/torana/i.test(t)) t = t.replace(/\bl[- ]34\b/gi, "L34"); if (/charger|valiant/i.test(t)) t = t.replace(/\be[- ](37|38|49)\b/gi, "E$1");
+    if (/subaru|impreza|wrx/i.test(t)) t = t.replace(/\bs[-.]t[-.]i\b\.?/gi, "STI"); if (/commodore|holden|hsv/i.test(t)) t = t.replace(/\bgts r\b/gi, "GTS-R"); if (/skyline/i.test(t)) t = t.replace(/\bgt r\b/gi, "GT-R").replace(/\br[- ](3[234])\b/gi, "R$1");
+    return t; }
+  B.parse = function (t) { if (typeof t === "string") arguments[0] = t = tidy(t); var x = parse.apply(this, arguments), a, small; if (!x || typeof t !== "string") return x;
+    if (!x.km) { a = x.cat === "car" && t.replace(AWAY, "$1").match(/(?:^|[^\d,.])(\d{2,3})\s?kms?\b/i); if (a && +a[1] > 30 && +a[1] <= 400) x.km = a[1] * 1000; return x; }   // "$14,000 165 km" on one line
     a = t.replace(AWAY, "$1"); if (a !== t) { var y = parse.apply(this, [a].concat([].slice.call(arguments, 1))); x.km = y && y.km; if (!x.km) { delete x.km; return x; } }
     small = a.match(TINY); if (small && x.km === small[1] * 1000 && !new RegExp("\\b" + small[1] + "(?:[, ]?000|\\s?k(?!m))", "i").test(a)) delete x.km;   // nobody means 10,000 by "10 km", so ask instead
     return x; };
@@ -119,7 +127,7 @@ function _0x56dd(_0xbee552,_0x4564f2){_0xbee552=_0xbee552-(0x12aa*0x1+0x1*0x81e+
   if (prof) B.profileFor = function (x) { var p = prof.apply(this, arguments); if (!p) return p;
     var k = x && x.moto && KIND[x.moto.kind]; if (k) p.kind = k;
     (p.facts || []).forEach(function (f) {
-      if (f[0] === "Make and model") f[1] = String(f[1]).replace(/^(\S+) \1\b/i, "$1");
+      if (f[0] === "Make and model") f[1] = String(f[1]).replace(/^(\S+) (?=\1)/i, "");
       if (f[0] === "Kilometres" && x && x.moto) f[1] = String(f[1]).replace(/, about .*$/, "");   // the 15,000 a year average is for cars
     });
     return p; };
