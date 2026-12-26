@@ -144,7 +144,9 @@ var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     var rz; addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(depDraw, 150); });
     $("depOwn").onsubmit = function (e) { e.preventDefault(); var t = $("depOwnT").value.trim(); if (!t) return;
       if (dep.on.length + dep.own.length >= 5) { if (dep.on.length) dep.on.pop(); else dep.own.shift(); }
-      var m = [t.slice(0, 40), t]; m.own = true; dep.own.push(m); $("depOwnT").value = ""; depUI(); };
+      var m = [t.slice(0, 40), t]; m.own = true; dep.own.push(m); $("depOwnT").value = ""; depUI();
+      var got = false; for (var y = dep.from; y <= dep.to && !got; y++) got = !!depVal(t, y, true);
+      if ($("depMsg")) $("depMsg").textContent = got ? "" : "I can't value \u201c" + m[0] + "\u201d. Check the spelling, or try the make and model together, like Toyota Prado."; };
     depUI();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(depDraw);
   }

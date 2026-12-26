@@ -145,7 +145,7 @@ html[data-lay="compact"] .tile{height:200px}
 <body class="over">
 <main id="top">
   <section class="hero bleed"><span class="sp">Sample photo</span>
-    <img class="hh-img" fetchpriority="high" data-backdrop data-parallax src="media/ute-surf.webp" srcset="media/ute-surf-900.webp 900w, media/ute-surf.webp 2000w" sizes="(max-width:700px) 100vw, 2000px" alt="White Toyota Hilux driving through the shallows on an Australian beach" width="2000" height="1333">
+    <img class="hh-img" onerror="this.previousElementSibling.hidden=true" fetchpriority="high" data-backdrop data-parallax src="media/ute-surf.webp" srcset="media/ute-surf-900.webp 900w, media/ute-surf.webp 2000w" sizes="(max-width:700px) 100vw, 2000px" alt="White Toyota Hilux driving through the shallows on an Australian beach" width="2000" height="1333">
     <div class="hero-in">
       <div class="hl">
         <h1>Paste the ad. <em>Get the real price.</em></h1>
@@ -165,7 +165,7 @@ html[data-lay="compact"] .tile{height:200px}
            <p class="free"><span>Free</span><span>No account</span><span>Nothing uploaded</span></p>
         </form>
         <section class="verdict done good" id="dRes" aria-live="polite">
-          <p class="tk-k">The verdict <span>Sample ad</span></p><p class="v-hero">Below market</p><p class="v-sub">$8,000 (23%) under the fair price</p><div class="meter" aria-hidden="true"><i data-to="12.44" style="left:12.44%"></i></div><div class="meter-l" aria-hidden="true"><span>Below</span><span>Fair</span><span>Above</span></div><div class="n3"><div><span>Asking</span><b>$27,500</b></div><div><span>Fair price</span><b>$35,500</b></div><div><span>Offer</span><b>$25,600</b></div><div><span>Walk away</span><b>$27,500</b></div></div><p class="v-adv">Yes, worth buying if it checks out in person. Offer about $25,600 first.</p><ul class="why v-why"><li class="warn">No service history mentioned. Ask for the logbook.</li></ul><p class="v-more"><a href="flip-pro.html" id="dMore">Reselling it? See the profit after costs</a></p>
+          <p class="tk-k">The verdict <span>Sample ad</span></p><p class="v-hero">Below market</p><p class="v-sub">$8,000 (23%) under the fair price</p><div class="meter" aria-hidden="true"><i data-to="12.44" style="left:12.44%"></i></div><div class="meter-l" aria-hidden="true"><span>Below</span><span>Fair</span><span>Above</span></div><div class="n3"><div><span>Asking</span><b>$27,500</b></div><div><span>Fair price</span><b>$35,500</b></div><div><span>Offer</span><b>$25,600</b></div><div><span>Walk away</span><b>$27,500</b></div></div><p class="v-adv">It could be worth buying. Offer about $25,600 first.</p><ul class="why v-why"><li class="warn">Our price for this model can read high. See what similar ones ask before you make an offer.</li></ul><p class="v-more"><a href="flip-pro.html" id="dMore">Reselling it? See the profit after costs</a></p>
         </section>
       </div>
     </div>
@@ -237,15 +237,20 @@ html[data-lay="compact"] .tile{height:200px}
   function fit() { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight + 4, 240) + "px"; }
   ta.addEventListener("input", function () { fit(); mark(null); });
   addEventListener("load", fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  function name(x) {   // what the ad is for, in plain words
+    var m = String(x.model || ""); if (x.make) return !m ? x.make : m.toLowerCase().indexOf(x.make.toLowerCase() + " ") === 0 ? m : x.make + " " + m;
+    return (x.moto && x.moto.name) || String(x.title || "").replace(/^\s*(19|20)\d\d\s+/, "").slice(0, 60);
+  }
   function check() {
     fit();
     var t = ta.value.trim(), money = BFS.money, esc = BFS.esc;
-    if (!t) { ta.focus(); return; }
+    if (!t) {   // nothing to check, so the last ad's answer goes too
+      document.getElementById("dReadW").hidden = true; out.className = "verdict done"; out.innerHTML = '<p class="idle">Paste an ad first, then check the price.</p>'; ta.focus(); return; }
     out.className = "verdict";
     out.innerHTML = '<p class="idle"><span class="spin"></span>Working out the price…</p>';
     BFS.load(BFS.ENGINE).then(function () {
       var x = BF.parse(t), v = BF.value(x, []);
-      var rd = [x.year, [x.make, x.model].filter(Boolean).join(" "), x.trim && x.trim.name, x.km ? Math.round(x.km).toLocaleString("en-AU") + " km" : "", x.loc].filter(Boolean);
+      var rd = [x.year, name(x), x.trim && x.trim.name, x.km ? Math.round(x.km).toLocaleString("en-AU") + " km" : "", x.loc].filter(Boolean);
       document.getElementById("dRead").innerHTML = rd.map(function (s) { return "<li>" + esc(String(s)) + "</li>"; }).join(""); document.getElementById("dReadW").hidden = !rd.length;
       var vd = String(v.verdict || "").toUpperCase();
       var price = x.price || x.ask;
@@ -271,13 +276,13 @@ html[data-lay="compact"] .tile{height:200px}
           (v.advice ? '<p class="v-adv">' + esc(sentences(v.advice, 120)) + "</p>" : "") + whyH + more;
       } else {
         word = vd ? vd.charAt(0) + vd.slice(1).toLowerCase() : "Need more info";
-        h = '<p class="tk-k">The verdict</p><p class="v-hero">' + esc(word) + "</p>" + meter(50) + '<p class="v-adv">' + esc(sentences(v.advice || "Add the year, kilometres or model and check again.", 160)) + "</p>" + more;
+        h = '<p class="tk-k">The verdict</p><p class="v-hero">' + esc(word) + "</p>" + meter(50) + '<p class="v-adv">' + (x.cat === "caravan" && !v.fair ? 'Caravans have their own checker. <a href="caravan.html">Check it on the Caravans page</a>' : esc(sentences(v.advice || "Add the year, kilometres or model and check again.", 160))) + "</p>" + more;
       }
       out.className = "verdict done " + cls;
       out.innerHTML = h;
       var kn = out.querySelector(".meter i"); if (kn) requestAnimationFrame(function () { requestAnimationFrame(function () { kn.style.left = kn.dataset.to + "%"; }); });
       $("dMore").onclick = function () { try { localStorage.setItem("bf_web_paste", t);   // take this ad's numbers to the profit page
-        if (v.fair && price >= 300) sessionStorage.setItem("bf_resell", JSON.stringify({ buy: price, sell: v.fair, cat: x.moto ? "bike" : x.cat, eng: window.QDUTY && !x.moto ? QDUTY(price, t).engine : null, name: [x.year, x.make, x.model].filter(Boolean).join(" ") })); else sessionStorage.removeItem("bf_resell"); } catch (er) {} };
+        if (v.fair && price >= 300) sessionStorage.setItem("bf_resell", JSON.stringify({ buy: price, sell: v.fair, cat: x.moto ? "bike" : x.cat, eng: window.QDUTY && !x.moto ? QDUTY(price, t).engine : null, name: [x.year, name(x)].filter(Boolean).join(" ") })); else sessionStorage.removeItem("bf_resell"); } catch (er) {} };
     }).catch(function () { out.innerHTML = '<p class="idle">Couldn\'t load the checker. <a href="app.html">Open the full checker</a></p>'; });
   }
   var fresh = !ta.value.trim(); if (fresh) ta.value = EX.ute;

@@ -46,7 +46,7 @@ function _0x56dd(_0xbee552,_0x4564f2){_0xbee552=_0xbee552-(0x12aa*0x1+0x1*0x81e+
       if (g.first > aim) { var old = "$" + Math.round(g.first).toLocaleString("en-AU"); g.first = aim; if (g.msg) g.msg = String(g.msg).replace(old, "$" + Math.round(aim).toLocaleString("en-AU")); } }
     return g; };
   // The guide reads high on these: our own auction sales of the utes, X-Trails, Tucsons and i30s came in well under it, and the other SUVs have nothing to check against
-  var HIGH = { Toyota: /prado|rav4|kluger|c-hr/i, Ford: /ranger|territory|focus|kuga|escape|ecosport/i, Mazda: /bt-?50|cx-|tribute/i, Mitsubishi: /outlander|asx|triton|pajero|challenger/i,
+  var HIGH = { Toyota: /hilux|prado|rav4|kluger|c-hr/i, Ford: /ranger|territory|focus|kuga|escape|ecosport/i, Mazda: /bt-?50|cx-|tribute/i, Mitsubishi: /outlander|asx|triton|pajero|challenger/i,
     Nissan: /x-?trail|qashqai|dualis|murano|pathfinder|juke|navara/i, Holden: /captiva|cruze|equinox|trax|colorado/i, Subaru: /forester|outback|xv|tribeca/i, Hyundai: /santa fe|tucson|ix35|i30/i,
     Kia: /sportage|sorento/i, Honda: /cr-?v|hr-?v/i, Isuzu: /d-?max/i, Volkswagen: /amarok|golf|tiguan/i, Jeep: /./, Suzuki: /grand vitara/i };
   B.value = function (x) { var v = value.apply(this, arguments);   // say what kind of sale the fair price means
@@ -105,4 +105,22 @@ function _0x56dd(_0xbee552,_0x4564f2){_0xbee552=_0xbee552-(0x12aa*0x1+0x1*0x81e+
     v.fair = v.diff = v.offer = v.walk = v.conf = null; v.verdict = "NEED MORE INFO"; v.cls = "ok"; v.confWhy = ""; v.score = -99;
     v.why = [["warn", COPY.test(text(x)) ? "A copy of a rare car is hard to price. Look up what similar copies have sold for before you make an offer." : "This version is too rare for me to price. Look up what the same version has sold for before you make an offer, and get proof it's genuine."]].concat((v.why || []).filter(function (w) { return w && !/\$|keeps about|fair price|similar car|auction|price for this model|worth (up|about)/i.test(w[1]); }));
     v.advice = "I can't price this one. Rare versions sell for very different money to the ordinary car."; return v; };
+})((typeof window !== "undefined" ? window : globalThis).BF);
+/* Small reading faults: "10 km from Warwick" is a distance, not 10,000 km on the clock; and what a side-by-side, a quad and a Holden are called. */
+(function (B) { if (!B || !B.parse) return;
+  if (B.SALES && B.SALES.R && B.SALES.length === undefined) Object.defineProperty(B.SALES, "length", { get: function () { return this.R.length; } });   // the app page counts the sales this way
+  var AWAY = /(^|[^\d,.])\d{1,3}(?:\.\d+)?\s?(?:kms?|kilomet(?:re|er)s?)\b(?=\s*(?:away|from|radius|drive|out of|(?:north|south|east|west)\b))/gi, TINY = /(?:^|[^\d,.])([12]?\d|30)\s?(?:kms?|kilomet(?:re|er)s?)\b/i;
+  var parse = B.parse;
+  B.parse = function (t) { var x = parse.apply(this, arguments), a, small; if (!x || !x.km || typeof t !== "string") return x;
+    a = t.replace(AWAY, "$1"); if (a !== t) { var y = parse.apply(this, [a].concat([].slice.call(arguments, 1))); x.km = y && y.km; if (!x.km) { delete x.km; return x; } }
+    small = a.match(TINY); if (small && x.km === small[1] * 1000 && !new RegExp("\\b" + small[1] + "(?:[, ]?000|\\s?k(?!m))", "i").test(a)) delete x.km;   // nobody means 10,000 by "10 km", so ask instead
+    return x; };
+  var KIND = { sxs: "Side-by-side", quad: "Quad" }, prof = B.profileFor;
+  if (prof) B.profileFor = function (x) { var p = prof.apply(this, arguments); if (!p) return p;
+    var k = x && x.moto && KIND[x.moto.kind]; if (k) p.kind = k;
+    (p.facts || []).forEach(function (f) {
+      if (f[0] === "Make and model") f[1] = String(f[1]).replace(/^(\S+) \1\b/i, "$1");
+      if (f[0] === "Kilometres" && x && x.moto) f[1] = String(f[1]).replace(/, about .*$/, "");   // the 15,000 a year average is for cars
+    });
+    return p; };
 })((typeof window !== "undefined" ? window : globalThis).BF);

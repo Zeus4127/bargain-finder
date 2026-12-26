@@ -184,7 +184,7 @@ body.compact{background:var(--appbg,#F5F6F2)}
 .app .btn.ghost{background:none;color:var(--a-accent);border:1.5px solid var(--a-accent)}
 .app .btn.wide{width:100%}
 .app .chips{display:flex;flex-wrap:wrap;gap:8px}
-.app .irow{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--a-line)}.app .irow small{display:block;color:var(--a-muted);font-size:13px;margin-top:2px}.app .ibtn{display:flex;gap:6px;flex:none}.app .ibtn .chip{padding:6px 12px}.app .ibtn .chip[data-iv=f][aria-pressed=true]{background:#A32D2D;border-color:#A32D2D;color:#fff}
+.app .irow{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--a-line)}.app .irow small{display:block;color:var(--a-muted);font-size:13px;margin-top:2px}.app .ibtn{display:flex;gap:6px;flex:none}.app .ibtn .chip{padding:6px 12px}.irow>div:first-child{min-width:0;overflow-wrap:anywhere}@media(max-width:430px){.ibtn .chip{padding:6px 9px}}.app .ibtn .chip[data-iv=f][aria-pressed=true]{background:#A32D2D;border-color:#A32D2D;color:#fff}
 .app .chip{border:1px solid var(--a-line);background:var(--a-bg);border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;color:var(--a-ink);cursor:pointer}
 .app .chip[aria-pressed="true"]{background:var(--a-accent);color:var(--a-surface);border-color:var(--a-accent)}
 .app input,.app select,.app textarea{font:inherit;font-size:16px;color:var(--a-ink);background:var(--a-bg);border:1px solid var(--a-line);border-radius:12px;padding:11px 12px;width:100%;min-width:0}
@@ -391,7 +391,7 @@ Hail damage to roof and front, insurance assessed, no leaks. Full ensuite, airco
 
     
     <section data-av="plan" hidden>
-      <div class="hero"><div class="eyebrow">My plan</div><h1>My caravan plan</h1><p class="date">Your budget, your vans and the inspection checklist.</p></div><form class="panel" id="bfPlanF" autocomplete="off"><div class="ph"><h2>Set up my plan</h2></div><label class="f">Budget for all vans ($)<input id="bfPlanB" inputmode="numeric" required></label><label class="f">Number of vans<input id="bfPlanN" type="number" min="1" max="6" required></label><label class="f">Your town (optional)<input id="bfPlanA"></label><p><button class="btn" type="submit">Save my plan</button></p></form>
+      <div class="hero"><div class="eyebrow">My plan</div><h1>My caravan plan</h1><p class="date">Your budget, your vans and the inspection checklist.</p></div><form class="panel" id="bfPlanF" autocomplete="off"><div class="ph"><h2>Set up my plan</h2></div><label class="f">Budget for all vans ($)<input id="bfPlanB" inputmode="numeric" required></label><label class="f">Number of vans<input id="bfPlanN" type="number" min="1" max="6" required></label><label class="f">Your town (optional)<input id="bfPlanA"></label><p><button class="btn" type="submit">Save my plan</button> <button class="btn ghost" type="button" id="bfPlanX" hidden>Clear my plan</button></p><p id="bfPlanE" role="alert"></p></form>
       <div class="panel"><div class="ph"><h2>Budget</h2><span class="muted" id="aBudgetTxt"></span></div><div class="bar"><span id="aBudgetBar"></span></div></div>
       <div id="aSlots"></div>
       <div class="panel"><div class="ph"><h2>Inspection checklist</h2><button class="link" id="aCkReset">Reset</button></div><p class="muted" id="aCkCount"></p><div id="aCk"></div></div>
@@ -474,8 +474,10 @@ window.BFPLAN = (function () {
       var f = $("bfPlanF"); if (!f) return;
       $("bfPlanB").value = B || ""; $("bfPlanN").value = N || ""; $("bfPlanA").value = p.a || "";
       var s = $("aBVP"); if (s && per() > 0) { var w = String(Math.round(per())); if (![].some.call(s.options, function (o) { return o.value === w; })) s.add(new Option(money(+w), w)); s.value = w; s.dispatchEvent(new Event("change", { bubbles: true })); }
+      if (B || N || p.a) $("bfPlanX").hidden = false;
+      $("bfPlanX").onclick = function () { localStorage.removeItem("cds_plan"); location.reload(); };   // only the plan goes; the saved vans stay
       f.addEventListener("submit", function (ev) { ev.preventDefault();
-        var b = +$("bfPlanB").value.replace(/[^0-9.]/g, ""), n = +$("bfPlanN").value; if (!(b > 0 && n > 0)) return;
+        var raw = $("bfPlanB").value.trim(), b = /^-/.test(raw.replace(/^\$\s*/, "")) ? 0 : +raw.replace(/[^0-9.]/g, ""), n = +$("bfPlanN").value; if (!(b > 0 && n > 0)) { $("bfPlanE").textContent = "Put in a budget above $0, like 30000."; return; }
         localStorage.setItem("cds_plan", JSON.stringify({ b: b, n: n, a: $("bfPlanA").value.trim() })); location.reload(); });
     }
   };

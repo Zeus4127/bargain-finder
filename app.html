@@ -369,4 +369,8 @@ td.n,th.n{text-align:right;font-family:var(--f-mono)}
 <link rel="stylesheet" href="app-look.css">
 <script src="verdict.js"></script>
 <script src="web.js"></script><script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});</script>
+<script>/* A side-by-side or a quad isn't a bike. */
+(function () { var r = document.getElementById("results"); if (!r) return;
+  new MutationObserver(function () { [].forEach.call(r.querySelectorAll(".prof h3"), function (h) { var t = h.parentNode.textContent;
+    if (h.textContent === "About this bike") { if (/Side-by-side/.test(t)) h.textContent = "About this side-by-side"; else if (/Quad/.test(t)) h.textContent = "About this quad"; } }); }).observe(r, { childList: true, subtree: true }); })();</script>
 </body></html>
