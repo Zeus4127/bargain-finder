@@ -63,11 +63,11 @@ ol.steps li{margin:4px 0}
 .prog{height:10px;border-radius:999px;background:#EAF3F9;overflow:hidden;margin-top:8px}.prog i{display:block;height:100%;width:0;background:var(--sky);transition:width .2s}
 @media (max-width:380px){.grid3{grid-template-columns:1fr 1fr}.nums{grid-template-columns:1fr 1fr}header h1{font-size:22px}}
 </style>
-<link rel="stylesheet" href="pro.css"><link rel="stylesheet" href="app-look.css">
+<link rel="stylesheet" href="pro.css"><link rel="stylesheet" href="app-look.css"><link rel="stylesheet" href="app-line.css"><link rel="stylesheet" href="app-shell.css">
 </head>
 <body class="fp">
 <header>
-  <a class="back" href="app.html">← Bargain Finder</a>
+  <a class="back" href="app.html">← Back to the checker</a>
   <h1>Flip Pro</h1>
   <p>Buy 30%+ under market. Clean it. Sell it.</p>
 </header>
@@ -93,6 +93,8 @@ ol.steps li{margin:4px 0}
     <div class="grid2"><label class="f">Parts and repairs $<input id="iParts" type="number" inputmode="numeric"></label><label class="f">Travel $<input id="iTravel" type="number" inputmode="numeric"></label></div>
   </div>
   <div id="result"></div>
+  <div class="fp-try" id="fpTry"><p>New here? See a full answer first.</p><button class="btn sky" type="button" id="fpTryB">Try an example ad</button></div>
+  <script>document.getElementById("fpTryB").onclick=function(){var p=document.getElementById("paste");p.value="2016 Toyota Hilux SR5 4x4\n$27,500\n168,000 km\nWarwick, QLD\nThis is an example ad";document.getElementById("readBtn").click();if(innerWidth<960)setTimeout(function(){document.getElementById("result").scrollIntoView({behavior:"smooth"})},200)}</script>
 </section>
 
 
@@ -188,6 +190,7 @@ ol.steps li{margin:4px 0}
 <script src="sales.js"></script>
 <script src="engine.js"></script>
 <script src="flippro.js"></script>
+<script src="adcheck.js"></script><script src="trip.js"></script><script src="flipcall.js"></script>
 <script src="undermarket.js"></script>
 <script src="dealtest.js"></script>
 <script src="ocr/tesseract.min.js"></script>
@@ -202,6 +205,6 @@ ol.steps li{margin:4px 0}
     if (+p.value > 2000000 || +p.value < 0 || (k && (+k.value > 2000000 || +k.value < 0))) { e.stopImmediatePropagation(); e.preventDefault(); m.textContent = "That price doesn't look right. Check it and try again."; }
   }, true);
 })();
-</script>
-<script src="web.js"></script></body>
+</script><script src="fpguide.js"></script>
+<script src="web.js"></script><script src="app-shell.js"></script></body>
 </html>

@@ -1,0 +1,146 @@
+/* The price line look on the inner pages, Profit tools and Caravans. Loaded last. */
+@font-face{font-family:"BF Display";src:url(fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"BF Display";src:url(fonts/fraunces-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"BF Text";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+/* ---- the website's inner pages: the green bar, and the price tape under every photo ---- */
+.pl-sub .side{background:var(--gum)!important;box-shadow:none!important}
+@media (min-width:1000px){
+ .pl-sub .side{position:sticky!important;top:0;background-image:none!important}
+ .pl-sub .side .brand,.pl-sub .side .brand .bt em,.pl-sub .side nav a{color:#fff}.pl-sub .side nav a:hover{background:rgba(255,255,255,.16)}
+ .pl-sub .side nav a[aria-current="page"]{background:rgba(255,255,255,.18);color:#fff}
+ .pl-sub.over main,.pl-sub main:has(>.op-app){padding-top:0}
+ .pl-sub.over .banner.ib{margin-top:0;padding-top:40px;min-height:clamp(380px,29vw,480px)}
+ .pl-sub main>.op-app{margin-top:0}
+}
+@media (max-width:999px){.pl-sub .side.open{background:var(--base)!important;box-shadow:0 0 0 100vmax rgba(30,27,24,.5)!important}.pl-sub .topbar{background:var(--gum);box-shadow:none}.pl-sub .topbar .brand,.pl-sub .topbar .brand .bt em{color:#fff}.pl-sub .topbar button{background:#fff;color:var(--ink)}}
+.pl-sub .banner.ib::after{background-image:linear-gradient(90deg,rgba(10,34,22,.86) 0,rgba(10,34,22,.6) 34%,rgba(10,34,22,0) 64%),linear-gradient(0deg,rgba(10,34,22,.45),rgba(10,34,22,0) 42%)!important}
+@media (min-width:1000px){.pl-sub .banner.ib::before{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;z-index:3;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 60px) 30px 0/100% 9px no-repeat,linear-gradient(90deg,#1A7A4C 0 58%,#C8922A 58% 80%,#A8281C 80%)}}
+@media (max-width:999px){.pl-sub .banner.ib::after{background-image:linear-gradient(0deg,rgba(10,34,22,.82),rgba(10,34,22,.5) 34%,rgba(10,34,22,0) 70%)!important}.pl-sub .banner.ib .kick{background:#1F4D3A!important}}
+/* ---- Profit tools ---- */
+body.has-sb{--c-bg:#E8D9BF;--c-sf:#FAF5EA;--c-ink:#1E1B18;--c-deep:#1F4D3A;--c-smoke:#55483B;--c-sig:#9C3D1F;--c-sig2:#7F3018;--c-mut:#473C31;--c-line:rgba(30,27,24,.2);--c-soft:#EFE4CD;--c-ok:#1A6B43;--c-ok-s:#DCE8D6;--c-stop:#A8281C;
+ --c-h:"BF Display",Georgia,serif;--c-b:"BF Text",system-ui,sans-serif;--c-m:"BF Text",system-ui,sans-serif;font-family:var(--c-b)}
+body.has-sb h1,body.has-sb h2,body.has-sb h3{letter-spacing:-.025em}
+body.has-sb h1{font-weight:800;color:var(--c-ink)}
+body.has-sb .kick{letter-spacing:.01em!important;text-transform:none!important;font-size:1rem!important;font-weight:700!important}
+body.has-sb .panel{border-radius:18px!important;box-shadow:0 12px 28px rgba(60,32,10,.12)!important}
+body.has-sb .seg button[aria-pressed="true"],body.has-sb .tabs button[aria-selected="true"]{background:#1F4D3A!important;color:#fff!important}
+body.has-sb input[type=range]{accent-color:#9C3D1F}
+/* ---- Caravans ---- */
+.app{--a-bg:#E8D9BF!important;--a-surface:#FAF5EA!important;--a-ink:#1E1B18!important;--a-muted:#55483B!important;--a-line:rgba(30,27,24,.18)!important;--a-accent:#9C3D1F!important;--a-accent-soft:#F0DCC8!important;--a-ok:#1A6B43!important;--a-ok-soft:#DCE8D6!important;--a-warn:#7A4A08!important;--a-warn-soft:#F3E3BF!important;--a-stop:#A8281C!important;--a-stop-soft:#F4DACF!important;--a-head:#E8D9BF!important;
+ --f-display:"BF Display",Georgia,serif!important;--f-body:"BF Text",system-ui,sans-serif!important;--f-mono:"BF Text",system-ui,sans-serif!important;font-family:"BF Text",system-ui,sans-serif}
+body.compact{background:#E8D9BF!important}
+.app button,.app input,.app select,.app textarea{font-family:inherit}
+.app h1,.app h2,.app .scoretitle{font-family:"BF Display",Georgia,serif!important;font-weight:800!important;letter-spacing:-.025em!important;line-height:1.08}
+.app h1{font-size:36px}.app h2{font-size:24px}
+.app .eyebrow{letter-spacing:0!important;text-transform:none!important;font-size:16px!important;color:var(--a-muted)}
+.app .panel{box-shadow:0 12px 28px rgba(60,32,10,.12);border-color:transparent}
+.app input:not([type=checkbox]):not([type=radio]),.app select,.app textarea{background:#FFFDF7;border-color:rgba(30,27,24,.42)}
+.app .chip,.app .iconbtn,.app .btn.ghost{background:#FFFDF7}.app .chip{border-color:rgba(30,27,24,.3)}
+.app .chip[aria-pressed="true"]{background:#1F4D3A;border-color:#1F4D3A;color:#fff}
+.app .btn{display:inline-flex;align-items:center;justify-content:center}.app .btn[hidden]{display:none!important}
+.app .tabs2{background:#1F4D3A;border:0}.app .tabs2 button{color:rgba(255,255,255,.86);font-weight:600;position:relative}
+.app .tabs2 button[aria-selected="true"]{color:#fff}.app .tabs2 button[aria-selected="true"]::before{content:"";position:absolute;top:-6px;left:24%;right:24%;height:3px;border-radius:0 0 3px 3px;background:#F0DDB8}
+/* the first screen of Caravans opens on a real van, like the rest */
+.app section[data-av="today"]>.hero{background:linear-gradient(90deg,rgba(10,34,22,.8),rgba(10,34,22,.25) 70%,rgba(10,34,22,0)),linear-gradient(0deg,rgba(10,34,22,.5),rgba(10,34,22,0) 60%),url(media/v14-guide-caravan-900.webp) 62% 62%/cover!important;color:#fff;min-height:290px;display:flex;flex-direction:column;justify-content:space-between;border:0!important;padding-bottom:36px!important;position:relative}
+.app section[data-av="today"]>.hero :is(h1,.eyebrow,.date,p){color:#fff!important}
+.app section[data-av="today"]>.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 60px) 30px 0/100% 9px no-repeat,linear-gradient(90deg,#1A7A4C 0 58%,#C8922A 58% 80%,#A8281C 80%)}
+@media (min-width:960px){.app section[data-av="today"]>.hero{border-radius:0 0 18px 18px;overflow:hidden}}
+.app .tour{background:#E8D9BF}.app .tour .art{background:#1F4D3A;color:#fff}.app .tour .art svg{color:#fff}.app .tour .art svg *{stroke:#fff}
+.app .muted,.app .small,.app small{font-size:16px!important}
+
+/* Profit tools: the same photo top as every other page */
+body.has-sb .tl-head{position:relative;color:#fff;isolation:isolate;margin:0 calc(50% - 50vw) 0;padding:clamp(90px,17vw,240px) max(18px,calc(50vw - 50%)) 40px;background:linear-gradient(90deg,rgba(10,34,22,.8),rgba(10,34,22,.45) 38%,rgba(10,34,22,0) 66%),linear-gradient(0deg,rgba(10,34,22,.55),rgba(10,34,22,0) 60%),url(media/ute-tray-nsw.webp) 50% 58%/cover}
+body.has-sb .tl-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 60px) 30px 0/100% 9px no-repeat,linear-gradient(90deg,#1A7A4C 0 58%,#C8922A 58% 80%,#A8281C 80%)}
+body.has-sb .tl-head h1,body.has-sb .tl-head .plead{color:#fff!important;margin-bottom:0}body.has-sb .tl-head .plead{max-width:34rem}body.has-sb .tl-head .kick{color:#F0C869!important}
+body.has-sb .tl-head h1{margin-top:4px}body.has-sb #top.pg{padding-top:0!important;overflow-x:clip}
+@media (max-width:760px){body.has-sb .tl-head{padding-top:150px;background:linear-gradient(0deg,rgba(10,34,22,.92),rgba(10,34,22,.72) 52%,rgba(10,34,22,0) 86%),url(media/ute-tray-nsw.webp) 62% 0/auto 300px no-repeat #0E2C1D}}
+/* Caravans on a computer: two columns instead of a phone strip down the middle */
+body.compact{min-height:100vh}
+@media (min-width:1000px){
+ .app .wrap{max-width:1120px}
+ .app section[data-av]:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+ .app section[data-av]>.hero,.app section[data-av]>.chips,.app section[data-av]>.wide2{grid-column:1/-1}
+ .app section[data-av]>.panel{margin:0!important}
+ .app section[data-av="today"]>.hero{margin:0 calc(50% - 50vw)!important;border-radius:0!important;padding-left:calc(50vw - 50% + 0px)!important;padding-right:calc(50vw - 50%)!important;min-height:380px;background-size:cover!important}
+ .app .tabs2{justify-content:center}.app .tabs2 button{flex:0 0 150px}
+}
+.side .xw,.side .xl{display:contents}.side .xb{display:none}
+@media (min-width:1000px) and (max-width:1319px){.side .xw{display:block;position:relative}.side .xb{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 .7rem;border:0;border-radius:99px;background:none;color:#fff;font:650 .86rem "BF Text";cursor:pointer}.side .xb::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}.side .xb:hover,.side .xw:has([aria-current]) .xb{background:rgba(255,255,255,.18)}.side .xl{display:none}.side .xw.on .xl{display:grid;position:absolute;top:50px;right:0;z-index:40;min-width:170px;padding:8px;border-radius:14px;background:#1F4D3A;box-shadow:0 14px 34px rgba(0,0,0,.32)}}
+@media (min-width:761px){body.has-sb .tl-head h1{max-width:8em}body.has-sb .tl-head{background-position:0 0,0 0,50% 48%}}
+@media (min-width:1000px){body.has-sb .tl-head{background-size:auto,auto,max(74vw,100%) auto;background-position:0 0,0 0,100% 44%}}
+html:has(body>.app),html:has(body.compact){background:#E8D9BF!important}
+.app .tick{border-right:0!important}.app a:not(.btn):not(.eyebrow){color:#7F3018}
+.app{min-height:100vh;background:#E8D9BF}body.compact .shell{padding-bottom:0!important;min-height:0!important}
+
+/* round 4: one header, footer and set of controls everywhere */
+body.has-sb{padding:0!important;background:#E8D9BF}body.has-sb main.pg{max-width:none;padding-left:var(--gut,18px);padding-right:var(--gut,18px);padding-bottom:0}
+body.has-sb .tl-head{margin:0 calc(-1*var(--gut,18px));padding-left:var(--gut,18px);padding-right:var(--gut,18px)}
+body.has-sb .foot-line{margin-left:calc(-1*var(--gut,18px))!important;margin-right:calc(-1*var(--gut,18px))!important}
+body.has-sb .seg{background:rgba(30,27,24,.08);border-radius:99px;padding:4px;gap:4px;border:0}
+body.has-sb .seg button,body.has-sb .tabs button{border:0!important;border-radius:99px!important;background:transparent;min-height:44px;font:700 1rem/1.1 var(--c-b);color:var(--c-ink);box-shadow:none!important}
+body.has-sb .tabs{border:0!important;background:rgba(30,27,24,.08);border-radius:99px;padding:4px;gap:4px;margin-bottom:14px}
+body.has-sb .cbtn{border-radius:99px!important}
+body.has-sb input[type=range]{height:28px}
+@media (max-width:760px){
+ body.has-sb .tabs{display:grid!important;grid-template-columns:repeat(3,1fr);border-radius:18px;overflow:visible!important}body.has-sb .tabs button{white-space:normal!important;border-radius:14px!important;padding:8px 6px!important;line-height:1.15}
+ .has-sb .seg,.pl-sub .seg:not(.mini){display:flex!important;flex-wrap:wrap!important;overflow:visible!important;border-radius:18px;gap:4px}.has-sb .seg button,.pl-sub .seg:not(.mini) button{flex:1 1 30%!important;border-radius:14px!important;min-height:44px}
+ .pl-sub .banner.ib::after{background-image:linear-gradient(0deg,rgba(10,34,22,.94),rgba(10,34,22,.74) 40%,rgba(10,34,22,0) 78%)!important}
+ .pl-sub .op-app .shot{height:auto!important;padding-bottom:26px}.pl-sub .op-app .shot .ph{border-bottom:9px solid #14110E;border-radius:38px}
+}
+@media (min-width:1000px){.pl-sub .op-app .shot{align-items:center;padding:30px 0}.pl-sub .op-app .shot .ph{margin-top:0;border-bottom:9px solid #14110E;border-radius:38px;width:min(290px,70%)}}
+@media (min-width:1000px){.pl-sub .cap small{white-space:normal}}
+/* Caravans: the words sit low on a dark fade, clear of the van; the button docks on the bar */
+.app section[data-av="today"]>.hero{background:linear-gradient(0deg,rgba(10,34,22,.95),rgba(10,34,22,.78) 34%,rgba(10,34,22,0) 72%),url(media/v14-guide-caravan-900.webp) 62% 40%/cover!important;min-height:340px;justify-content:flex-end!important}
+.app section[data-av="today"]>.hero .herorow{align-items:flex-end}.app section[data-av="today"]>.hero .icons{position:absolute;top:16px;right:16px}
+@media (max-width:999px){.app .fab{left:0;right:0;bottom:calc(68px + env(safe-area-inset-bottom,0px));width:auto;margin:0 16px;height:50px;border-radius:14px;justify-content:center;box-shadow:0 0 0 100vmax transparent,0 -8px 0 10px #E8D9BF,0 10px 0 10px #E8D9BF}.app .wrap{padding-bottom:170px}}
+@media (min-width:1000px){
+ .app{padding-top:64px}.app .tabs2{top:0;bottom:auto;height:64px;display:flex;align-items:center;gap:6px;padding:0 max(24px,calc(50vw - 560px))!important}
+ .app .tabs2::before{content:"Bargain Finder";font:800 24px/1 "BF Display",Georgia,serif;color:#fff;margin-right:26px}
+ .app .tabs2 button{flex:none;display:flex;align-items:center;gap:8px;font-size:16px;padding:10px 16px;border-radius:99px}.app .tabs2 button svg{width:20px;height:20px}
+ .app .tabs2 button[aria-selected="true"]{background:rgba(255,255,255,.18)}.app .tabs2 button[aria-selected="true"]::before{display:none}
+ .app .fab{top:9px;bottom:auto;right:max(24px,calc(50vw - 560px));height:46px;box-shadow:none}
+ .app section[data-av="today"]>.hero .icons{right:max(24px,calc(50vw - 560px))}.app .wrap{padding-bottom:50px}
+}
+/* Phone photo tops: a dark fade under the words */
+@media (max-width:760px){.pl-sub .banner.bs.ib::after{position:relative;inset:auto;align-self:stretch;z-index:1}
+/* Price guides: a closer crop with the ute clear of the headline */
+.pl-sub .banner.ib[style*="78% 100%"]>img{content:url(media/v24-guides-phone.webp);min-height:330px!important;object-position:50% 100%!important}
+.pl-sub .banner.ib[style*="78% 100%"] .kick{align-self:start;margin-top:14px}}
+@media (max-width:760px){.pl-sub .banner.ib[style*="78% 100%"]::after{background-image:linear-gradient(0deg,rgba(10,34,22,.95),rgba(10,34,22,.86) 24%,rgba(10,34,22,0) 46%)!important}}
+/* phone photo tops: keep the dark fade low so the vehicles stay bright */
+@media (max-width:760px){.pl-sub .banner.bs.ib:not([style*="78% 100%"])::after{background-image:linear-gradient(0deg,rgba(10,34,22,.94),rgba(10,34,22,.78) 32%,rgba(10,34,22,0) 60%)!important}}
+/* round 9: calmer inner pages. The price tape stays where it means something (the home page and the answers) */
+.pl-sub .banner.ib::before,body.has-sb .tl-head::after{display:none!important}
+@media (min-width:1000px){body.has-sb .tl-head{padding-top:clamp(90px,11vw,150px)}}
+@media (max-width:760px){
+ body.has-sb .tl-head{padding:176px 18px 0;background:linear-gradient(0deg,#E8D9BF 0,#E8D9BF 100%) 0 100%/100% calc(100% - 290px) no-repeat,linear-gradient(0deg,rgba(10,34,22,.94),rgba(10,34,22,.6) 45%,rgba(10,34,22,0) 72%) 0 0/100% 290px no-repeat,url(media/ute-tray-nsw.webp) 62% 0/auto 290px no-repeat}
+ body.has-sb .tl-head h1{height:92px;margin-bottom:16px}
+ body.has-sb .tl-head .plead{color:var(--c-ink)!important;margin:0}
+ body.has-sb #tools{margin-top:14px!important}
+}
+.app .cw-foot .cw-links a.cw-l,.app .cw-foot .cw-links a:not(.btn):not(.eyebrow){color:#fff}
+/* tablets: shorter photo tops, so the page starts sooner */
+@media (min-width:761px) and (max-width:999px){.pl-sub .banner.ib>img{max-height:400px!important;min-height:0!important;object-fit:cover}}
+/* a real switch, not a half moon; the vehicle picker in even rows */
+body.has-sb .tog input[type=checkbox]{width:48px!important;height:28px!important}
+body.has-sb .split{gap:0!important}
+/* laptops: shorter photo tops, so the chart and the first deal show on the first screen */
+@media (min-width:1000px){.pl-sub.over .banner.ib{min-height:clamp(270px,20.5vw,350px)!important;padding-top:26px!important}body.has-sb .tl-head{padding-top:clamp(48px,6vw,96px)!important;padding-bottom:30px!important}}
+@media (min-width:1000px){body.has-sb .tl-head{background:linear-gradient(90deg,#1B3A28 0 39%,rgba(27,58,40,.55) 50%,rgba(27,58,40,0) 66%),url(media/ute-tray-nsw.webp) 100% 46%/62vw auto no-repeat #1B3A28!important}body.has-sb .tl-head .plead{max-width:29rem}body.has-sb .tl-head h1{max-width:7.6em}}
+
+/* Profit tools: the same edges as the menu, and the same rounded pills as Price guides */
+body.has-sb .depPick button{border-radius:99px!important;min-height:44px;color:var(--c-ink)!important;padding:0 14px 0 12px!important}
+body.has-sb .depPick button[aria-pressed="true"]{background:#FFFDF7;border-width:2px}
+body.has-sb input[type=text],body.has-sb input[type=number],body.has-sb input:not([type]),body.has-sb select{border-radius:14px!important}
+@media (min-width:1000px) and (max-width:1180px){body.has-sb .seg button{white-space:nowrap;padding-left:5px!important;padding-right:5px!important;letter-spacing:-.025em}}
+@media (max-width:760px){
+ body.has-sb .tabs{display:flex!important;overflow-x:auto!important;scrollbar-width:none;border-radius:99px;margin-bottom:22px!important}body.has-sb .tabs button{flex:none!important;white-space:nowrap!important;border-radius:99px!important;padding:0 16px!important}
+}
+/* Price guides on a small laptop: the words stop before the ute */
+@media (min-width:1000px) and (max-width:1240px){.pl-sub .banner.ib[style*="78% 100%"] p{max-width:23rem!important}}
+
+body.has-sb .calc{align-items:stretch!important}body.has-sb .mean3,body.has-sb .mean3 *{font-size:16px!important}
+@media (max-width:760px){
+ body.has-sb .tabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 54px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 54px),transparent);padding-right:54px!important}
+ body.has-sb .calc .seg{display:grid!important;grid-template-columns:repeat(6,1fr)!important}body.has-sb .calc .seg button{grid-column:span 2}body.has-sb .calc .seg button:nth-child(n+4){grid-column:span 3}
+}

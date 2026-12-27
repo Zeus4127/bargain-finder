@@ -9,55 +9,15 @@
 <link rel="icon" href="icons/icon-192.png">
 <meta name="theme-color" content="#9C3D1F">
 <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="media/ute-surf.webp" imagesrcset="media/ute-surf-900.webp 900w, media/ute-surf.webp 2000w" imagesizes="(max-width:700px) 100vw, 2000px" fetchpriority="high">
+<link rel="preload" as="image" href="media/line-ute2.webp" imagesrcset="media/line-ute2-1400.webp 1400w, media/line-ute2.webp 2400w" imagesizes="(max-width:700px) 700px, 100vw" fetchpriority="high">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="line.css">
 <script>try{if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)location.replace("app.html")}catch(e){}</script>
 <script src="site.js"></script>
+<script src="line.js"></script>
 <style>
-/* the menu sits on the photo */
-/* first screen: the ute in the surf, words on the left, one card for the ad and the verdict */
-.hero{position:relative;margin-top:-44px;overflow:hidden;padding:0!important;background:#4A3B2C}
-.hl h1,.hl .lead{text-shadow:0 2px 18px rgba(20,12,6,.55)}.hh-img{position:absolute;left:0;top:-4%;width:130%;max-width:none;height:108%;object-fit:cover;object-position:0 62%}
-html[data-photo="off"] .hh-img{opacity:0}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;z-index:3;pointer-events:none;background-image:linear-gradient(rgba(232,217,191,0),var(--base))}
-.hero-in{position:relative;z-index:2;min-height:min(880px,100vh);display:flex;flex-direction:column;padding:104px var(--gut) 132px;background-image:linear-gradient(180deg,rgba(18,12,6,.52) 0,rgba(18,12,6,.3) 84px,rgba(18,12,6,0) 180px),linear-gradient(90deg,rgba(26,17,8,.8) 0,rgba(26,17,8,.5) 36%,rgba(26,17,8,0) 60%)}
-.hl{margin-bottom:26px}
-.hl h1{color:#fff;font-size:clamp(3rem,4.4vw,5rem);line-height:.98;text-shadow:0 2px 26px rgba(0,0,0,.3)}
-.hl h1 em{display:block;font-style:italic;font-weight:500;color:#fff}
-.hl .lead{color:#fff;font-size:1.12rem;max-width:min(calc(54.6vw - var(--gut) - 10px),31rem);text-wrap:balance;text-shadow:0 1px 14px rgba(0,0,0,.5)}
-.lead-s{display:none}
-.glass{margin-top:auto;width:min(820px,calc(54.6vw - var(--gut) - 10px));display:grid;grid-template-columns:43fr 50fr;border-radius:24px;overflow:hidden;color:var(--ink);background-color:#F4EBD9;background-image:linear-gradient(rgba(250,245,234,.86),rgba(250,245,234,.86));box-shadow:0 30px 80px rgba(20,14,8,.5),inset 0 0 0 1px rgba(255,255,255,.5)}
-@supports ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.glass{background-color:transparent;-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3)}}
-.paste{padding:22px 24px 18px;display:flex;flex-direction:column}
-.paste label,.tk-k{display:block;font:800 .8rem "BF Text";letter-spacing:.14em;text-transform:uppercase;margin-bottom:.55rem}
-.paste label span,.tk-k span{font-weight:600;letter-spacing:0;text-transform:none;color:var(--mute);margin-left:.4rem}
-.paste textarea{min-height:118px;flex:1 1 auto}
-.read{margin:.75rem 0 .2rem}.read-k{font:800 .74rem "BF Text";letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:.4rem}
-.read-c{list-style:none;display:flex;flex-wrap:wrap;gap:6px}.read-c li{background:rgba(31,77,58,.13);border-radius:99px;padding:.3rem .7rem;font:700 .86rem/1.2 "BF Text"}
-@media (min-width:1000px){.paste textarea{flex:1 1 auto;height:auto;min-height:132px}.paste-row{margin-top:auto}}
-@media (max-width:999px){.read{display:none!important}}
-.paste-row{margin-top:auto;padding-top:.7rem;display:flex;align-items:center;gap:.3rem 1.1rem;flex-wrap:wrap}
-.ex button{border:0;background:none;min-height:44px;padding:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font:700 .94rem "BF Text";cursor:pointer}
-.free{display:flex;flex-wrap:wrap;gap:.1rem .75rem;margin-top:.55rem;font:650 .86rem "BF Text";color:var(--mute);white-space:nowrap}
-.free span::before{content:"✓ ";color:var(--good);font-weight:900}
-#dRes{padding:22px 24px 16px;background-image:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5));box-shadow:-1px 0 0 var(--line);min-height:300px}
-#dRes.done>*{animation:rise .55s both cubic-bezier(.2,.8,.2,1)}#dRes.done>:nth-child(2){animation-delay:.06s}#dRes.done>:nth-child(3){animation-delay:.12s}#dRes.done>:nth-child(n+4){animation-delay:.2s}#dRes.done>:nth-child(n+6){animation-delay:.3s}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}}
-@media (prefers-reduced-motion:reduce){#dRes.done>*{animation:none}}
-.v-hero{font:900 clamp(2.3rem,3.2vw,3.1rem)/.98 var(--hfont);letter-spacing:-.03em;color:var(--fair)}
-.verdict.good .v-hero{color:var(--good)}.verdict.bad .v-hero{color:var(--bad)}
-.v-sub{font:650 1rem "BF Text";margin-top:.35rem}
-.n3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:.9rem}
-.n3>div{padding:.1rem 0 .1rem 14px;border-left:1px solid var(--line);min-width:0}.n3>div:first-child{padding-left:0;border-left:0}
-@media (min-width:1260px){.n3{grid-template-columns:1fr 1fr;row-gap:12px}.n3>div:nth-child(3){padding-left:0;border-left:0}.n3 b{font-size:1.4rem}.n3 span i{display:inline}}
-.n3 span{display:block;font:800 .74rem "BF Text";letter-spacing:.08em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
-.n3 b{font:800 1.3rem/1.15 "BF Text";letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.n3 .no b{color:var(--bad)}.n3 span i{font-style:normal}
-.v-adv{font:700 1.02rem/1.4 "BF Text";margin-top:.8rem;padding-top:.7rem;border-top:1px solid var(--line)}
-.v-why{margin-top:.2rem}.v-why li{padding:.15rem 0 .15rem 1.45rem;font-size:.94rem;color:var(--mute);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-.v-more{margin-top:.35rem;font-size:.92rem}.v-more a{font-weight:700;color:var(--accent)}
 /* photo row: tap one to try that kind of ad */
-.strip{position:relative;z-index:3;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:-96px}
+.strip{position:relative;z-index:3;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:0}
 .tile{position:relative;height:250px;border:0;padding:0;border-radius:20px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;background:var(--soft);box-shadow:0 14px 34px rgba(30,20,10,.26)}
 .tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .tile:hover img{transform:scale(1.07)}
@@ -68,7 +28,8 @@ html[data-photo="off"] .hh-img{opacity:0}
 .tile[aria-pressed="true"]{outline:4px solid var(--brass);outline-offset:3px}
 html[data-photo="off"] .tile img{opacity:0}
 .swipe{display:none}.facts .src{grid-column:1/-1;margin:.2rem 0 0;font:600 .9rem "BF Text";text-align:center}.facts .src a{color:inherit;text-decoration:underline;min-height:44px;display:inline-flex;align-items:center}
-.facts{margin-top:52px}
+.facts{padding-top:14px;padding-bottom:4px}.facts b{font-size:2.1rem}.facts .src{margin:0}
+.any{display:flex;justify-content:space-between;align-items:end;gap:12px 40px;flex-wrap:wrap;margin:2.4rem 0 1.2rem}.any h2 br{display:none}.any .lead{margin-top:.5rem;max-width:none}.ortry{display:flex;flex-wrap:wrap;gap:0 clamp(7px,2vw,14px);align-items:center;font:600 1rem "BF Text"}.any-r .free{justify-content:flex-end}@media (max-width:999px){.any{margin:1.6rem 0 .9rem}.any-r .free{justify-content:flex-start}}
 .trust{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:center}
 .tr-ph{position:relative;margin:0}
 .tr-ph img{width:100%;height:350px;object-fit:cover;border-radius:24px;box-shadow:var(--sh2)}
@@ -80,54 +41,22 @@ html[data-photo="off"] .tile img{opacity:0}
 .s3 b{display:block;font:900 1.15rem/1.15 var(--hfont);letter-spacing:-.02em}
 @media (min-width:1300px){.tr-ph{margin-bottom:22px}.tr-ph figcaption{display:block;position:absolute;right:-22px;bottom:-22px;background:var(--card);border-radius:18px;box-shadow:var(--sh2);padding:14px 20px;font:600 .94rem/1.3 "BF Text";max-width:15rem}
 .tr-ph figcaption b{display:block;font:900 1.9rem/1 var(--hfont);letter-spacing:-.03em;color:var(--good)}}
-/* layout options on the home page */
-@media (min-width:1260px){
- html[data-lay="flip"] .hh-img{left:auto;right:0;transform:scaleX(-1)}
- html[data-lay="flip"] .hero-in{align-items:flex-end;text-align:right;background-image:linear-gradient(180deg,rgba(18,12,6,.7) 0,rgba(18,12,6,.4) 84px,rgba(18,12,6,0) 190px),linear-gradient(270deg,rgba(26,17,8,.8) 0,rgba(26,17,8,.5) 36%,rgba(26,17,8,0) 60%)}
- html[data-lay="flip"] .glass{text-align:left}html[data-lay="flip"] .hl .lead{margin-left:auto}
- html[data-lay="centre"] .hero-in{align-items:center;text-align:center;background-image:linear-gradient(rgba(26,17,8,.62),rgba(26,17,8,.34))}
- html[data-lay="centre"] .glass{text-align:left}html[data-lay="centre"] .hl .lead{margin-left:auto;margin-right:auto}
- html[data-lay="roomy"] .hero-in{min-height:960px;padding-top:124px}
- html[data-lay="compact"] .hero-in{min-height:680px;padding-bottom:116px}
-}
-html[data-lay="square"] .glass,html[data-lay="square"] .tile,html[data-lay="square"] .tr-ph img{border-radius:6px}
+html[data-lay="square"] .tile,html[data-lay="square"] .tr-ph img{border-radius:6px}
 html[data-lay="compact"] .tile{height:200px}
 /* smaller laptops */
-@media (min-width:1260px) and (max-width:1439px){.paste label span{display:none}.paste,#dRes{padding:18px 20px 14px}.paste textarea{font-size:.96rem}.free{font-size:.82rem;gap:.1rem .55rem}.n3 span i{display:none}.n3 b{font-size:1.15rem}.hl .lead{font-size:1.12rem}.tile{height:220px}.tile .cap b{font-size:1.2rem}.strip{gap:14px}}
+@media (min-width:1260px) and (max-width:1439px){.tile{height:220px}.tile .cap b{font-size:1.2rem}.strip{gap:14px}}
 /* tablets and small laptops: photo band on top, the card under the ute */
 @media (min-width:700px) and (max-width:1259px){
- .hero{background:var(--base)}.hero::after{display:none}
- .hh-img{top:-13vw;width:100vw;height:66.7vw;object-position:50% 50%;translate:none!important}
- .hero-in{min-height:0;padding:0 var(--gut);background-repeat:no-repeat;background-image:linear-gradient(180deg,rgba(232,217,191,0),var(--base)),linear-gradient(180deg,rgba(18,12,6,.66) 0,rgba(18,12,6,.4) 84px,rgba(18,12,6,0) 190px),linear-gradient(90deg,rgba(26,17,8,.84) 0,rgba(26,17,8,.58) 26%,rgba(26,17,8,0) 47%);background-size:100% 9vw,100% 100%,100% 53.7vw;background-position:0 44.8vw,0 0,0 0}
- .hl{height:34vw;padding-top:92px;margin-bottom:0}
- .hl h1{font-size:clamp(1.85rem,4.3vw,3.2rem)}
- .hl .lead{font-size:1.04rem;max-width:35vw;margin-top:.7rem}
- .glass{width:auto;margin-top:0}
- .paste,#dRes{padding:18px 20px 14px}.n3 b{font-size:1.15rem}
  .strip{gap:12px;margin-top:22px}.tile{height:172px}.tile .cap{padding:50px 12px 12px}.tile .cap b{font-size:1.12rem}.tile .cap small{font-size:.84rem}.tile .cap small::after{content:"  \2192"}
- .trust{gap:40px;grid-template-columns:.8fr 1.2fr}.tr-ph img{height:270px}.facts{margin-top:24px;padding-top:20px;padding-bottom:20px}.sec{margin-top:2.2rem}.foot-line{margin-top:2.2rem}.tr-p{margin:.6rem 0 .8rem;font-size:1.04rem}.s3{grid-template-columns:1fr;gap:8px;margin-bottom:1rem}.s3 li{display:grid;grid-template-columns:30px 1fr;gap:0 .7rem;padding:.45rem .9rem;font-size:.94rem}.s3 li::before{grid-row:span 2;margin:0}
+ .trust{gap:40px;grid-template-columns:.8fr 1.2fr}.tr-ph img{height:270px}.sec{margin-top:2.2rem}.foot-line{margin-top:2.2rem}.tr-p{margin:.6rem 0 .8rem;font-size:1.04rem}.s3{grid-template-columns:1fr;gap:8px;margin-bottom:1rem}.s3 li{display:grid;grid-template-columns:30px 1fr;gap:0 .7rem;padding:.45rem .9rem;font-size:.94rem}.s3 li::before{grid-row:span 2;margin:0}
 }
-@media (min-width:700px) and (max-width:899px){.paste label span,.n3 span i{display:none}.paste textarea{font-size:.96rem}.free{font-size:.82rem;gap:.1rem .55rem}}
 @media (max-width:999px){
- .hero{margin-top:-26px}.hl{padding-top:30px}
  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 0;padding:0 0 20px}
  .swipe{display:block;font:700 .92rem "BF Text";color:var(--mute);margin:20px 0 0}
  .tile{box-shadow:0 10px 22px rgba(30,20,10,.22)}
- .facts{margin-top:8px}
  .trust{grid-template-columns:1fr;gap:10px}.tr-ph{display:none}
 }
 @media (max-width:699px){
- .hero{background:var(--base);overflow:visible}.hero::after{display:none}
- .hh-img{top:-84px;width:100%;height:470px;object-position:56% 50%;clip-path:inset(84px 0 0 0);translate:none!important}
- .hero-in{min-height:0;padding:0 18px;background-image:linear-gradient(180deg,rgba(20,14,8,0) 196px,rgba(20,14,8,.72) 274px,rgba(20,14,8,.84) 386px,rgba(20,14,8,0) 386px)}
- .hl{padding-top:228px;margin-bottom:0}
- .hl h1{font-size:2.6rem}
- .hl .lead{display:none}.lead-s{display:block;color:#fff;font:600 1rem/1.35 "BF Text";margin-top:.4rem}
- .glass{width:auto;grid-template-columns:1fr;margin-top:12px;border-radius:22px}
- .paste{padding:14px 18px 12px}.paste label{letter-spacing:.08em}.paste textarea{min-height:0}
- #dRes{padding:14px 18px 8px;box-shadow:0 -1px 0 var(--line);min-height:0}
- .v-hero{font-size:2.4rem}.n3{grid-template-columns:1fr 1fr;row-gap:10px}.n3>div:nth-child(3){padding-left:0;border-left:0}.n3 b{font-size:1.2rem}.n3 span{font-size:.75rem;letter-spacing:.06em}
- .v-more a{display:inline-flex;align-items:center;min-height:44px}.v-more{margin-top:0}
  .strip{grid-template-columns:1fr 1fr}.strip .tile:last-child{grid-column:1/-1}.tile{height:128px}.tile .cap{padding:44px 10px 10px}.tile .cap b{font-size:1rem;white-space:nowrap}.tile .cap small{font-size:.8rem;white-space:normal;line-height:1.2}.tile .cap small::after{content:none}.swipe{font-size:1rem}.free{font-size:1rem}
  .swipe{margin-top:14px}.strip{padding-bottom:16px;margin-top:10px}
  .facts{gap:12px 0;padding-top:14px;padding-bottom:14px}.facts b{font-size:2rem}.facts span{font-size:.95rem;margin-top:.1rem}
@@ -136,64 +65,56 @@ html[data-lay="compact"] .tile{height:200px}
  .s3{grid-template-columns:1fr;gap:7px;margin-bottom:1rem}.s3 li{display:grid;grid-template-columns:30px 1fr;gap:0 .7rem;padding:.55rem .9rem}.s3 li::before{grid-row:span 2;margin:0}
  .sec{margin-top:1.5rem}.foot-line{margin-top:1.5rem}
 }
-/* v18: clearer headline, 16px phone text, discreet sample-photo tag */
-.hero .sp{position:absolute;right:14px;top:70px;z-index:4;font:600 .72rem "BF Text";color:#fff;background:rgba(20,12,6,.55);padding:2px 8px;border-radius:99px;pointer-events:none}
-@media (min-width:700px) and (max-width:1599px){.hero-in::before{content:"";position:absolute;left:0;top:0;bottom:0;width:62%;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(20,12,6,.55),rgba(20,12,6,0))}.hl{position:relative;z-index:1}}
-@media (max-width:699px){.hero .sp{top:auto;bottom:auto;top:56px}.tk-k span,.paste label span,.meter-l span,.n3 span,.facts small,.tile .cap small,.free{font-size:1rem}.tile .cap small{font-size:.95rem}}
+@media (max-width:699px){.facts small,.tile .cap small{font-size:1rem}.tile .cap small{font-size:.95rem}}
 </style>
-<style>.ex.more{display:flex;flex-wrap:wrap;gap:0 12px;align-items:center;margin-top:6px}.ex.more button,.ex.more span{font-size:1rem;min-height:44px;display:inline-flex;align-items:center;min-width:44px}</style></head>
-<body class="over">
+</head>
+<body class="pl-on">
 <main id="top">
-  <section class="hero bleed"><span class="sp">Sample photo</span>
-    <img class="hh-img" onerror="this.previousElementSibling.hidden=true" fetchpriority="high" data-backdrop data-parallax src="media/ute-surf.webp" srcset="media/ute-surf-900.webp 900w, media/ute-surf.webp 2000w" sizes="(max-width:700px) 100vw, 2000px" alt="White Toyota Hilux driving through the shallows on an Australian beach" width="2000" height="1333">
-    <div class="hero-in">
-      <div class="hl">
-        <h1>Paste the ad. <em>Get the real price.</em></h1>
-        <p class="lead">Fair price, what to offer and when to walk away. For any ute, car, caravan, bike or trailer.</p>
-        <p class="lead-s">Fair price, your offer, your walk-away line.</p>
-      </div>
-      <div class="glass">
+  <section class="stage bleed">
+    <div class="st-box">
+      <img class="st-img" data-n="ute" fetchpriority="high" src="media/line-ute2.webp" srcset="media/line-ute2-1400.webp 1400w, media/line-ute2.webp 2400w" sizes="(max-width:700px) 700px, 100vw" alt="Side view of a Toyota HiLux" width="2400" height="1160">
+      <div class="ln" role="img" aria-label="Price line"></div>
+    </div>
+    <div class="hd st-in"><h1>Paste the ad. <em>Get the real price.</em></h1><p class="hd-free"><span>Free</span><span>No account</span><span>Nothing uploaded</span></p></div>
+    <div class="cards st-in">
         <form class="paste" id="demo" autocomplete="off">
-          <label for="dText">Paste the ad here <span>or type over it</span></label>
+          <label for="dText">Paste the ad here, <span>or type over it</span></label>
           <textarea class="field-box" id="dText" rows="4" placeholder="From Marketplace, Gumtree, carsales or eBay: title, price, km, where it is…"></textarea>
           <div class="read" id="dReadW"><p class="read-k">What it read</p><ul class="read-c" id="dRead"><li>2016</li><li>Toyota HiLux</li><li>SR5</li><li>168,000 km</li><li>Warwick</li></ul></div>
           <div class="paste-row">
             <button class="btn" type="submit" id="dGo">Check a price</button>
-            <div class="ex"><button type="button" data-ex="wo">Try a red-flag ad</button></div>
+            <button class="tryb" type="button" data-ex="wo">Try a red-flag ad</button>
           </div>
-          <div class="ex more" aria-label="Try an example"><span>Or try:</span><button type="button" data-ex="ranger">Ranger ute</button><button type="button" data-ex="rolex">Rolex</button><button type="button" data-ex="rzr">RZR</button><button type="button" data-ex="gt">Mustang</button><button type="button" data-ex="boat">Tinnie</button></div>
-           <p class="free"><span>Free</span><span>No account</span><span>Nothing uploaded</span></p>
         </form>
-        <section class="verdict done good" id="dRes" aria-live="polite">
-          <p class="tk-k">The verdict <span>Sample ad</span></p><p class="v-hero">Below market</p><p class="v-sub">$8,000 (23%) under the fair price</p><div class="meter" aria-hidden="true"><i data-to="12.44" style="left:12.44%"></i></div><div class="meter-l" aria-hidden="true"><span>Below</span><span>Fair</span><span>Above</span></div><div class="n3"><div><span>Asking</span><b>$27,500</b></div><div><span>Fair price</span><b>$35,500</b></div><div><span>Offer</span><b>$25,600</b></div><div><span>Walk away</span><b>$27,500</b></div></div><p class="v-adv">It could be worth buying. Offer about $25,600 first.</p><ul class="why v-why"><li class="warn">Our price for this model can read high. See what similar ones ask before you make an offer.</li></ul><p class="v-more"><a href="flip-pro.html" id="dMore">Reselling it? See the profit after costs</a></p>
+        <section class="vd good" id="dRes" aria-live="polite">
+          <p class="tk-k">The verdict <span>(sample ad)</span></p><p class="v-hero">Below market</p><p class="v-sub">$8,000 (23%) under the fair price</p><div class="n2"><div><span>Offer</span><b>$25,600</b></div><div><span>Walk away over</span><b>$27,500</b></div></div><p class="v-adv">It could be worth buying. Offer about $25,600 first.</p><ul class="why v-why"><li class="warn">Our price for this model can read high. See what similar ones ask before you make an offer.</li></ul><p class="v-more"><a href="flip-pro.html" id="dMore">Reselling it? See the profit after costs</a></p>
         </section>
-      </div>
     </div>
   </section>
-
-  <p class="swipe">Tap a photo to try that kind of ad.</p>
-  <div class="strip" role="group" aria-label="Tap a photo to try that kind of ad">
-    <button type="button" class="tile lift" data-ex="dmax" aria-pressed="false"><img src="media/v14-tile-camper.webp" alt="Isuzu D-Max with a camper trailer on the Nullarbor cliffs" style="object-position:62% 60%"><span class="cap"><b>Utes and 4WDs</b><small>Try a D-Max LS-U</small></span></button>
-    <button type="button" class="tile lift" data-ex="rzr" aria-pressed="false"><img src="media/hero-rzr.webp" alt="Polaris RZR throwing sand"><span class="cap"><b>Side-by-sides</b><small>Try a Polaris RZR</small></span></button>
-    <button type="button" class="tile lift" data-ex="ktm" aria-pressed="false"><img src="media/dirtbike-dust.webp" alt="Dirt bike rider kicking up dust"><span class="cap"><b>Motorbikes</b><small>Try a KTM 300 EXC</small></span></button>
-    <button type="button" class="tile lift" data-ex="ski" aria-pressed="false"><img src="media/jetski.webp" alt="Jet ski spraying water at speed"><span class="cap"><b>Boats</b><small>Try a Sea-Doo jet ski</small></span></button>
-    <button type="button" class="tile lift" data-ex="camper" aria-pressed="false"><img src="media/v14-guide-caravan.webp" alt="Toyota Prado hitched to a Jayco pop-top caravan" style="object-position:50% 62%"><span class="cap"><b>Campers</b><small>Try a Jayco Swan</small></span></button>
-  </div>
-
-  <section class="facts bleed" aria-label="What is built in">
+  <section class="facts bleed" aria-label="What the checker is built on">
     <div><b>1,390</b><span>car, ute and bike auction results</span><small>caravans and boats are estimates</small></div>
     <div><b>56</b><span>car makes</span><small>Corolla to Porsche</small></div>
     <div><b>55</b><span>towns mapped</span><small>with real road distances</small></div>
     <div><b>11</b><span>red-flag checks</span><small>write-offs, money owing, scams</small></div>
     <p class="src"><a href="questions.html#sources">Where these numbers come from</a></p>
   </section>
+  <div class="any"><div><h2>For any ute, car, caravan, bike or trailer.</h2><p class="lead">Fair price, what to offer and when to walk away. Tap a photo to try that kind of ad.</p></div>
+  <div class="any-r"><p class="ortry" role="group" aria-label="Try an example"><span>Or try:</span><button class="tryb" type="button" data-ex="ranger">Ranger ute</button><button class="tryb" type="button" data-ex="rolex">Rolex</button><button class="tryb" type="button" data-ex="rzr">RZR</button><button class="tryb" type="button" data-ex="gt">Mustang</button><button class="tryb" type="button" data-ex="boat">Tinnie</button></p><p class="free"><span>Free</span><span>No account</span><span>Nothing uploaded</span></p></div></div>
+  <div class="strip" role="group" aria-label="Tap a photo to try that kind of ad">
+    <button type="button" class="tile lift" data-ex="dmax" aria-pressed="false"><img src="media/v14-tile-camper.webp" alt="Isuzu D-Max with a camper trailer on the Nullarbor cliffs" style="object-position:62% 60%"><span class="cap"><b>Utes and 4WDs</b><small>Try a D-Max LS-U</small></span></button>
+    <button type="button" class="tile lift" data-ex="rzr" aria-pressed="false"><img src="media/hero-rzr.webp" alt="Polaris RZR throwing sand"><span class="cap"><b>Side-by-sides</b><small>Try a Polaris RZR</small></span></button>
+    <button type="button" class="tile lift" data-ex="ktm" aria-pressed="false"><img src="media/dirtbike-dust.webp" alt="Dirt bike rider kicking up dust"><span class="cap"><b>Motorbikes</b><small>Try a CRF250L</small></span></button>
+    <button type="button" class="tile lift" data-ex="ski" aria-pressed="false"><img src="media/jetski.webp" alt="Jet ski spraying water at speed"><span class="cap"><b>Boats</b><small>Try a Sea-Doo</small></span></button>
+    <button type="button" class="tile lift" data-ex="camper" aria-pressed="false"><img src="media/v14-guide-caravan.webp" alt="Toyota Prado hitched to a Jayco pop-top caravan" style="object-position:50% 62%"><span class="cap"><b>Campers</b><small>Try a Jayco Swan</small></span></button>
+  </div>
+
 
   <section class="sec trust">
-    <figure class="tr-ph"><img src="media/hero-pickup.webp" alt="Dual cab ute on a gravel road through dry grass at dusk" style="object-position:40% 60%" loading="lazy"><figcaption><b>Sold</b>prices, not what sellers hope to get.</figcaption></figure>
+    <figure class="tr-ph"><img src="media/ute-surf.webp" srcset="media/ute-surf-900.webp 900w, media/ute-surf.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="White HiLux driving through the surf" style="object-position:50% 55%" loading="lazy"><figcaption><b>1,390</b>real car, ute and motorbike auction results to check against.</figcaption></figure>
     <div>
       <p class="kick">Where the prices come from</p><h2>Cars, utes and bikes, checked against real sales.</h2>
-      <p class="tr-p">Cars, utes and motorbikes are checked against real auction prices when the same model has sold. Caravans, boats and trailers are estimates, worked out from the new price, age and condition. No account, and the ads you paste never leave your device.</p>
-      <ol class="s3"><li><b>Paste the ad</b>From Marketplace, Gumtree, carsales or eBay.</li><li><b>It works out the price</b>From the model, year and kilometres.</li><li><b>You get the price</b>Fair price, offer and walk-away line.</li></ol>
+      <p class="tr-p">The fair price starts from my price guide, then allows for age, kilometres and condition. Where the auctions have sold the same model, it is checked against those real prices too. No account, and the ads you paste never leave your device.</p>
+      <ol class="s3"><li><b>Paste the ad</b>From Marketplace, Gumtree, carsales or eBay.</li><li><b>It works out the value</b>Price guide first, then auction sales of that model.</li><li><b>You get the price</b>Fair price, offer and walk-away line.</li></ol>
       <a class="btn alt" href="how.html">How we price it</a>
     </div>
   </section>
@@ -208,11 +129,11 @@ html[data-lay="compact"] .tile{height:200px}
     dmax: "2019 Isuzu D-Max LS-U 4x4\n$26,000\n110,000 km\nListed 2 days ago in Armidale, NSW",
     lc: "1996 Toyota LandCruiser 80 Series GXL 4.2 diesel\n$36,500\n340,000 km\nListed 3 days ago in Gympie, QLD",
     camper: "2019 Jayco Swan Outback camper trailer\n$21,000\nListed 3 days ago in Stanthorpe, QLD",
-    ktm: "2021 KTM 300 EXC TPI\n$8,200\n120 hours\nListed 5 days ago in Stanthorpe, QLD",
+    ktm: "2019 Honda CRF250L\n$4,700\n9,000 km\nListed 5 days ago in Stanthorpe, QLD",
     rzr: "Polaris RZR XP 1000 2020\n$18,000\nListed 2 days ago in Toowoomba, QLD\nRegistered, harness seats, roof.",
     ski: "2019 Sea-Doo GTI 130 jet ski with trailer\n$11,500\n85 hours\nListed 4 days ago in Gold Coast, QLD",
     ranger: "2019 Ford Ranger XLT dual cab 4x4 auto\n$29,900\n142,000 km\nListed 2 days ago in Toowoomba, QLD\nRego till March, service history, tow bar.",
-    boat: "2015 Quintrex 420 tinnie boat 30hp with trailer\n$9,500\nListed 3 days ago in Stanthorpe, QLD",
+    boat: "2015 tinnie 3.7 m, 30hp motor, with trailer\n$2,700\nListed 3 days ago in Stanthorpe, QLD",
     rolex: "Rolex Submariner Date 2018, box and papers\n$12,500\nListed 3 days ago in Brisbane, QLD",
     gt: "2018 Ford Mustang GT fastback auto\n$45,000\n38,000 km\nListed 4 days ago in Gold Coast, QLD",
     wo: "2012 Toyota Corolla Ascent\n$5,900\n180,000 km\nListed today in Tenterfield, NSW\nStatutory write-off, finance owing"
@@ -222,69 +143,85 @@ html[data-lay="compact"] .tile{height:200px}
   ta.addEventListener("focus", function () { BFS.load(BFS.ENGINE).catch(function () {}); }, { once: true });
   [].forEach.call(document.querySelectorAll("[data-ex]"), function (b) { b.onclick = function () {
     ta.value = EX[b.dataset.ex]; mark(b.classList.contains("tile") ? b : null); check();
-    if (b.classList.contains("tile")) window.scrollTo({ top: 0, behavior: "smooth" }); }; });
+    if (!b.closest(".stage")) window.scrollTo({ top: 0, behavior: "smooth" }); }; });
   $("demo").addEventListener("submit", function (e) { e.preventDefault(); check(); });
   try { var p = localStorage.getItem("bf_web_paste"); if (p && p !== "null") ta.value = p; } catch (e) {}
 
-  function meter(pos) {
-    return '<div class="meter" aria-hidden="true"><i data-to="' + pos + '" style="left:4%"></i></div><div class="meter-l" aria-hidden="true"><span>Below</span><span>Fair</span><span>Above</span></div>';
-  }
   function sentences(s, max) {   // whole sentences only, up to about max letters
     var parts = String(s || "").match(/[^.!?]+[.!?]+(\s|$)/g) || [String(s || "")], o = "";
     for (var i = 0; i < parts.length; i++) { if (o && (o + parts[i]).length > max) break; o += parts[i]; }
     return o.trim();
   }
+  function name(x) {   // what it was priced as: make and model, or the price-guide entry it matched
+    if (x.model) return x.make && String(x.model).toLowerCase().indexOf(String(x.make).toLowerCase()) === 0 ? x.model : [x.make, x.model].filter(Boolean).join(" ");
+    return (x.classic && x.classic.name) || (x.moto && x.moto.name.replace(/\s*\([^)]*\)/, "")) || (x.guideItem && x.guideItem.name) || x.make || "";
+  }
+  function method(v) {   // the engine's own line on how it got the price, without the name in front
+    var w = (v.why || []).filter(function (w) { return w && /(keeps|sells? for) about/.test(w[1]) && !/auction/.test(w[1]); })[0];
+    if (!w) return "";
+    var s = sentences(w[1].replace(/^[^:]{3,90}: /, ""), 150); return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+  function missing(x, v) {   // say what to add, not just that something is missing
+    if (x.cat === "caravan") return 'Caravans are priced by length and age. <a href="caravan.html">Check it in the caravan checker</a>';
+    var m = [name(x) ? "" : "the make and model", x.year ? "" : "the year", x.cat === "car" && !x.km ? "the kilometres" : ""].filter(Boolean);
+    return m.length ? "Add " + (m.length > 1 ? m.slice(0, -1).join(", ") + " and " + m[m.length - 1] : m[0]) + ", then check again." : BFS.esc(sentences((((v.why || []).filter(function (w) { return w && /can't price|hard to price|for me to price|give a price|aren't in the price guide/i.test(w[1]); })[0]) || [])[1] || "Add the exact model from the badge or the ad title, then check again.", 220));   // nothing missing: give the real reason, such as "too rare to price"
+  }
+  function plain(s, x) { var k = (x.moto && x.moto.kind) || ""; return k === "sxs" ? s.replace("bikes like this sell", "side-by-sides like this sell") : k === "quad" ? s.replace("bikes like this sell", "quads like this sell") : s; }
   function fit() { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight + 4, 240) + "px"; }
   ta.addEventListener("input", function () { fit(); mark(null); });
   addEventListener("load", fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  function name(x) {   // what the ad is for, in plain words
-    var m = String(x.model || ""); if (x.make) return !m ? x.make : m.toLowerCase().indexOf(x.make.toLowerCase()) === 0 ? m : x.make + " " + m;
-    return (x.moto && x.moto.name) || String(x.title || "").replace(/^\s*(19|20)\d\d\s+/, "").slice(0, 60);
-  }
   function check() {
     fit();
-    var t = ta.value.trim(), money = BFS.money, esc = BFS.esc;
-    if (!t) {   // nothing to check, so the last ad's answer goes too
-      document.getElementById("dReadW").hidden = true; out.className = "verdict done"; out.innerHTML = '<p class="idle">Paste an ad first, then check the price.</p>'; ta.focus(); return; }
-    out.className = "verdict";
+    var t = ta.value.trim(), money = BFS.money, esc = BFS.esc, isEx = Object.keys(EX).some(function (k) { return EX[k] === t; });
+    if (!t) {   /* nothing pasted: clear the last answer and say so */
+      out.className = "vd"; out.innerHTML = '<p class="tk-k">Nothing to check yet</p><p class="v-hero">Paste an ad</p><p class="v-adv">Put the words from the ad in the box, then press Check a price.</p>';
+      $("dRead").innerHTML = ""; $("dReadW").hidden = true; mark(null);
+      PriceLine.show({ scene: "road" }); ta.focus(); return; }
+    out.className = "vd";
     out.innerHTML = '<p class="idle"><span class="spin"></span>Working out the price…</p>';
     BFS.load(BFS.ENGINE).then(function () {
       var x = BF.parse(t), v = BF.value(x, []);
       var rd = [x.year, name(x), x.trim && x.trim.name, x.km ? Math.round(x.km).toLocaleString("en-AU") + " km" : "", x.loc].filter(Boolean);
-      document.getElementById("dRead").innerHTML = rd.map(function (s) { return "<li>" + esc(String(s)) + "</li>"; }).join(""); document.getElementById("dReadW").hidden = !rd.length;
+      document.getElementById("dRead").innerHTML = rd.map(function (s) { return "<li>" + esc(String(s)) + "</li>"; }).join("") + (name(x) ? "" : '<li class="no">Make and model not read</li>'); document.getElementById("dReadW").hidden = false;
       var vd = String(v.verdict || "").toUpperCase();
-      var price = x.price || x.ask;
+      var price = x.price || x.ask, noPrice = /^ADD THE PRICE/.test(vd); if (noPrice) price = 0;   /* no price, or a stand-in like $1 */
       var conf = { high: "Fairly sure", medium: "Somewhat sure", low: "Rough guess" }[v.conf] || "";
       var why = (v.why || []).filter(function (w) { return w && w[1]; });
       var of = function (k) { return why.filter(function (w) { return w[0] === k; }); };
       var bad = of("bad"), flagged = bad.length > 0;
-      var pick = flagged ? bad.slice(0, 2) : (of("warn")[0] || of("good")[0] || why[0] ? [of("warn")[0] || of("good")[0] || why[0]] : []);
-      var whyH = pick.length ? '<ul class="why v-why">' + pick.map(function (w) { return '<li class="' + (w[0] === "bad" ? "bad" : w[0] === "warn" ? "warn" : w[0] === "good" ? "good" : "") + '">' + esc(w[1]) + "</li>"; }).join("") + "</ul>" : "";
+      var pick = v.broken && !flagged ? (v.trouble || []).slice(1, 2).map(function (q) { return ["warn", q.msg]; }) : flagged ? bad.slice(0, 2) : (of("warn")[0] || of("good")[0] || why[0] ? [of("warn")[0] || of("good")[0] || why[0]] : []);
+      var whyH = pick.length ? '<ul class="why v-why">' + pick.map(function (w) { return '<li class="' + (w[0] === "bad" ? "bad" : w[0] === "warn" ? "warn" : w[0] === "good" ? "good" : "") + '">' + esc(plain(w[1], x)) + "</li>"; }).join("") + "</ul>" : "";
+      var how = flagged || x.cat === "car" ? "" : method(v); if (how && !pick.some(function (w) { return w[1].indexOf(how.slice(1, 40)) > -1; })) whyH += '<p class="v-how"><b>How:</b> ' + esc(plain(how, x)) + "</p>";
       var more = '<p class="v-more"><a href="flip-pro.html" id="dMore">Reselling it? See the profit after costs</a></p>' + (v.fair ? '<p class="v-more">Fair price means a private sale. Auctions usually sell for less.</p>' : "");
-      var h, cls = "", word;
-      if (v.fair && price && !/^ADD THE PRICE/.test(vd)) {   // $1 is a placeholder, so there is no verdict yet
+      var h, cls = "", word, broke = false;
+      if (v.fair && noPrice && !flagged) {
+        word = "Add the price";
+        h = '<p class="tk-k">No real asking price yet' + (conf ? " <span>(" + esc(conf.toLowerCase()) + ")</span>" : "") + '</p><p class="v-hero">Worth about ' + money(v.fair) + '</p><p class="v-sub">Ask the seller what they want for it</p>' +
+          (v.offer ? '<div class="n2"><div><span>Offer</span><b>' + money(v.offer) + "</b></div></div>" : "") + whyH + more;
+      } else if (v.fair && price) {
         var r = price / v.fair, gap = Math.abs(price - v.fair), diff = Math.round((r - 1) * 100);
-        var pos = Math.max(6, Math.min(94, 50 + (r - 1) / 0.3 * 50));
         cls = r <= 0.95 ? "good" : r >= 1.06 ? "bad" : "";
         word = r <= 0.95 ? "Below market" : r >= 1.06 ? "Above market" : "Fair price";
         var lbl = diff === 0 ? "Right on the fair price" : money(gap) + " (" + Math.abs(diff) + "%) " + (diff < 0 ? "under" : "over") + " the fair price";
+        broke = !flagged && !!v.broken;
         if (flagged) { cls = "bad"; word = "Walk away"; lbl = "Red flag: cheap for a reason"; }
-        h = '<p class="tk-k">The verdict' + (conf && !flagged ? " <span>" + esc(conf) + "</span>" : "") + '</p><p class="v-hero">' + esc(word) + "</p>" +
-          '<p class="v-sub">' + esc(lbl) + "</p>" + meter(pos) +
-          '<div class="n3"><div><span>Asking</span><b>' + money(price) + '</b></div><div><span>Fair price</span><b>' + money(v.fair) + "</b></div>" +
-          (flagged ? '<div class="no"><span>Offer</span><b>Don\'t</b></div>' : '<div><span>Offer</span><b>' + (v.offer ? money(v.offer) : "-") + "</b></div>") + (v.walk && !flagged ? '<div><span>Walk away</span><b>' + money(v.walk) + '</b></div>' : '') + "</div>" +
-          (v.advice ? '<p class="v-adv">' + esc(sentences(v.advice, 120)) + "</p>" : "") + whyH + more;
+        if (broke) { cls = ""; word = "Repairs first"; lbl = "Worth about " + money(v.fair) + " if it ran properly"; }
+        h = '<p class="tk-k">The verdict' + (conf && !flagged ? " <span>(" + esc(conf.toLowerCase()) + ")</span>" : "") + '</p><p class="v-hero">' + esc(word) + "</p>" +
+          '<p class="v-sub">' + esc(lbl) + "</p>" +
+          '<div class="n2">' + (broke ? '<div><span>Offer</span><b>Get a repair quote</b></div>' : flagged ? '<div class="no"><span>Offer</span><b>Don\'t</b></div>' : '<div><span>Offer</span><b>' + (v.offer ? money(v.offer) : "-") + "</b></div>") + (v.walk && !flagged && !broke ? '<div><span>Walk away over</span><b>' + money(v.walk) + '</b></div>' : '') + "</div>" +
+          (v.advice && !(flagged && /^Yes/.test(v.advice)) ? '<p class="v-adv">' + esc(sentences(v.advice, 120)) + "</p>" : "") + whyH + more;
       } else {
         word = vd ? vd.charAt(0) + vd.slice(1).toLowerCase() : "Need more info";
-        h = '<p class="tk-k">The verdict</p><p class="v-hero">' + esc(word) + "</p>" + meter(50) + '<p class="v-adv">' + (x.cat === "caravan" && !v.fair ? 'Caravans have their own checker. <a href="caravan.html">Check it on the Caravans page</a>' : esc(sentences(v.advice || "Add the year, kilometres or model and check again.", 160))) + "</p>" + more;
+        h = '<p class="tk-k">The verdict</p><p class="v-hero">' + esc(word) + "</p>" + '<p class="v-adv">' + (v.fair ? esc(sentences(v.advice || "", 160)) : missing(x, v)) + "</p>" + more;
       }
-      out.className = "verdict done " + cls;
+      out.className = "vd " + cls;
       out.innerHTML = h;
-      var kn = out.querySelector(".meter i"); if (kn) requestAnimationFrame(function () { requestAnimationFrame(function () { kn.style.left = kn.dataset.to + "%"; }); });
+      PriceLine.show({ scene: PriceLine.pick(x), ask: price, fair: v.fair, offer: broke ? 0 : v.offer, flag: flagged, broke: broke, word: word, sample: isEx, year: x.year }, true);
       $("dMore").onclick = function () { try { localStorage.setItem("bf_web_paste", t);   // take this ad's numbers to the profit page
         if (v.fair && price >= 300) sessionStorage.setItem("bf_resell", JSON.stringify({ buy: price, sell: v.fair, cat: x.moto ? "bike" : x.cat, eng: window.QDUTY && !x.moto ? QDUTY(price, t).engine : null, name: [x.year, name(x)].filter(Boolean).join(" ") })); else sessionStorage.removeItem("bf_resell"); } catch (er) {} };
     }).catch(function () { out.innerHTML = '<p class="idle">Couldn\'t load the checker. <a href="app.html">Open the full checker</a></p>'; });
   }
+  PriceLine.init({ scene: "ute", ask: 27500, fair: 35500, offer: 25600, word: "Below market", sample: true });
   var fresh = !ta.value.trim(); if (fresh) ta.value = EX.ute;
   if (!fresh && ta.value.trim() !== EX.ute) check();   /* a saved paste: check it now */
   else { var warm = function () { BFS.load(BFS.ENGINE).catch(function () {}); ["pointerdown", "keydown", "touchstart", "scroll"].forEach(function (ev) { removeEventListener(ev, warm); }); };
@@ -292,5 +229,9 @@ html[data-lay="compact"] .tile{height:200px}
 })();
 </script>
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});</script>
+<script>
+/* the first tap in the box picks up the whole sample ad, so a paste or typing replaces it */
+(function(){var t=document.getElementById("dText"),was=t.value;t.addEventListener("focus",function(){if(t.value===was)setTimeout(function(){t.select()},0)},{once:true})})();
+</script>
 </body>
 </html>

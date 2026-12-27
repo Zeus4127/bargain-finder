@@ -1,0 +1,192 @@
+/* The price line look on the app screens. Loaded last. Same green, sand and rust as the website. */
+.sheet{overflow-anchor:none}
+@font-face{font-family:"BF Text";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--bf-ink:#1E1B18;--bf-ink2:#2C2721;--bf-muted:#55483B;--bf-line:rgba(30,27,24,.16);--bf-bg:#E8D9BF;--bf-surface:#FAF5EA;
+  --bf-blue:#9C3D1F;--bf-blue-soft:#F0DCC8;--bf-gold:#C8922A;--bf-gold-soft:#F3E3BF;
+  --bf-ok:#1A6B43;--bf-ok-soft:#DCE8D6;--bf-warn:#7A4A08;--bf-warn-soft:#F3E3BF;--bf-stop:#A8281C;--bf-stop-soft:#F4DACF;
+  --bf-shadow:0 1px 0 rgba(30,27,24,.05),0 12px 28px rgba(60,32,10,.12);--gum:#1F4D3A;
+  --info:#6B5D4A;--info-soft:#EFE4CD;--hfont:"BF Display",Georgia,serif;--f-body:"BF Text",system-ui,sans-serif;--f-mono:"BF Text",system-ui,sans-serif;--f-display:"BF Display",Georgia,serif;
+  --card:#FAF5EA;--mute:#55483B;--good:#1A6B43;--bad:#A8281C;--fair:#6A5A2A}
+.stage{--sky:#6086b4}
+body,button,input,select,textarea{font-family:var(--f-body)!important}
+body{letter-spacing:0}
+:focus-visible{outline-color:#9C3D1F!important}
+.top,.tabs,body.fp .tabs{background:var(--gum)!important;backdrop-filter:none!important;border-color:var(--gum)!important;box-shadow:none!important}
+.top .bfbrand,.top h1,.top .live{color:#fff!important}.top h1{border-color:rgba(255,255,255,.35)!important}
+.dot{background:#8FD3A6!important;box-shadow:none!important}
+.tabs button,body.fp .tabs button{color:rgba(255,255,255,.86)!important}
+.tabs button[aria-selected="true"],body.fp .tabs button[aria-selected="true"]{color:#fff!important;background:none!important}
+.tabs button[aria-selected="true"]::before{background:#F0DDB8!important}
+textarea,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select{background:#FFFDF7!important;border-color:rgba(30,27,24,.42)!important}
+.btn.ghost,.btn.line,.btn.alt,.btn.sec,.bigbtn,.iconbtn{background:#FFFDF7!important}
+.btn.ghost,.btn.line,.btn.alt,.btn.sec{box-shadow:inset 0 0 0 1.5px rgba(30,27,24,.42)!important}
+.chip{background:#FFFDF7!important;border-color:rgba(30,27,24,.3)!important}.chip[aria-pressed="true"]{background:var(--gum)!important;border-color:var(--gum)!important;color:#fff!important}
+.gets span{background:none!important;border:0!important;padding:4px 6px 4px 0}
+.facts{background:var(--gum)!important}.facts small{color:#E4EDE2!important}.facts b{font-family:var(--hfont)!important;font-weight:800!important}
+.lbl{color:var(--bf-muted)!important}
+.mbar{background:var(--bf-surface)!important;border-color:var(--bf-line)!important}
+.foot{background:none}
+.hero{background:none!important;border-bottom:0!important;padding-bottom:4px!important}
+.hero .eyebrow{display:none}.hero h1{display:block!important;font:800 34px/1.05 var(--hfont)!important;letter-spacing:-.025em;margin:4px 0 8px!important}
+.fpline{background:var(--bf-gold-soft);color:var(--bf-ink)}.fpline.star{background:#E2B04A;box-shadow:none}
+.advice,.num,.row,.stat div,.hstat div,.ft,.iv{background-color:transparent}
+.row{background:#FFFDF7}
+body.fp header{background:linear-gradient(90deg,#1F4D3A 120px,rgba(31,77,58,.45) 235px,rgba(31,77,58,0) 330px),#1F4D3A url(media/hero-pickup.webp) 128px -78px/380px auto no-repeat!important}
+@media (min-width:960px){body.fp header{background:linear-gradient(90deg,#1F4D3A 40vw,rgba(31,77,58,.4) 52vw,rgba(31,77,58,0) 64vw),#1F4D3A url(media/hero-pickup.webp) 100% 46%/61vw auto no-repeat!important}}
+body.fp .conf.none{background:var(--bf-gold-soft);color:var(--bf-ink)}body.fp li.tip{border-left-color:var(--bf-gold)!important}
+body.fp ul.flags li:not(.major):not(.warn)::before{background:var(--bf-gold)!important}
+/* first screen */
+.bhero{background:var(--bf-bg)!important;color:var(--bf-ink)!important;padding:0!important}
+.bhero::after,.bhero .corner{display:none!important}
+.bhero .hw{position:absolute;left:18px;right:18px;top:16px;z-index:4}
+.bhero .ey{font:650 16px/1.3 var(--f-body)!important;color:#12301F!important;letter-spacing:0!important;padding:0}
+.bhero h2.big{position:static!important;white-space:normal!important;text-shadow:none!important;font:800 clamp(36px,11.2vw,46px)/1 var(--hfont)!important;letter-spacing:-.03em!important;color:#12301F!important;margin:6px 0 0!important}
+.bhero h2.big em{display:block;font-style:italic;font-weight:430;color:inherit!important}
+.bhero .quick{background:none!important;box-shadow:none!important;border-radius:0!important;padding:14px 16px 16px!important;margin:0!important}
+.bhero .big2{grid-template-columns:1fr;gap:10px}
+.bhero .bigbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:10px!important;font:750 18px var(--f-body)!important;border-radius:14px!important}
+.bhero .bigbtn svg{width:22px;height:22px}
+.bhero .bigbtn.main,.bhero .bigbtn.solid{background:#9C3D1F!important;color:#fff!important;border-color:#9C3D1F!important}.bhero .bigbtn.main svg,.bhero .bigbtn.solid svg{color:#fff}
+.bhero .lede{font-size:16px!important;line-height:1.4;margin:4px 0 0!important;color:var(--bf-ink);max-width:none!important;opacity:1}
+.bhero .srcs{font:600 16px/1.35 var(--f-body);color:var(--bf-muted)}.bhero .hdate{display:block;margin:0;opacity:1;font-size:16px!important}
+body:has(section[data-v="home"]:not([hidden])) .mbar{display:none!important}
+/* the line inside the app */
+.stage.flow{overflow:hidden;display:block;height:auto!important;min-height:0!important}.stage.flow .st-box{position:relative;inset:auto}
+.stage.flow .ln{height:138px}
+#heroLine .st-box{height:452px}
+.vline .st-box{height:318px}
+.vline .st-box::before{display:none}
+/* the answer */
+.panel.vp>.vcar{background:var(--v)}
+.panel.vp{--v:#5E4F22}.panel.vp:has(>.verdict.ok){--v:#1F4D3A}.panel.vp:has(>.verdict.bad){--v:#A8281C}.panel.vp:has(>.verdict.wr){--v:#7A4A08}
+.panel.vp>.verdict{font-family:var(--hfont);font-weight:800;letter-spacing:-.03em}
+.panel.vp>.vline{order:4;margin:-14px -18px 4px}
+.panel.lined>.nums{grid-template-columns:1fr 1fr!important}
+.panel.lined>.nums .num:nth-child(-n+2){display:none!important}
+.panel.lined>.nums .num:nth-child(n+3){border:0!important;padding:0!important}
+.panel.lined>.nums .num:nth-child(4){text-align:right}
+.panel.lined>.nums .num b{font:750 32px/1.05 var(--hfont)!important;letter-spacing:-.025em!important}
+.panel.vp>.advice{background:none!important;padding:12px 0 0!important;border-top:1px solid var(--bf-line);border-radius:0!important}
+.panel.dont>.nums .num b{color:var(--bf-stop)}
+.sheethead{background:var(--bf-bg)!important}
+@media (max-width:959px){
+ .top{padding-top:calc(8px + env(safe-area-inset-top,0px))!important;padding-bottom:8px!important}
+ .st-box{height:auto}
+ .stage.flow .st-img{-webkit-mask-image:linear-gradient(transparent,#000 26%);mask-image:linear-gradient(transparent,#000 26%)}
+}
+@media (min-width:700px){
+ .wrap{max-width:760px}
+ .stage.flow .st-box{height:318px}#heroLine .st-box{height:470px}
+}
+@media (min-width:960px){
+ #heroLine .st-box{height:clamp(600px,calc(100vh - 150px),760px)}
+ .stage.flow .ln{height:120px}
+}
+@media (min-width:960px){
+ body:not(.fp) .tabs{background:none!important}
+ body:not(.fp) .tabs button:hover,body:not(.fp) .tabs button[aria-selected="true"]{background:rgba(255,255,255,.16)!important}
+ section[data-v="home"]>.bhero{display:block!important;min-height:0!important;padding:0!important}
+ .bhero .hw{left:max(24px,calc((100vw - 1180px)/2 + 16px));top:24px}
+ .bhero .hw h2.big{font-size:clamp(50px,5vw,84px)!important}
+ .bhero .quick{position:absolute!important;z-index:4;left:max(24px,calc((100vw - 1180px)/2 + 16px));bottom:142px;width:350px!important;background:var(--bf-surface)!important;border-radius:18px!important;box-shadow:0 18px 40px rgba(20,24,16,.3)!important}
+ .panel.lined>.nums .num b{font-size:40px!important}
+}
+/* phones: the screen name gives way so "1 saved · offline OK" is never cut off */
+@media (max-width:480px){header.top{gap:8px}header.top .live{white-space:nowrap;flex:none;margin-left:auto}header.top #ttl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+/* Flip Pro on a computer: the bar runs along the top like the other screens */
+@media (min-width:960px){
+ body.fp{padding-top:64px!important;padding-bottom:40px!important}
+ body.fp .tabs{left:0!important;right:0!important;top:0!important;bottom:auto!important;height:64px;width:auto!important;transform:none!important;border:0!important;border-radius:0!important;display:flex!important;align-items:center;gap:6px;padding:0 max(24px,calc(50vw - 560px))!important}
+ body.fp .tabs::before{content:"Flip Pro";font:800 24px/1 "BF Display",Georgia,serif;color:#fff;margin-right:22px;white-space:nowrap}
+ body.fp .tabs button{flex:none;display:flex!important;align-items:center;gap:8px;min-height:44px;padding:8px 14px!important;border-radius:99px;letter-spacing:0!important}
+ body.fp .tabs button svg{width:20px;height:20px}body.fp .tabs button[aria-selected="true"]{background:rgba(255,255,255,.18)!important}body.fp .tabs button::before{display:none!important}
+ /* History, Prices and More use the whole width */
+ body:not(.fp) section[data-v]:not([data-v="home"]):not([hidden]){max-width:1120px!important}
+ body:not(.fp) section[data-v="history"] .rows,body:not(.fp) section[data-v] #list.rows{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+}
+@media (max-width:699px){#saK{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-right:-18px;padding-right:18px}#saK .chip{flex:none}}
+.saleabout summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}.saleabout p{margin-top:0}
+
+/* the short reselling answer under the price line */
+.vp>.resell{order:4}
+.resell{margin:14px 0 6px;padding:14px 16px;border-radius:14px;background:#E3ECDD;border-left:6px solid #1F4D3A;color:#16261d}
+.resell.wr{background:#F4E6C4;border-color:#8A5A0B}.resell.no{background:#F3DDD3;border-color:#9E3A1E}
+.resell span{display:block;font-weight:600;font-size:16px}.resell b{display:block;font-weight:700;font-size:28px;line-height:1.15;font-family:var(--bf-serif,"BF Display","Fraunces",Georgia,serif);margin:2px 0 6px}
+.resell p{margin:0;font-size:16px;line-height:1.45}.resell p.odd{margin-top:8px;font-weight:600}
+/* Flip Pro on a laptop: the bar carries the site's name, the picked tab is a pill, and the waiting answer is a real card */
+@media (min-width:1000px){
+ body.fp .tabs::before{content:"Bargain Finder"!important}
+ body.fp .tabs button{border-radius:99px!important}body.fp .tabs button[aria-selected="true"]{border-radius:99px!important}
+ body.fp #result:empty::before{content:"Your answer shows here\A Paste a listing or fill in the boxes. You'll see what it's worth, what to offer, the profit after costs, and any red flags."!important;white-space:pre-line;text-align:left!important;border:0!important;border-top:8px solid #1A7A4A!important;background:#FBF6EA!important;color:#1E1B18!important;border-radius:16px;padding:26px 28px!important;font-size:17px!important;line-height:1.5;box-shadow:0 6px 22px rgba(60,40,20,.12)}
+ body.fp #result:empty::first-line{font-weight:700}
+}
+/* Flip Pro: one clear first button, the other one quiet */
+body.fp section[data-v="check"] .btn.sky{background:#FFFDF6!important;color:#8E3518!important;border:2px solid #9C3D1E!important;box-shadow:none!important}
+@media (min-width:760px){.vline .gap{font-size:1.5rem;gap:12px}}
+/* Flip Pro on a computer: the full logo, one left edge, and an empty answer that shows what's coming */
+@media (min-width:960px){
+ body.fp .tabs{padding-left:max(24px,calc(50vw - 590px))!important}
+ body.fp .tabs::before{content:"Bargain"!important;order:-2;margin-right:0}
+ body.fp .tabs::after{content:"Finder"!important;order:-1;position:static!important;display:block!important;width:auto!important;height:auto!important;background:none!important;font:italic 400 24px/1 "BF Display",Georgia,serif;color:#fff;margin:0 22px 0 0;letter-spacing:-.02em}
+ body.fp main{max-width:1180px!important;padding-left:0!important;padding-right:0!important;width:calc(100% - 48px)}
+ body.fp header{padding-left:max(24px,calc(50vw - 590px))!important;padding-right:24px!important}
+ body.fp header>*{margin-left:0!important;max-width:none!important}
+ body.fp #result:empty::before{font-size:18px!important;line-height:1.5!important}
+ body.fp #result:empty::first-line{font:800 24px/1.5 "BF Display",Georgia,serif}
+}
+/* no photo of that model: just the price line, so the offer sits higher */
+.stage.flow.bare .st-img{display:none}.stage.flow.bare,.stage.flow.bare .st-box{background:#1F4D3A}
+.stage.flow.bare .st-box{height:178px!important;min-height:0!important}
+@media (min-width:960px){.stage.flow.bare .st-box{height:160px!important}}
+.stage.flow.bare .post{top:-26px}
+@media (max-width:699px){.stage.flow.bare .post{height:56px}}
+/* Flip Pro: an example to try while the answer is empty */
+.fp-try{background:var(--bf-surface);border-radius:16px;padding:16px 18px;margin:0 0 14px;box-shadow:0 6px 22px rgba(60,40,20,.12)}.fp-try p{margin:0 0 10px;font-size:16px;font-weight:600}
+#result:not(:empty)+.fp-try{display:none}
+@media (min-width:960px){body.fp .fp-try{grid-column:2;grid-row:1;align-self:start;margin-top:176px;padding:20px 28px}
+/* the app on a computer: the two buttons sit up beside the headline, the ute stands clear on the line */
+ #heroLine .st-box{height:clamp(540px,calc(100vh - 200px),700px)}
+ .bhero .quick{left:auto!important;bottom:auto!important;top:28px;right:max(24px,calc((100vw - 1180px)/2 + 16px));width:min(46vw,540px)!important;padding:18px 20px!important}
+ .bhero .quick .big2{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}.bhero .quick .bigbtn{font-size:16px!important;padding-left:10px!important;padding-right:10px!important;width:100%}
+ section[data-v="home"]>.panel:nth-last-of-type(2),section[data-v="home"]>.panel{height:auto}
+}
+.fp-n{display:flex;flex-wrap:wrap;gap:6px 26px;margin:12px 0;padding:12px 0;border:solid rgba(30,27,24,.16);border-width:1px 0}.fp-n i{display:block;font-style:normal;font-size:16px}.fp-n strong{font:800 26px/1.15 "BF Display",Georgia,serif}
+/* the guide has already answered, so "Not enough data" isn't said twice in big type */
+#result.guided .resell{margin-top:0}#result.guided .resell+*{display:none!important}#result.guided .conf.none{display:none!important}
+#result.guided p:has(>.conf.none){display:none}
+/* the app opens on the job, not on a poster: paste first, then a sample of what comes back */
+section[data-v="home"]>.bhero{background:#1F4D3A!important;display:flex!important;flex-direction:column}
+.bhero .hw{position:static!important;order:1;padding:18px 18px 0}
+.bhero .ey{color:#E4EDE2!important}.bhero h2.big{color:#fff!important;font-size:clamp(34px,9.6vw,44px)!important}
+section[data-v="home"]>.bhero>.quick{order:2;position:static!important;width:auto!important;margin:14px 14px 18px!important;padding:16px!important;background:var(--bf-surface)!important;border-radius:18px!important;box-shadow:none!important}
+.bhero>.sc{order:3}
+#heroLine .st-box{height:304px}
+@media (min-width:960px){
+ section[data-v="home"]>.bhero{display:grid!important;grid-template-columns:minmax(0,5fr) minmax(0,7fr)!important;grid-template-rows:auto 1fr;gap:0 36px;padding:36px max(24px,calc((100vw - 1180px)/2 + 16px)) 36px!important}
+ .bhero .hw{grid-column:1;grid-row:1;padding:4px 0 0}
+ .bhero .hw h2.big{font-size:clamp(42px,4.1vw,60px)!important}
+ section[data-v="home"]>.bhero>.quick{grid-column:1!important;grid-row:2!important;align-self:end;margin:22px 0 0!important;padding:20px!important}
+ .bhero .quick .big2{grid-template-columns:1fr!important}.bhero .quick .bigbtn{font-size:18px!important}
+ .bhero>.sc{grid-column:2!important;grid-row:1/span 2!important;width:100%!important;max-width:none!important;border-radius:20px;overflow:hidden}
+ #heroLine .st-box{height:500px}
+ section[data-v="home"]>.facts{border-top:1px solid rgba(255,255,255,.2)}
+}
+@media (max-width:699px){section[data-v="home"]>.bhero>.quick{margin:12px 14px 14px!important;padding:14px!important}}
+@media (min-width:960px) and (max-width:1250px){section[data-v="home"]>.bhero{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important;gap:0 24px}#heroLine .lb b{font-size:1.9rem}}
+/* the app's boxes on a computer: every pair the same height, the last one full width */
+@media (min-width:960px){
+ section[data-v="home"]>.panel{align-self:stretch!important;align-content:start!important;margin-top:0!important;margin-bottom:18px!important}
+ section[data-v="home"]>.panel:has(#stats){grid-column:1/-1!important;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 40px;align-items:center}
+ .panel:has(#stats)>.stat{grid-column:2;grid-row:1/span 2;margin:0}.panel:has(#stats)>#learned{margin:0}
+ #best{align-content:center}
+}
+/* tablets: the green top runs edge to edge and the whole ute shows */
+@media (min-width:700px) and (max-width:959px){
+ section[data-v="home"]>.bhero{margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;padding-bottom:0!important}
+ .bhero .hw{padding:26px max(20px,calc(50vw - 364px)) 0}.bhero h2.big{font-size:54px!important}
+ section[data-v="home"]>.bhero>.quick{margin:20px max(20px,calc(50vw - 364px)) 26px!important;padding:20px!important}
+ .bhero .quick .big2{display:grid!important;grid-template-columns:1fr 1fr!important}
+ section[data-v="home"]>.facts{margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important}
+ #heroLine .st-box{height:520px}
+ body.fp header{background:linear-gradient(90deg,#1F4D3A 34%,rgba(31,77,58,.4) 54%,rgba(31,77,58,0) 70%),#1F4D3A url(media/hero-pickup.webp) 100% 46%/68vw auto no-repeat!important;padding-top:22px!important;padding-bottom:26px!important}
+}

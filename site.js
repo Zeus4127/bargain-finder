@@ -15,6 +15,8 @@
     ["guides.html", "Price guides", '<path d="M4 19V5M4 19h16"/><path d="M7 15l4-5 3 3 5-7"/>'],
     ["flip-pro.html", "Flip Pro", '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'],
     ["deals.html", "Deals board", '<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M9 9v11"/>'],
+    ["tools.html", "Profit tools", '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 16h2M14 16h2"/>'],
+    ["caravan.html", "Caravans", '<path d="M3 16V8a2 2 0 0 1 2-2h11a4 4 0 0 1 4 4v6H3z"/><path d="M20 16h2"/><circle cx="9" cy="17" r="2"/><path d="M7 9h5v3H7z"/>'],
     ["how.html", "How we price it", '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],
     ["questions.html", "Questions", '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/>'],
     ["get-app.html", "Get the app", '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>']
@@ -28,7 +30,7 @@
     var side = document.createElement("aside");
     side.className = "side"; side.id = "side";
     side.innerHTML = brand + '<button type="button" class="side-x" aria-label="Close menu">Close &times;</button><nav aria-label="Pages">' + PAGES.map(function (p) {
-      return '<a href="' + p[0] + '"' + (p[0] === here ? ' aria-current="page"' : "") + ">" + icon(p[2]) + p[1] + "</a>";
+      return (p[0] === "tools.html" ? '<span class="xw"><button type="button" class="xb" aria-expanded="false">More</button><span class="xl">' : "") + '<a href="' + p[0] + '"' + (/^(tools|caravan)/.test(p[0]) ? ' class="xtra"' : "") + (p[0] === here ? ' aria-current="page"' : "") + ">" + icon(p[2]) + p[1] + "</a>" + (p[0] === "caravan.html" ? "</span></span>" : "");
     }).join("") + '</nav><div class="foot"><a class="nav-cta" href="index.html#top">Check a price</a><button class="design-btn" type="button" data-design>Design options</button><b>1,390</b><span class="ft">real car, ute and motorbike auction results built in</span></div>';
     var top = document.createElement("header");
     top.className = "topbar";
@@ -37,6 +39,10 @@
     document.body.insertBefore(top, document.body.firstChild);
     var mb = top.querySelector("button");
     mb.onclick = function (e) { e.stopPropagation(); var o = side.classList.toggle("open"); mb.setAttribute("aria-expanded", o); };
+    var xb = side.querySelector(".xb");   // small laptops: Profit tools and Caravans sit under More
+    xb.onclick = function (e) { e.stopPropagation(); xb.setAttribute("aria-expanded", xb.parentNode.classList.toggle("on")); };
+    document.addEventListener("click", function () { xb.parentNode.classList.remove("on"); xb.setAttribute("aria-expanded", "false"); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { xb.parentNode.classList.remove("on"); xb.setAttribute("aria-expanded", "false"); } });
     side.querySelector(".side-x").onclick = function () { side.classList.remove("open"); mb.setAttribute("aria-expanded", "false"); };
     document.addEventListener("click", function (e) { if (side.classList.contains("open") && !side.contains(e.target)) { side.classList.remove("open"); mb.setAttribute("aria-expanded", "false"); } });
   }
@@ -101,7 +107,7 @@
   function footer() {
     var m = document.querySelector("main"); if (!m || m.querySelector(".foot-line")) return;
     var f = document.createElement("footer"); f.className = "foot-line";
-    f.innerHTML = '<div class="fl-top"><div class="fl-big">Bargain <em>Finder</em></div><div class="fl-cta"><p>Got an ad open? Paste it and get the real price. Free, no account, nothing uploaded.</p><a class="btn sand" href="index.html#top">Check a price</a></div></div><div class="fl-row"><a href="how.html">How we price it</a><a href="questions.html">Questions</a><a href="privacy.html">Privacy</a><a href="privacy.html#contact">Contact</a><a href="credits.html">Photo credits</a><a href="tools.html">Profit tools</a><a href="caravan.html">Caravans</a><a href="flippro.html#rank">Under market finder</a><button type="button" class="foot-design" data-design>Design options</button><span class="fl-sp">Made in Queensland · 2026</span></div>';
+    f.innerHTML = '<div class="fl-top"><div class="fl-big">Bargain <em>Finder</em></div><div class="fl-cta"><p>Got an ad open? Paste it and get the real price. Free, no account, nothing uploaded.</p><a class="btn sand" href="index.html#top">Check a price</a></div></div><div class="fl-row"><a href="how.html">How we price it</a><a href="questions.html">Questions</a><a href="privacy.html">Privacy</a><a href="privacy.html#contact">Contact</a><a href="credits.html">Photo credits</a><a href="tools.html">Profit tools</a><a href="caravan.html">Caravans</a><a href="flippro.html#rank">Under market finder</a><a href="get-app.html">Get the app</a><a href="app.html">Open the checker app</a><button type="button" class="foot-design" data-design>Design options</button><span class="fl-sp">Made in Queensland · 2026</span></div>';
     m.appendChild(f);
   }
 
@@ -117,8 +123,8 @@
         return loaded[s];
       }); }, Promise.resolve());
     },
-    ENGINE: ["duty.js", "guide.js", "sales.js", "engine.js"],
-    FLIP: ["duty.js", "flippro.js", "undermarket.js"]
+    ENGINE: ["duty.js", "guide.js", "sales.js", "engine.js", "adcheck.js"],
+    FLIP: ["duty.js", "flippro.js", "undermarket.js", "flipcheck.js"]
   };
 
   function jump() {

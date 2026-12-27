@@ -1,4 +1,4 @@
-/* Draws the price line on a result and names the vehicle above the verdict. It only re-shows numbers and words
+/* Puts the price line on a result and names the vehicle above the verdict. It only re-shows numbers and words
    the engine has already put on the page; it works nothing out about the value. */
 (function () {
   "use strict";
@@ -19,16 +19,61 @@
     if (name) { var c = document.createElement("div"); c.className = "vcar"; c.textContent = name.textContent; p.insertBefore(c, v); }
     else p.classList.add("noname");
     var b = n.querySelectorAll(".num b"), ask = money(b[0]), fair = money(b[1]), walk = money(b[3]);
-    if (!ask || !fair || !walk) return;
-    if (v.matches(".bad") && ask < fair) return; /* a red flag, not a price problem: a green line would mislead */
-    var lo = Math.min(ask, fair) * .8, hi = Math.max(ask, walk) * 1.08, at = function (x) { return Math.max(4, Math.min(96, (x - lo) / (hi - lo) * 100)); };
-    var d = document.createElement("div"); d.className = "pline"; d.setAttribute("aria-hidden", "true");
-    d.style.setProperty("--a", at(ask) + "%"); d.style.setProperty("--f", at(fair) + "%"); d.style.setProperty("--w", at(walk) + "%");
-    d.style.setProperty("--s", at(ask) < 20 ? "-13px" : at(ask) > 80 ? "calc(-100% + 13px)" : "-50%");
-    d.innerHTML = '<span class="al">Asking</span><i class="tr"></i><i class="fm"></i><i class="am"></i>';
-    n.appendChild(d);
+    if (!fair || (!ask && !/^add the price/i.test(v.textContent.trim())) || (ask && !walk)) return;
+    var flag = v.matches(".bad") && ask < fair;   /* a red flag, not a price problem: the whole line goes red */
+    var title = name ? name.textContent : "", low = title.toLowerCase(), chip = p.querySelector(".chips [aria-pressed=true]");
+    var y = +(title.match(/\b(19|20)\d\d\b/) || [0])[0];
+    var x = { cat: chip && chip.dataset.cat === "car" ? "car" : "other", title: title, model: title, sub: /tinn/.test(low) ? "boat" : "" };
+    var host = document.createElement("div"); host.className = "vline";
+    var word = v.textContent.trim().toLowerCase(); word = word.charAt(0).toUpperCase() + word.slice(1);
+    p.insertBefore(host, n); p.classList.add("lined");
+    var no = word === "Add the price";   /* no price, or a stand-in like $1: show the fair price alone, not a gap or a walk-away made from it */
+    if (no) { ask = 0; b[3].parentNode.hidden = true; if (gap && gap.classList.contains("vgap")) gap.hidden = true; }
+    /* a write-off or similar: the advice says don't buy, so don't print an offer beside it (the website does the same) */
+    if (flag && /^\s*(Worth buying\?)?\s*Not worth buying/.test((p.querySelector(".advice") || {}).textContent || "")) { b[2].textContent = "Don't"; b[3].parentNode.hidden = true; p.classList.add("dont"); }
+    var broke = word === "Repairs first";   /* the ad says it is broken: no offer until there's a repair quote */
+    if (broke) { b[3].parentNode.hidden = true; b[2].textContent = "Get a quote"; if (gap && gap.classList.contains("vgap")) gap.textContent = "The fair price is for one that runs."; }
+    PriceLine.mount(host, { scene: PriceLine.pick(x), ask: ask, fair: fair, broke: broke, offer: broke ? 0 : money(b[2]), flag: flag, word: word, year: y });
+    try { flipLine(p, fair); } catch (e) {}
   }
-  function all() { [].forEach.call(document.querySelectorAll("#results .panel, #itemB .panel"), dress); }
+  /* the short answer for someone reselling: good, only at a lower price, or skip. Same rule as the phone alerts (flipcall.js) */
+  function flipLine(p, fair) {
+    var L = window.BF && BF.lastFlip; if (!window.FlipCall || !L || !L.v || !L.x || p.querySelector(".resell") || Math.abs(L.v.fair - fair) > 1) return;
+    var r = FlipCall.judge({ title: L.x.title, price: L.x.price || 0, km: L.x.km || 0, x: L.x }); if (r.answer === "cant") return;
+    var odd = (L.v.trouble || []).filter(function (q) { return q.level === "warn"; })[0], d = document.createElement("div");
+    d.className = "resell " + ({ good: "ok", maybe: "wr" }[r.answer] || "no"); d.innerHTML = "<span>To resell it</span><b></b><p></p>";
+    d.children[1].textContent = r.head; d.children[2].textContent = r.line;
+    if (odd && r.answer !== "skip") { var w = document.createElement("p"); w.className = "odd"; w.textContent = odd.msg; d.appendChild(w); }
+    var n = p.querySelector(".advice") || p.querySelector(".nums"); n.parentNode.insertBefore(d, n.nextSibling);   // offer and walk-away first, reselling after
+  }
+  /* the price notes call everything with handlebars a bike: name side-by-sides and quads properly */
+  function kind(p) { [].forEach.call(p.querySelectorAll("li"), function (l) { var m = /bikes like this sell/.test(l.textContent) && (/side-by-side/.test(l.textContent) ? "side-by-sides" : /\bquad\b/.test(l.textContent) ? "quads" : ""); if (m) l.innerHTML = l.innerHTML.replace("bikes like this sell", m + " like this sell"); }); }
+  function all() { [].forEach.call(document.querySelectorAll("#results .panel, #itemB .panel"), function (p) { dress(p); kind(p); }); }
   ["results", "itemB"].forEach(function (id) { var e = document.getElementById(id); if (e) new MutationObserver(all).observe(e, { childList: true, subtree: true }); });
   all();
+  var hero = document.getElementById("heroLine");
+  if (hero) PriceLine.mount(hero, { scene: "ute", ask: 27500, fair: 35500, offer: 25600, word: "Bargain", sample: true });
+})();
+
+/* After a check the answer goes in above the paste box, so bring the top of the answer into view.
+   Only after pressing Check it or picking screenshots, never while someone is fixing the details. */
+(function () {
+  var want = false, box = document.getElementById("results"), sheet = document.getElementById("check");
+  if (!box || !sheet) return;
+  function top() { sheet.scrollTop = 0; }
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#readBtn")) want = true; }, true);
+  document.addEventListener("change", function (e) { if (e.target.type === "file") want = true; }, true);
+  new MutationObserver(function () {
+    if (!want || !box.querySelector(".panel")) return;
+    want = false;
+    var a = document.activeElement; if (a && a.id === "paste") a.blur();
+    top(); requestAnimationFrame(top); setTimeout(top, 60); setTimeout(top, 260);
+  }).observe(box, { childList: true, subtree: true });
+})();
+
+/* Prices: what the auction list covers folds away so the prices themselves come first */
+(function () {
+  var n = document.getElementById("saleNote"); if (!n) return;
+  var d = document.createElement("details"), s = document.createElement("summary"); d.className = "saleabout"; s.textContent = "1,390 real Australian auction results. What's in the list?";
+  n.parentNode.insertBefore(d, n); d.appendChild(s); d.appendChild(n);
 })();
