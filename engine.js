@@ -3,14 +3,36 @@ function _0x56dd(_0xbee552,_0x4564f2){_0xbee552=_0xbee552-(0x12aa*0x1+0x1*0x81e+
    V8 Supercar was one of its two "similar" sales. Those sales stay in the Past sales list, and still count when the ad names the same version. */
 (function (B) { if (!B || !B.value || !B.SALES || !B.SALES.R) return; var S = B.SALES, all = S.R, odd = null;
   var RARE = [/supercar|\brace\b|racing|group ?a\b/i, /\b22b\b/i, /\bgt-?r\b|v-?spec/i, /shelby|super snake|\bcobra\b/i, /\bhdt\b|brock|walkinshaw|stroker/i, /\bgts-?r|\bw427\b|\bhrt\b/i, /\bgt\b|super pursuit|\bxr50\b/i, /\bf-?type/i, /\bturbo\b|\bgt[23]\b/i, /\bsti\b/i, /\bdefender (90|110|130)\b/i, /\blimited|\bno\.? ?\d+|build n/i];
+  // Older cars: only sales of the same kind of car count. A special (GT, SLR 5000, a copy, a restomod) only counts when the ad names it too, and one freak sale is left out
+  var OLD = [/\bgt[- ]?h\.?o\b/i, /\bgt\b(?![- ]?h)/i, /\b5000\b/, /\bslr\b|\bsl\/r\b/i, /\ba9x\b/i, /\bl34\b/i, /\bxu-?1\b/i, /^(?!.*\bxu-?1).*\bgtr\b/i, /\bss\b/i, /\bhdt\b|\bbrock\b|walkinshaw|group ?(a|3|three)\b|director/i, /shelby|\bgt-?(350|500)\b|\bboss\b|super snake/i, /\bcobra\b(?! jet)/i, /cobra jet|\bscj\b/i, /\bmonaro\b/i, /\bturbo\b/i, /twin ?cam|\brs ?\d{4}\b/i, /\be(37|38|49)\b/i,
+    /\bz\/?28\b|\byenko\b|\bcopo\b|\bhemi\b|\br\/?t\b|\b427\b/i, /\besp\b/i, /meanie/i, /\bbt1\b/i, /\bbathurst\b/i, /superbird|super ?bee/i, /supercar|\brace\b|racing/i, /\b(tribute|replica|clone|copy|recreation)\b/i, /restomod|resto-?mod|\bcustom\b|supercharged|stroker|engineered|slant ?nose|hot ?rod/i, /\bxk ?1[245]0\b/i, /\bgts-?r\b/i, /\bw1\b/i, /\bw?427\b/i, /\blotus\b/i], CODE = /\b(v[bchkl]|x[a-fklmprtwy]|h[dgjkqrtxz]|l[cjhx]|e[hjk]|f[bcej])\b/i, kind = {}, marks = [];
+  function same(x) { var c = x.classic, mk = String(x.make || c.make || "").toLowerCase(), t = [x.title, x.text].join(" ");
+    var rows = all.filter(function (r, i) { if (kind[i] === undefined) { var m = S.M[r[1]], k = B.findClassic(m + " " + B.tidy(r[2]).replace(/\b(?:fj|fzj|hzj|hdj)80\b/i, "80 series"), r[0]); k = B.keepClass(k, r[0] + " " + m + " " + r[2], r[0]); kind[i] = k ? k.name : ""; marks[i] = OLD.filter(function (q) { return q.test(B.tidy(r[2])); }); }
+      return kind[i] === c.name && (marks[i].length || r[3] <= c.val * 2.5) && marks[i].every(function (q) { return q.test(t); }); });
+    var code = (String(x.title || "").match(CODE) || [0])[0], own = code && rows.filter(function (r) { return new RegExp("\\b" + code + "\\b", "i").test(r[2]); }); if (own && own.filter(function (r) { return !r[6]; }).length > 1) rows = own;   // an XR is priced from XRs when we hold two or more
+    var said = OLD.filter(function (q) { return q.test(String(x.title || x.text || "").slice(0, 160)); }), like = rows.filter(function (r) { return marks[all.indexOf(r)].length === said.length; });
+    return { rows: like.length ? like : rows, special: said.length > 0, like: like.filter(function (r) { return !B.saleRow(r).passed && Math.abs(r[0] - x.year) <= 6; }) }; }
+  var ready = false, inner = B.value, NONE = [0, -1, "", 0, 0, 0, 1, 0, 0, 0, 0, 0, null, 0, 0];
+  function prime() { if (ready) return; ready = true; inner.call(B, B.parse("2010 Toyota Corolla $9,000 150,000 km"), []); }   // the engine counts the words in the sales list once, on its first look, so that look must be at all of it
+  function full(few) { few = few.slice(); while (few.length < all.length) few.push(NONE); return few; }   // and it weighs each word against how long the list is, so a shorter list keeps its length
+  var WEAK = /^(turbo|diesel|charger|limited|edition|petrol|engine|parts|new|black|white|blue|red|silver|gold|wheels|camera|bar|tow|pack|sport|service|history|log|books|great|good|clean|genuine|low|long|2|4|5|6|7|8)$/;
+  function words(t) { return String(t || "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean); }
+  function stray(x, r) { var w = words(r[2]), mine = words([x.title, x.model, x.trim && x.trim.name].join(" ")), hit = w.filter(function (q) { return mine.indexOf(q) >= 0; }), own = " " + String(x.model || "").toLowerCase().replace(/([a-z])(\d)/g, "$1 $2") + " "; return hit.length > 0 && hit.every(function (q) { return WEAK.test(q) && own.indexOf(" " + q + " ") < 0; }); }   // a "Ranger turbo diesel" isn't like a Falcon XR6 Turbo
+  B.sameKind = function (x) { if (!x || !x.classic || !x.year || (x.cat && x.cat !== "car") || x.moto) return null; var s = same(x), p = s.like.map(function (r) { return r[3]; }); p.special = s.special; return p; };
+  function old(x) { return same(x).rows; }
   function list(x) {
+    if (x && x.classic && (x.year < 1990 || /80 series/.test(x.classic.name)) && (!x.cat || x.cat === "car")) return old(x);
     if (!x || !(x.year >= 1990) || (x.cat && x.cat !== "car")) return all;
     if (!odd) odd = all.map(function (r) { if (!(r[0] >= 1985)) return null; var race = (B.saleRow(r) || {}).type === "race", k = RARE.filter(function (q) { return q.test(r[2]); }); return race && !k.length ? [RARE[0]] : k.length ? k : null; });
     var t = [x.title, x.text, x.model, x.trim].join(" ");
-    return all.filter(function (r, i) { return !odd[i] || odd[i].every(function (q) { return q.test(t); }); });
+    return all.filter(function (r, i) { return (!odd[i] || odd[i].every(function (q) { return q.test(t); })) && !stray(x, r); });
   }
   ["value", "salesFor", "flip", "carModelValue", "valueCurve", "historyFor", "adFor", "trendOf"].forEach(function (n) { var was = B[n]; if (!was) return;   // each of these looks the sales up for itself
-    B[n] = function (x) { if (S.R !== all) return was.apply(this, arguments); var few = list(x); S.R = few; try { return was.apply(this, arguments); } finally { S.R = all; } }; });
+    B[n] = function (x) { if (S.R !== all) return was.apply(this, arguments); prime(); var few = list(x), c = x && x.classic, top; if (few !== all) few = full(few); S.R = few;
+      if (c && c.val >= 20000 && (x.year < 1990 || /80 series/.test(c.name))) { top = B.sameKind(x) || [];
+        if (top.length > 1) { top = Math.max.apply(null, top); top = Math.max(top, Math.min(top * 1.25, 40000)); if (/80 series/.test(c.name)) { var two = B.sameKind(x).sort(function (a, b) { return a - b; }); top = (two[two.length - 1 >> 1] + two[two.length >> 1]) / 2; } for (var i = 0, val = c.val; i < 6; i++) { var v = inner.call(B, Object.assign({}, x, { cond: "Good", flags: {}, classic: Object.assign({}, c, { val: val }) }), []); if (!v || !(v.fair > top)) break; val *= 0.995 * top / v.fair; }
+          if (val < c.val) x.classic = Object.assign({}, c, { val: Math.floor(val / 100) * 100 }); } }   // an expensive one is never priced above the best of our own sales, a cheaper one never more than a quarter over it, and an 80 Series is held to the middle of ours
+      try { return was.apply(this, arguments); } finally { S.R = all; if (c && x.classic !== c) x.classic = c; } }; });
 })((typeof window !== "undefined" ? window : globalThis).BF);
 /* The walk-away price is never shown above what the seller is asking. */
 (function (B) { if (!B || !B.value) return; var value = B.value, parse = B.parse;
@@ -46,7 +68,7 @@ function _0x56dd(_0xbee552,_0x4564f2){_0xbee552=_0xbee552-(0x12aa*0x1+0x1*0x81e+
       if (g.first > aim) { var old = "$" + Math.round(g.first).toLocaleString("en-AU"); g.first = aim; if (g.msg) g.msg = String(g.msg).replace(old, "$" + Math.round(aim).toLocaleString("en-AU")); } }
     return g; };
   // The guide reads high on these: our own auction sales of the utes, X-Trails, Tucsons and i30s came in well under it, and the other SUVs have nothing to check against
-  var HIGH = { Toyota: /hilux|prado|rav4|kluger|c-hr/i, Ford: /ranger|territory|focus|kuga|escape|ecosport/i, Mazda: /bt-?50|cx-|tribute/i, Mitsubishi: /outlander|asx|triton|pajero|challenger/i,
+  var HIGH = { Toyota: /hilux|prado|rav4|kluger|c-hr|land ?cruiser (40|80)/i, Ford: /ranger|territory|focus|kuga|escape|ecosport/i, Mazda: /bt-?50|cx-|tribute/i, Mitsubishi: /outlander|asx|triton|pajero|challenger/i,
     Nissan: /x-?trail|qashqai|dualis|murano|pathfinder|juke|navara/i, Holden: /captiva|cruze|equinox|trax|colorado/i, Subaru: /forester|outback|xv|tribeca/i, Hyundai: /santa fe|tucson|ix35|i30/i,
     Kia: /sportage|sorento/i, Honda: /cr-?v|hr-?v/i, Isuzu: /d-?max/i, Volkswagen: /amarok|golf|tiguan/i, Jeep: /./, Suzuki: /grand vitara/i };
   B.value = function (x) { var v = value.apply(this, arguments);   // say what kind of sale the fair price means
@@ -59,7 +81,7 @@ function _0x56dd(_0xbee552,_0x4564f2){_0xbee552=_0xbee552-(0x12aa*0x1+0x1*0x81e+
 /* A few cars are too rare to price once their only sale is gone. A $150,000 Impreza 22B must never be called worth $3,500, so these get no price. */
 (function (B) { if (!B || !B.value) return;
   function rare(x) { if (!x || (x.cat && x.cat !== "car") || x.moto) return false; var t = String(x.title || x.text || "").slice(0, 160) + " " + (x.model || "") + " " + (x.trim || "");
-    return x.make === "Subaru" ? /\b22b\b|\bgroup a\b|possum bourne/i.test(t) : x.make === "BMW" ? /\bm3\b/i.test(t) && x.year > 1984 && x.year < 1993 : x.make === "Porsche" ? /\bgt[23]\b/i.test(t) : /\bv8 supercar\b|\bsupercar race ?car\b/i.test(t); }
+    return x.make === "Toyota" ? /\bsupra\b/i.test(t) && x.year > 1992 && x.year < 2003 : x.make === "Audi" ? /\br8\b/i.test(t) : x.make === "Subaru" ? /\b22b\b|\bgroup a\b|possum bourne/i.test(t) : x.make === "BMW" ? /\bm3\b/i.test(t) && x.year > 1984 && x.year < 1993 : x.make === "Porsche" ? /\bgt[23]\b/i.test(t) : /\bv8 supercar\b|\bsupercar race ?car\b/i.test(t); }
   ["flip", "carModelValue", "valueCurve"].forEach(function (n) { var was = B[n]; if (was) B[n] = function (x) { return rare(x) ? null : was.apply(this, arguments); }; });
   var hist = B.historyFor, value = B.value;
   if (hist) B.historyFor = function (x) { var h = hist.apply(this, arguments); if (h && rare(x)) h.curve = null; return h; };
@@ -77,7 +99,7 @@ function _0x56dd(_0xbee552,_0x4564f2){_0xbee552=_0xbee552-(0x12aa*0x1+0x1*0x81e+
     [/^ford$/i, HO, 1968, 1974], [/^ford$/i, /\bcobra\b/i, 1977, 1979], [/^ford$/i, /\b(ac|shelby) cobra\b|\bcobra (289|427)\b/i, 1961, 1969, 1], [/^ford$/i, /\b(x[rtwyab]|falcon|fairmont)\b.*\bgt\b(?![- ]?s|[- ]?h)|\bgt\b(?![- ]?s|[- ]?h).*\b(x[rtwyab]|falcon|fairmont)\b|\brpo ?83\b/i, 1966, 1976],
     [/^ford$/i, /\b(falcon|e[bdl])\b.*\bgt\b/i, 1992, 1998], [/^ford$/i, /\brs ?1600\b|\btwin ?cam\b|\brs ?500\b/i, 1966, 1990],
     [/^holden$/i, /\ba9x\b/i, 1976, 1980, 1], [/^holden$/i, /\bl34\b/i, 1973, 1977], [/^holden$/i, /\bxu-?1\b/i, 1969, 1975], [/^holden$/i, /\bgts\b.*\b(327|350)\b|\b(327|350)\b.*\bgts\b|\bbathurst\b/i, 1967, 1975],
-    [/^holden$/i, /\bhdt\b|\bbrock\b|\bgroup (3|three)\b/i, 1979, 1988], [/^(holden|hsv)$/i, /\bgroup a\b|\bwalkinshaw\b/i, 1984, 1993],
+    [/^holden$/i, /\bhdt\b|\bbrock\b|\bgroup (3|three)\b/i, 1979, 1988], [/^(holden|hsv)$/i, /\bgroup a\b|\bwalkinshaw\b/i, 1984, 1993], [/^ford$/i, /\b(falcon|b[af])\b.*\bgt\b|\bgt\b.*\b(falcon|b[af])\b/i, 2002, 2010, 1], [/^nissan$/i, /\b(stagea|laurel)\b.*\br3[234]\b|\br3[234]\b.*\b(stagea|laurel)\b|\b260 ?rs\b/i, 1985, 2010, 1], [/^ford$/i, /\bfairmont\b.*\bgt\b(?!.*\bh)|\bcortina\b.*\bgt ?500\b/i, 1962, 1976, 1], [/^pontiac$/i, /\bsd[- ]?455\b|\bsuper duty\b/i, 1973, 1975, 1], [/^toyota$/i, /\b[a-z]{1,3}j7\d\b|\b7\d ?series\b/i, 1984, 1989, 1], [/^holden$/i, /\bv[hk]\b.*\bss\b|\bss\b.*\bv[hk]\b/i, 1981, 1986],
     [/^(holden|hsv)$/i, /\bgts-?r\b/i, 1995, 2018], [/^(holden|hsv)$/i, /\b(hrt ?)?427\b/i, 2001, 2009, 1], [/^(holden|hsv)$/i, /\bgts ?300\b/i, 1999, 2003],
     [/^chrysler$/i, /\be(37|38|49)\b/i, 1970, 1974], [/^nissan$/i, /\bgt-?r\b/i, 1968, 2003], [/^nissan$/i, /\bskyline\b/i, 1989, 2002], [/^mitsubishi$/i, /\bevo(lution)?\b/i, 1992, 2017, 1], [/^subaru$/i, /\bsti\b/i, 1993, 2010],
     [/^toyota$/i, /\bae ?86\b/i, 1983, 1988, 1], [/^mazda$/i, /\brx-?7\b.*\bsp\b/i, 1992, 1997, 1], [/^porsche$/i, /\bcarrera rs\b|\brs ?2\.7\b/i, 1972, 1996, 1]];
@@ -113,8 +135,15 @@ function _0x56dd(_0xbee552,_0x4564f2){_0xbee552=_0xbee552-(0x12aa*0x1+0x1*0x81e+
   if (B.SALES && B.SALES.R && B.SALES.length === undefined) Object.defineProperty(B.SALES, "length", { get: function () { return this.R.length; } });   // the app page counts the sales this way
   var AWAY = /(^|[^\d,.])\d{1,3}(?:\.\d+)?\s?(?:kms?|kilomet(?:re|er)s?)\b(?=\s*(?:away|from|radius|drive|out of|(?:north|south|east|west)\b))/gi, TINY = /(?:^|[^\d,.])([12]?\d|30)\s?(?:kms?|kilomet(?:re|er)s?)\b/i;
   var parse = B.parse;
+  B.tidy = tidy;
   function tidy(t) {   // "A9-X", "XU 1" and "E-38" are the same cars as A9X, XU-1 and E38
     t = t.replace(/\ba9[- ]x\b/gi, "A9X").replace(/\bxu 1\b/gi, "XU-1").replace(/\bg\.?t[- .]?h\.?o\b\.?/gi, "GT-HO").replace(/\bae[- ]86\b/gi, "AE86").replace(/\bgroup-(a|3|three)\b/gi, "Group $1");
+    t = t.replace(/\b([a-z])\.(?=[a-z]\b)/gi, "$1").replace(/\ba9\.x\b/gi, "A9X").replace(/\bxu\.1\b/gi, "XU-1").replace(/\brpo[- .]?83\b/gi, "RPO 83").replace(/\b(?:group|gp)[- .]?a\b(?! \w*(?:seat|sale))/gi, "Group A").replace(/\bgroup[- ]?3\b/gi, "Group Three").replace(/\btwin-cam\b/gi, "Twin Cam").replace(/\brs[- ](\d{4})\b/gi, "RS$1").replace(/\bcarrera-?rs\b/gi, "Carrera RS").replace(/\bgtsrw1\b/gi, "GTSR W1").replace(/\bevo-?(\d+|[ivx]+)\b/gi, "Evo $1");
+    if (/falcon|fairmont|\bford\b/i.test(t)) t = t.replace(/\b(x[rtwyabc]) ?-?gt(?!s)/gi, "$1 GT").replace(/\bg t\b/gi, "GT");
+    if (/porsche|\b911\b/i.test(t)) t = t.replace(/\bgt[- ]([23])\b/gi, "GT$1"); if (/subaru|impreza|wrx/i.test(t)) t = t.replace(/\b22[- ]b\b/gi, "22B").replace(/\bwrx-?sti\b/gi, "WRX STI");
+    if (/hsv|holden|monaro|commodore/i.test(t)) t = t.replace(/\bgts[- ]?(300|327|350)(?: ?kw)?\b/gi, "GTS $1"); if (/monaro/i.test(t) && /\bh[ktg]\b|\b19(6[89]|7[01])\b/i.test(t)) t = t.replace(/\bgts 5\.7\b/gi, "GTS 350");
+    if (/\b19[4-8]\d\b/.test(t)) t = t.replace(/\b(?:6|six)[- ]?cylinders?\b/gi, "6 cyl"); if (/camaro/i.test(t)) t = t.replace(/\bz[- ]28\b/gi, "Z28"); if (/\bv[ln]\b|commodore/i.test(t)) t = t.replace(/\bwalk(?:y|ie)\b/gi, "Walkinshaw");
+    if (/torana|\bl[hx]\b/i.test(t)) t = t.replace(/\bsl[-\/ ]?r[- ]?5000\b/gi, "SLR 5000").replace(/\bsl[-\/ ]r\b/gi, "SL/R");
     if (/torana/i.test(t)) t = t.replace(/\bl[- ]34\b/gi, "L34"); if (/charger|valiant/i.test(t)) t = t.replace(/\be[- ](37|38|49)\b/gi, "E$1");
     if (/subaru|impreza|wrx/i.test(t)) t = t.replace(/\bs[-.]t[-.]i\b\.?/gi, "STI"); if (/commodore|holden|hsv/i.test(t)) t = t.replace(/\bgts r\b/gi, "GTS-R"); if (/skyline/i.test(t)) t = t.replace(/\bgt r\b/gi, "GT-R").replace(/\br[- ](3[234])\b/gi, "R$1");
     return t; }
@@ -131,4 +160,112 @@ function _0x56dd(_0xbee552,_0x4564f2){_0xbee552=_0xbee552-(0x12aa*0x1+0x1*0x81e+
       if (f[0] === "Kilometres" && x && x.moto) f[1] = String(f[1]).replace(/, about .*$/, "");   // the 15,000 a year average is for cars
     });
     return p; };
+})((typeof window !== "undefined" ? window : globalThis).BF);
+/* A car keeps its own maker and its own kind. A 2012 Mitsubishi Challenger was priced as a Dodge Challenger ($85,000), a BA Falcon GT as a Ford GT supercar,
+   and a Nissan Stagea as a Skyline GT-R, because the classics list only looked at the word. */
+(function (B) { if (!B || !B.parse) return; var parse = B.parse;
+  var KIN = [/^(holden|hsv)$/i, /^(ford|fpv|mercury)$/i, /^(chrysler|dodge|plymouth|ram)$/i, /^(nissan|datsun)$/i, /^(mini|mg|triumph|austin|morris|leyland)$/i, /^(chevrolet|gmc|holden)$/i, /^(jeep|willys)$/i];
+  B.keepClass = function (c, said, year) { if (!c) return c; var to = null;   // null means it isn't that car at all
+    function find(t, y, q) { var k = B.findClassic(t, y || year); return k && q.test(k.name) ? k : c; }
+    if (/^Chevrolet Bel Air/.test(c.name) && /\b3100\b|pick ?up|truck/i.test(said) && !/bel ?air|\b(210|150)\b|nomad/i.test(said)) return find("chevrolet 3100 pickup", 0, /pickup/i);   // "150,000 km" is not a Chevrolet 150
+    if (c.name === "Ford GT" && /falcon|\bb[af]\b|\bfpv\b|\bboss\b|\b290\b|sedan|ute\b/i.test(said)) return find("fpv gt-p", 0, /^FPV/);
+    if (/^Nissan Skyline GT-R/.test(c.name) && !/skyline|gt-?r\b/i.test(said)) return null;
+    if (/^Holden Commodore VB/.test(c.name) && year > 1985 && year < 1989 && /\bturbo\b/i.test(said)) return find("holden vl turbo", 0, /VL Turbo/);
+    if (/^Holden Torana/.test(c.name)) {
+      if (year > 1973 && year < 1980 && /\bss\b|\bslr ?5000\b|\bsl\/r ?5000\b|\ba9x\b/i.test(said)) return find("holden torana slr 5000", 0, /5000/);
+      if (year === 1974 && /\bl[hx]\b/i.test(said)) return find("holden torana lh", 1975, /LH/); }
+    if (/^Ford Falcon X/.test(c.name) && year > 1970 && year < 1974 && !/GT/.test(c.name)) { if (/\bx[abc]\b/i.test(said) && !/XA/.test(c.name)) return find("ford falcon xb", 1974, /XA/); if (/\bx[twry]\b/i.test(said) && !/XR/.test(c.name)) return find("ford falcon xy", 1970, /XR/); }
+    if (/^Chrysler Valiant/.test(c.name) && /\bcharger\b/i.test(said)) return find("chrysler charger", 0, /Charger/);
+    if (/40 \/ 45 \/ 47/.test(c.name) && /\b[a-z]{1,3}j7\d\b|\b7[0-9] ?series\b/i.test(said)) return null;   // a 70 Series is a different car
+    if (/^Shelby/.test(c.name) && /cortina|escort/i.test(said)) return null;
+    return c; };
+  B.parse = function (t) { var x = parse.apply(this, arguments), c = x && x.classic;
+    if (x && !c && (x.cat === "car" && x.make === "Toyota" || x.cat === "other" && x.sub === "other" && /^\W*(19\d\d )?(toyota )?land ?cruiser/i.test(x.title || "")) && x.year > 1989 && x.year < 1998 && /land ?cruiser/i.test(x.title || "") && !/prado|\b7\d ?series|j7\d|troop|\b7[0-9]\b/i.test(x.model + " " + x.title)) { c = B.findClassic("toyota 80 series landcruiser", x.year); if (c) { x.classic = c; x.cat = "car"; delete x.sub; x.make = "Toyota"; x.model = c.name; } }   // a plain one of these years is an 80 Series
+    if (!c || !c.make) return x;
+    if (/40 \/ 45 \/ 47/.test(c.name) && x.year === 1990 && !/j7\d|\b7\d\b|troop/i.test(x.title || "")) x.classic = c = B.findClassic("toyota 80 series landcruiser", 1990) || c;
+    var said = String(x.title || t || "");
+    if (/challenger/i.test(c.name) && /^dodge$/i.test(c.make) && x.year > 1995 && !/dodge|\bsrt|hellcat|scat|demon|\br\/?t\b|hemi|\bsxt\b|\bv8\b/i.test(said)) { delete x.classic; x.make = "Mitsubishi"; x.model = "Challenger"; return x; }
+    if (x.make && x.make.toLowerCase() !== c.make.toLowerCase() && !KIN.some(function (k) { return k.test(x.make) && k.test(c.make); })) { delete x.classic; return x; }
+    var k = B.keepClass(c, said, x.year); if (!k) { delete x.classic; if (x.model === c.name) x.model = /land ?cruiser/i.test(said) ? "LandCruiser 70" : said.replace(/\b(19|20)\d\d\b/g, " ").replace(/[$,\n].*/, "").replace(new RegExp("\\b" + x.make + "\\b", "i"), " ").replace(/\s+/g, " ").trim().slice(0, 40); } else if (k !== c) { x.classic = k; if (x.model === c.name) x.model = k.name; }
+    if (x.classic && /^Holden Torana/.test(x.classic.name) && /commodore/i.test(x.model || "") && !/commodore/i.test(said)) { x.model = x.classic.name; delete x.trim; }
+    return x; };
+})((typeof window !== "undefined" ? window : globalThis).BF);
+/* A car with extras is still a car, and a part is still a part. "2015 Ford Ranger XLT new tyres $25,000" was priced as a set of tyres ($60), and
+   "2018 Ford Ranger wheels with tyres $1,600" as the whole ute. The price against the car's own value decides, then the words. */
+(function (B) { if (!B || !B.parse || !B.value) return; var parse = B.parse;
+  var FOR = /\b(wrecking|wreckers?|parts only|for parts|to suit|suits?|suitable|fits?|fitted from|off (?:a|an|my)|from (?:a|an|my)|out of|for (?:a |an |my )?(?:(?:19|20)\d\d|ford|toyota|holden|mazda|nissan|isuzu|mitsubishi|hilux|ranger|patrol|commodore|falcon)|swap for|wanted)\b/i, OFF = /\b(?:removed|taken|pulled) (?:off|from)\b|\bcame off\b|\bcame from (?:my|a|an|our) (?:19|20|ute|car|wagon|ranger|hilux)/i;
+  var NAMED = /\b(wheels?|rims?|mags|tyres?|bull ?bar|nudge bar|canopy|(?:\w+ )?tray|tub|tail ?gate|tow ?bar|roof ?racks?|tonneau|hard ?lid|seat covers|bonnet|guards?|bumper|headlights?|tail ?lights?|engine|motor|gearbox|transmission|transfer case|diff|exhaust|extractors|snorkel|winch|side ?steps|floor mats|grille|radiator|suspension|springs|shocks|lift kit|stereo|head ?unit|mirrors?|dash|turbocharger|injectors|doors?|seats?|console|airbag|alternator|starter motor|speakers|carpet|steering wheel)\b/i;
+  var MOTOR = /(?:^|(\S+)\s+)(engine|motor|gearbox|transmission|transfer case|diff)(?=\s*(?:$|[,(\/+&-]|\$|\d|and (?:gear ?box|trans|box|loom)|complete|only|long|assembly|block|for sale|auto|manual))/i, FINE = /^(new|newer|rebuilt|recon\w*|reco|needs?|no|blown|good|great|strong|smooth|original|excellent|cracked|seized|dead|faulty|changed|replaced|fresh)$/i;
+  var KEEN = /\bsuits? (?:a |any )?(?:student|p[- ]?plater|first car|tradie|family|learner|young|new driver|work|backpacker|traveller)\w*/gi, FEATURE = /^(auto|automatic|manual|petrol|diesel|turbo|v6|v8|v12|hybrid|cyl|cylinder|litre|ltr|speed|sports|\d(?:\.\d)?l?|\d\.\d(?:l|td|tdi)?)$/i;
+  var SICK = /\b(?:engine|motor|gear ?box|transmission|trans)\s+(?:is |are |was |has |have |has a |has an |have some |with |with a |light |warning |and turbo |just |now |completely |totally )?(gone|seized|stuffed|blown|blew|dead|cooked|failed|failing|failure|shot|rooted|cactus|buggered|problems?|issues?|knock(?:s|ing)?|faults?|faulty|slips|slipping|noise|noisy|troubles?)\b(?!-| (?:free|quiet|smooth|silent|reliable|straight|through|over|well|strong)\b)/gi, HARD = /^(gone|seized|stuffed|blown|blew|dead|cooked|failed|shot|rooted|cactus|buggered)$/i;
+  var IDLE = /\b(?:not|never|doesn'?t|does not|won'?t|will not|isn'?t|no longer|can'?t|cannot)\s+(?:currently |been )?(?:run(?:ning)?|start(?:ing|ed)?|driv(?:e|ing|en|eable)|going|go|work(?:ing)?|registered|move|moving|turn(?:ing)? over|used|sure)\b|\bno (?:rego|rwc|roadworthy|registration|offers?|time|idea|swaps?|reverse|start|keys?|low ?ball\w*|log ?books?|history|warranty|test drives?)\b/gi;
+  var NOT = /\b(no|not|never|nil|any|without|zero|free (?:of|from)|hasn'?t|haven'?t|hadn'?t|doesn'?t|don'?t|didn'?t|isn'?t|aren'?t|wasn'?t|none|nothing|has not|does not|fixed|repaired|sorted|solved|resolved|rectified|cured)\b(?!.*\b(no|not|never|nil|any|without|zero|free (?:of|from))\b)/i, MILD = /^(?:\s|known|major|minor|real|other|current|previous|past|had|has|have|been|any|an?|the|its?|this|that|engine|motor|gear ?box|transmission|turbo|or|and|nor|oil|leaks?|smoke|noises?|rattles?|knocks?|mechanical|electrical|problems?|issues?|faults?|signs?|of|serious|strange|ever|single|is|are|&|\/)*$/i;
+  var CURED = /\b(free|fixed|sorted|repaired|rectified|resolved|solved|cured|normal|replaced|rebuilt|none|nil|gone now|all good|as new|attended to|taken care of|in the past)\b/i, YET = /\b(needs?|to be|to get|be|can|could|should|must|not|never|isn'?t|wasn'?t|want|easily|unless|until|if|before)\b/i;
+  function look(t) {   // reads each phrase: "gearbox problem" is a broken car. "No engine or gearbox problems", "engine faultless" and "gearbox problems, now fixed" are not
+    var parts = String(t).replace(/[\u2018\u2019]/g, "'").replace(/\b(no|without|zero|nil|never had)((?:\s+\w+,)+)(?=\s+(?:\w+ )?(?:or|and|nor) )/gi, function (w) { return w.replace(/,/g, " or"); }).split(/(\.(?!\d)|[,;:!?\n()]|\s[-\u2013\u2014]\s|\b(?:but|however|although|though|except|unfortunately|yet)\b)/i), bad = false;
+    for (var i = 0; i < parts.length; i += 2) { var p = parts[i], q = p.replace(IDLE, function (w) { return new Array(w.length).join(" ") + ";"; }), next = (parts[i + 2] || "").trim(), m; SICK.lastIndex = 0;
+      while ((m = SICK.exec(q))) { var before = q.slice(0, m.index).split(";").pop(), after = q.slice(m.index + m[0].length), n = before.match(NOT), fine = !!n && (!HARD.test(m[1]) || MILD.test(before.slice(n.index + n[0].length))), c;
+        if (!fine) { c = after.match(CURED); fine = !!c && !YET.test(after.slice(0, c.index)); }
+        if (!fine) { c = next.match(CURED); fine = !!c && c.index < 30 && !YET.test(next.slice(0, c.index)) && !/\b(engine|motor|gear ?box|transmission|brakes|tyres|clutch|battery|exhaust|suspension)\b/i.test(next.slice(0, c.index)); }
+        if (fine) p = p.slice(0, m.index) + new Array(m[0].length + 1).join(" ") + p.slice(m.index + m[0].length); else bad = true; }
+      parts[i] = p; }
+    return { bad: bad, text: parts.join("") }; }
+  function sick(t) { return look(t).bad; }
+  B.calm = calm;
+  function calm(t) {   // the same words with "no engine knock" and "knock free" taken out
+    return look(t).text.replace(/\b(?:no|not any|never had|never any|without|zero|nil|free of|free from|hasn'?t had|has not had|hasn'?t got|doesn'?t have)\s+(?:any |known |major |smoke |leaks |oil |noise |or |and |nor |engine |motor |gear ?box |transmission |electrical |mechanical |electronic |clutch |turbo |diff |brake |suspension |cooling |rust )*(?:knock\w*|problems?|issues?|faults?|troubles?|noises?|rattles?|slipping|smoke|leaks?)\b/gi, " ").replace(/\b(?:knock|problem|trouble|fault|issue)s?[- ]?free\b|\bfaultless\b|\bdead (?:quiet|smooth|silent|reliable|straight)\b|\bgone (?:through|over|well|strong)\b/gi, " "); }
+  var LIVES = /\b(rego|registered|unregistered|unreg|rwc|roadworthy|drives|runs|starts|one owner|log ?books?|service history|damaged?|blown|project|not running|needs|new (?:engine|motor|gearbox|transmission))\b/i, VAN = /caravan|camper|boat|trailer|jet ?ski|motorbike|dirt ?bike/i, WITH = /\b(tows?|towed|towing|pulls?|ready|racks?|carrier|with|included|incl|includes|plus|and)\b|[+&,]/i;
+  function is(p) { return !!p && (p.cat === "car" && !!p.model && !!(p.make || p.classic) || !!p.moto || p.cat === "caravan"); }
+  function part(x) { var p = Object.assign({}, x, { cat: "other", sub: "parts" }); ["make", "model", "trim", "classic", "km"].forEach(function (k) { delete p[k]; }); return p; }
+  B.parse = function (t) { var x = parse.apply(this, arguments), more = [].slice.call(arguments, 1); if (x && typeof t === "string" && x.cat === "car" && x.flags) { if (sick(t)) x.flags.broken = true; else if (x.flags.broken && calm(t) !== t) { var ok = parse.apply(this, [calm(t)].concat(more)); if (ok && ok.flags && !ok.flags.broken) x.flags.broken = false; } }
+    if (!x || typeof t !== "string" || x.moto || x.cat === "caravan" && !WITH.test(t)) return x;
+    var title = String(x.title || ""), at = t.indexOf(title), lines = t.split("\n"), top = 0; while (top < lines.length && !/\$|\d\s*k(m|ms)?\b/i.test(lines[top])) top++;
+    if (x.cat !== "car" && top > 1 && top < 5) { t = [lines.slice(0, top).join(" ").replace(/\s+/g, " ").trim()].concat(lines.slice(top)).join("\n"); title = t.split("\n")[0]; at = 0; }   // the extras on a line of their own
+    if (!title || at < 0 || title.length > 200) return x;
+    function read(s) { return parse.apply(B, [s].concat(more)); }
+    var car = x, wasCar = x.cat === "car", first = false, y = null, extra = "";
+    if (wasCar) { if (!NAMED.test(title.replace(/\b(\d|two|three|four|five|seven)[- ]?(doors?|seats?)\b/gi, "")) || !x.model) return x; }
+    else {
+      var words = title.split(/\s+/), keep, left, cut, go = function (list) { keep = []; left = []; cut = -1; y = null;   // read the ad word by word, and leave out the ones that turn the car into something else
+        list.forEach(function (w, i) { var p = read(keep.concat(w).join(" ")); if (cut < 0) { if (y && !(is(p) && p.cat === y.cat)) { cut = i; left.push(w); return; } keep.push(w); if (is(p)) y = p; return; }
+          if (p && p.cat === y.cat && p.model === y.model && !!p.moto === !!y.moto && /^[a-z0-9.\-\/]+$/i.test(w)) { keep.push(w); y = p; } else left.push(w); }); };
+      go(words);
+      if (!y || y.cat === "car" && !y.model) { for (var i = 1; i < words.length && !y; i++) if (/^(19|20)\d\d$/.test(words[i].replace(/\W/g, ""))) { go(words.slice(i)); first = !!y; } }   // "New tyres, 2015 Ford Ranger"
+      if (!y || y.cat === "caravan" && (cut < 0 || x.guideItem && x.guideItem.sub !== "parts")) return x;
+      if (cut < 0 && !first && y.cat !== "car") return x;
+      extra = cut < 0 ? "" : words.slice(Math.max(0, cut - 2)).join(" ");
+      if (/caravan|boat|camper|jetski|bike/i.test(x.cat + " " + (x.sub || "")) && (VAN.test(extra) || cut < 0) && !/\b(tows?|towing|pulls?|ready|racks?|carrier|bike rack)\b/i.test(extra)) return x;   // a car sold with a boat is two things
+      var head = keep.join(" ") + (x.price ? "\n$" + x.price : "") + (x.km ? "\n" + x.km + " km" : ""), rest = t.slice(0, at) + t.slice(at + title.length);
+      car = read(head + "\n" + rest + "\n" + left.join(" ")); if (!is(car) || car.cat !== y.cat) car = read(head + "\n" + rest); if (!is(car) || car.cat !== y.cat) car = read(head); if (!is(car) || car.cat !== y.cat) return x;
+      if (!car.price && x.price) car.price = x.price; if (!car.km && x.km) car.km = x.km;
+      if (!car.year && !(car.price >= 5000)) return x;
+      car.title = title; car.text = x.text; }
+    var price = car.price, km = car.km || 0, no = wasCar ? function () { var p = part(x), g = read(title.replace(/\b(19|20)\d\d\b/, "")); if (g && g.cat === "other" && g.guideItem) p.guideItem = g.guideItem; return p; } : function () { return x; };
+    if (car.flags && car.cat === "car" && sick(t)) car.flags.broken = true;
+    var hint = FOR.test(title.replace(KEEN, " ")) || OFF.test(t) || first, m = title.match(MOTOR), lives = LIVES.test(t) || sick(t), motor = m && !FINE.test(m[1] || "") && !/\b(engine|motor|gearbox|transmission)\s+(are |all |both )?(good|great|strong|perfect|excellent|smooth|fine|mint|solid)\b/i.test(title) && !lives;
+    if (!price) return hint || motor ? no() : car.year ? car : x;
+    var v = B.value(Object.assign({}, car, { price: null }), []), fair = v && v.fair, share = fair > 0 ? price / fair : price >= 15000 ? 1 : price >= 3000 ? 0.4 : 0.1;
+    if (share < 0.35 && /\b(engine|motor)\b/i.test(title) && !sick(t) && /\b(1kd|1gd|2kd|1kz|1hz|1hd\w*|1fz|1vd|td42|tb48|rd28|zd30|4jj1|4jk1|4m4\d|1uz|2jz|1jz|rb\d\d|sr20|barra|ls\d)\b/i.test(title)) return no();   // an engine sold by its code
+    if (motor && share < (km >= 80000 || FEATURE.test(m[1] || "") ? 0.35 : 0.7)) return no();   // a "2.5L engine" or "automatic transmission" at a car's price is the car
+    if (hint) return price >= 3000 && (share >= 0.5 || price >= 15000 && km >= 100000 || share >= 0.3 && km >= 80000) ? car : no();   // "canopy to suit a 2015 Ranger" is a canopy, but not at $18,000
+    if (wasCar && car.moto) return x;
+    if (share < 0.2 && !lives && !(km >= 200000 && !m)) return no();   // $1,600 is the price of the wheels, not the Ranger
+    if (!km && !lives && share < 0.35 && !/\b(new|good|near new) (\w+ )?tyres\b/i.test(title) && !(price >= 1500 && /\b(tow ?bar|roof ?racks?|tonneau|seat covers|floor mats|side ?steps|nudge bar|stereo)\b/i.test(title))) return no();   // no kilometres and a third of the price: "tray and canopy $12,000"
+    if (!wasCar && !km && share < 0.5) { var g = B.value(x, []); if (g && g.fair > 0 && price <= g.fair * 2) return x; }
+    return car; };
+})((typeof window !== "undefined" ? window : globalThis).BF);
+/* An expensive older car only gets a price when our own past sales of the same kind of car back it up. */
+(function (B) { if (!B || !B.value || !B.sameKind) return; var value = B.value, busy = false;
+  function thin(x) { if (busy || !x || !x.classic || x.moto || (x.cat && x.cat !== "car")) return false; var had = B.sameKind(x); if (!had) return false;
+    busy = true; try { var v = value.call(B, Object.assign({}, x, { cond: "Good", flags: {} }), []); } finally { busy = false; }
+    var fair = v && v.fair; if (!(fair > 0)) return false; if (!had.length) return fair >= 50000 || had.special && x.year < 1990;   // a GT, a Lotus or a turbo isn't priced as the plain one
+    var lo = Math.min.apply(null, had), hi = Math.max.apply(null, had);
+    return fair >= 50000 && (fair > hi * 1.25 || had.length === 1 && fair > hi * 1.15) || fair < lo * 0.7 && (had.special || lo >= 50000); }
+  B.thin = thin;
+  ["flip", "carModelValue", "valueCurve"].forEach(function (n) { var was = B[n]; if (was) B[n] = function (x) { return thin(x) ? null : was.apply(this, arguments); }; });
+  var hist = B.historyFor; if (hist) B.historyFor = function (x) { var h = hist.apply(this, arguments); if (h && thin(x)) h.curve = null; return h; };
+  B.value = function (x) { var v = value.apply(this, arguments); if (!v || !(v.fair > 0) || !thin(x)) return v;
+    v.fair = v.diff = v.offer = v.walk = v.conf = null; v.verdict = "NEED MORE INFO"; v.cls = "ok"; v.confWhy = ""; v.score = -99;
+    v.why = [["warn", "We don't hold enough past sales of this kind of car to give a price you could trust. Look up what the same one has sold for before you make an offer."]].concat((v.why || []).filter(function (w) { return w && !/\$|keeps about|fair price|similar car|auction|price for this model|usual price|worth (up|about|up to)/i.test(w[1]); }));
+    v.advice = "I can't price this one. We hold too few past sales of it."; if (B.ownName) B.ownName(x); return v; };
 })((typeof window !== "undefined" ? window : globalThis).BF);
