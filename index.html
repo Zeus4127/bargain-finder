@@ -2,6 +2,7 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bargain Finder: paste the ad, get the real price</title>
 <meta name="description" content="Paste any Marketplace, Gumtree, carsales or eBay ad. See if it's below, at or above market, the fair price, the offer to make and the walk-away line. Free, offline, nothing uploaded.">
@@ -12,6 +13,7 @@
 <link rel="preload" as="image" href="media/line-ute2.webp" imagesrcset="media/line-ute2-1400.webp 1400w, media/line-ute2.webp 2400w" imagesizes="(max-width:700px) 700px, 100vw" fetchpriority="high">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="line.css">
+<link rel="stylesheet" href="pro-pro.css">
 <script>try{if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)location.replace("app.html")}catch(e){}</script>
 <script src="site.js"></script>
 <script src="line.js"></script>
@@ -236,5 +238,7 @@ html[data-lay="compact"] .tile{height:200px}
 /* the first tap in the box picks up the whole sample ad, so a paste or typing replaces it */
 (function(){var t=document.getElementById("dText"),was=t.value;t.addEventListener("focus",function(){if(t.value===was)setTimeout(function(){t.select()},0)},{once:true})})();
 </script>
+<script src="duty.js"></script>
+<script src="pro-pro.js"></script>
 </body>
 </html>

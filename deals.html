@@ -2,6 +2,7 @@
 <html lang="en-AU" data-bf-noscramble>
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#9C3D1F">
 <title>Deals board · Bargain Finder</title>
@@ -96,24 +97,25 @@ html[data-photo="off"] .ph img{opacity:0}
  .dt-row{margin-top:1rem;gap:.9rem 1.4rem}.bsum{gap:6px 22px}.bsum b{font-size:1.7rem}.bsum .bb{display:none}
  .addbox{padding:16px 16px;margin-top:14px}.addbox label span{display:block;margin:.2rem 0 0}
  .bar{flex-wrap:wrap;padding:10px 12px;margin-top:14px}
- #fBtn{display:inline-flex}.chips{display:none;order:3;flex:1 1 100%;grid-template-columns:1fr 1fr;gap:.5rem}.bar.open .chips{display:grid}
- .chips select{width:100%}.fchk{margin-left:.2rem}
+ #fBtn{display:inline-flex;min-height:48px}.chips{display:none;order:3;flex:1 1 100%;grid-template-columns:1fr 1fr;gap:.5rem}.bar.open .chips{display:grid}
+ .chips select,.srt select{width:100%;min-height:48px}.fchk{margin-left:.2rem;min-height:48px}
  .srt span{display:none}.srt select{max-width:56vw}
  .example{font-size:.9rem}
- .dc{grid-template-columns:112px minmax(0,1fr);gap:0 14px;padding:10px 12px 12px 10px;align-items:start}
+ .dc{grid-template-columns:112px minmax(0,1fr);gap:0 14px;padding:12px 12px 14px 10px;align-items:start}
  .ph{grid-column:1;height:96px;margin:0;grid-row:auto}.drop{left:5px;bottom:5px;padding:.3rem .45rem;font-size:.75rem;white-space:nowrap}
- .body{grid-column:2;padding:2px 0 0}.body h3{font-size:1.1rem;line-height:1.15}.lfacts{font-size:.9rem;gap:0 .8rem}
- .deal{grid-column:1/-1;border:0;padding:.55rem 2px 0;margin-top:.55rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .7rem}
- .deal .dv{font-size:1.45rem}.deal .dw{margin:0}.deal .pr{margin:0;flex:1 1 100%}
- .acts{grid-column:1/-1;flex-direction:row;padding:0 2px;margin-top:.6rem}.acts .btn{flex:1;min-height:44px}
+ .body{grid-column:2;padding:2px 0 0}.body h3{font-size:1.12rem;line-height:1.18}.lfacts{font-size:.9rem;gap:.1rem .8rem}
+ .deal{grid-column:1/-1;border:0;padding:.6rem 2px 0;margin-top:.6rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:.18rem .7rem}
+ .deal .dv{font-size:1.5rem}.deal .dw{margin:0}.deal .pr{margin:0;flex:1 1 100%}
+ .acts{grid-column:1/-1;flex-direction:row;padding:0 2px;margin-top:.65rem}.acts .btn{flex:1;min-height:48px}
  .dc .note{display:none}
  .dc{position:relative}.t-l{display:none}.t-s{display:inline}
- .acts:has(>[data-check]:only-child){position:absolute;right:12px;bottom:1px;margin:0;padding:0}
- .acts:has(>[data-check]:only-child) [data-check]{flex:none;min-height:44px;padding:0 0 0 .8rem;background:none;box-shadow:none;color:var(--accent);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+ .acts:has(>[data-check]:only-child){position:static;margin-top:.6rem;padding:0 2px}
+ .acts:has(>[data-check]:only-child) [data-check]{flex:1;min-height:48px;padding:0 .9rem;background:transparent;box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent);font-weight:800;text-decoration:none}
  .deal .pr{font-size:.88rem}
+ #addBtn{min-height:48px}
 }
 </style>
-<link rel="stylesheet" href="pages-line.css"></head>
+<link rel="stylesheet" href="pages-line.css"><link rel="stylesheet" href="pro-pro.css"></head>
 <body class="over pl-sub">
 
 
@@ -143,6 +145,7 @@ html[data-photo="off"] .ph img{opacity:0}
 
 <p class="example"><b id="count"></b> <span id="exNote" hidden><span class="nx-l">These are example listings with stock photos, to show how the board works.</span><span class="nx-s">Example listings with stock photos.</span> <a href="#addbox" id="addLink">Add your own</a> to replace them.</span><span class="nx-l"> Green is 5% or more under market, red is 5% or more over.</span></p>
 <div class="grid" id="grid" aria-live="polite"></div>
+<section class="card bfp-tracker" id="bfpTracker" aria-label="Flip profit tracker"></section>
 </main>
 
 
@@ -153,7 +156,7 @@ html[data-photo="off"] .ph img{opacity:0}
 <script src="engine.js"></script>
 <script src="flippro.js"></script>
 <script src="adcheck.js"></script>
-<script src="undermarket.js"></script><script src="held.js"></script>
+<script src="undermarket.js"></script><script src="held.js"></script><script src="pro-pro.js"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -206,7 +209,7 @@ html[data-photo="off"] .ph img{opacity:0}
       return { x: x, r: r, e: e, n: n, fair: fair, from: from, conf: r.value ? r.conf : g && g.conf, under: under, drop: drop,
         year: e && e.year, km: e && e.km, town: x.loc || "", dist: r.km, distGuess: r.kmGuess, cat: r.cat || (e && e.cat === "car" ? "car" : "other"),
         profit: r.value ? r.profit : null, roi: r.value ? r.roi : null, flags: r.flags || [], star: r.tier === "BUY",
-        major: r.tier === "careful" || (r.flags || []).some(function (k) { return /^(wovr|stolen|finance|scam|nopapers|flood)$/.test(k); }) };
+        major: r.tier === "careful" || (r.flags || []).some(function (k) { return /^(wovr|stolen|finance|scam|nopapers|flood)$/.test(k); }) || !!(window.BFPro && BFPro.honestyBlock({ title: x.title, text: x.text, ask: x.price })) };
     });
   }
 
@@ -247,14 +250,20 @@ html[data-photo="off"] .ph img{opacity:0}
     var link = d.x.link && /^https?:\/\//.test(d.x.link) ? '<a class="btn line sm" href="' + esc(d.x.link) + '" target="_blank" rel="noopener">See the ad</a>' : "";
     var pr = d.r.cat ? d.r : { cat: d.cat, title: d.x.title }, pf = photo(pr, d.e);
     var title = esc(d.x.title.replace(/\s*\d{1,3},?\d{3}\s?km\b/i, "").replace(/\s+(statutory|repairable) write-?off\b/i, "")).replace(/(\S+-\S+)/g, '<span class="nb">$1</span>');
+    var ageBadge = window.BFPro ? BFPro.renderAgeBadge(d.x) : "";
+    var proBlock = window.BFPro ? '<div class="bfp-card-pro">' +
+      BFPro.renderCompBand({ id: d.x.id, title: d.x.title, text: d.x.text, ask: d.x.price, fair: d.fair, cat: d.cat, distKm: d.dist, major: d.major, held: d.r && d.r.hold, from: d.from }) +
+      BFPro.renderHaggleCard({ id: d.x.id, title: d.x.title, text: d.x.text, town: d.town, ask: d.x.price, fair: d.fair, cat: d.cat, distKm: d.dist, major: d.major, held: d.r && d.r.hold }) +
+      "</div>" : "";
     return '<article class="card dc ' + cls + '"><div class="ph' + (pf ? "" : " noph") + '">' + (pf ? '<img src="media/' + pf + '.webp" alt="" loading="lazy">' : '<span class="tn">' + typeName(pr, d.e) + "</span>") +
       (d.drop ? '<span class="drop">▼ Down ' + money(d.drop) + "</span>" : "") + "</div>" +
       '<div class="body"><h3 role="heading" aria-level="2">' + title + "</h3>" +
       (facts.length ? '<div class="lfacts">' + facts.map(function (f) { return "<span>" + f + "</span>"; }).join("") + "</div>" : "") +
+      (ageBadge ? '<div class="bfp-meta-row">' + ageBadge + "</div>" : "") +
       (d.flags.length ? '<div class="flags">' + d.flags.map(function (k) { return "<span>" + esc(FLAG[k] || k) + "</span>"; }).join("") + "</div>" : "") +
       (d.drop ? '<p class="note dn">' + esc(UM.priceNote(d.x)) + "</p>" : "") + '<p class="note">' + note + "</p></div>" +
       '<div class="deal"><b class="dv">' + big + '</b><span class="dw">' + sub + '</span><span class="pr">Asking <b>' + money(d.x.price) + "</b> · Fair <b>" + (d.fair ? money(d.fair) : "?") + "</b></span></div>" +
-      '<div class="acts"><button class="btn sm" data-check="' + d.n + '"><span class="t-l">Check it in full</span><span class="t-s">Check it \u2192</span></button>' + link + (examples ? "" : '<button class="btn line sm" data-gone="' + esc(d.x.id) + '" aria-label="Remove ' + esc(d.x.title) + '">Gone</button>') + "</div></article>";
+      '<div class="acts"><button class="btn sm" data-check="' + d.n + '"><span class="t-l">Check it in full</span><span class="t-s">Check it \u2192</span></button>' + link + (examples ? "" : '<button class="btn line sm" data-gone="' + esc(d.x.id) + '" aria-label="Remove ' + esc(d.x.title) + '">Gone</button>') + "</div>" + proBlock + "</article>";
   }
 
   var built = [], showAll = false;

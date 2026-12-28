@@ -2,6 +2,7 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flip Pro · Bargain Finder</title>
 <meta name="description" content="Profit after every cost: fees, QLD duty, certificates, travel and repairs. The same maths as the Bargain Finder app.">
@@ -114,7 +115,7 @@
  .more .btn{margin-top:.4rem}
 }
 </style>
-<link rel="stylesheet" href="pages-line.css"><style>.eng select{-webkit-appearance:none;appearance:none;min-height:44px;padding:0 38px 0 12px;border:1.5px solid currentColor;border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B2522' stroke-width='3'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px;color:inherit;font:700 1rem/1.2 inherit;font-family:inherit;max-width:100%}.eng[hidden]{display:none!important}</style></head>
+<link rel="stylesheet" href="pages-line.css"><link rel="stylesheet" href="pro-pro.css"><style>.eng select{-webkit-appearance:none;appearance:none;min-height:44px;padding:0 38px 0 12px;border:1.5px solid currentColor;border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B2522' stroke-width='3'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px;color:inherit;font:700 1rem/1.2 inherit;font-family:inherit;max-width:100%}.eng[hidden]{display:none!important}</style></head>
 <body class="over pl-sub">
 <main>
   <header class="banner bs ib fp-b" style="--bp:50% 62%;--bpm:50% 69%"><img src="media/4wd-sunrise.webp" srcset="media/4wd-sunrise-900.webp 900w, media/4wd-sunrise.webp 2000w" sizes="(max-width:700px) 100vw, 1000px" alt="4WD parked on an Australian beach at sunrise">
@@ -150,6 +151,7 @@
       </div>
     </div>
   </section>
+  <section class="card bfp-tracker" id="bfpTracker" aria-label="Flip profit tracker"></section>
   <section class="more bleed band-d" aria-labelledby="moreH">
     <div class="more-h"><div><p class="kick">Got a whole list?</p><h2 id="moreH">The Deals board sorts a whole list, best deal first.</h2></div><a class="btn" href="deals.html">Open the Deals board</a></div>
     <a class="mini" href="deals.html" aria-label="Deals board preview: the top three example deals">
@@ -165,6 +167,8 @@
     </ul>
   </section>
 </main>
+<script src="duty.js"></script>
 <script src="calc.js"></script>
+<script src="pro-pro.js"></script>
 </body>
 </html>
