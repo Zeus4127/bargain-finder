@@ -75,6 +75,7 @@
   function judge(a, set) {
     var BF = root.BF, t, x, now = new Date().getFullYear(), age, ask = Math.round(+a.price || 0), km, r, hi, need, offer, max, profit, o;
     if (!a || !a.title) return cant("The alert didn't say what it is. Open it to see.", a);
+    if (BF.held && (t = BF.held(a.x || BF.parse(a.text || [a.title, ask ? "$" + ask : ""].filter(Boolean).join("\n"))))) return { answer: "skip", head: "Skip", line: "The ad has a red flag.", title: a.title, price: ask, hold: t };   // never a price to pay on one of these
     var far = smallFar(a, set); if (far) return far;
     if (SKI.test(a.title) && !namedCar(a.title.replace(new RegExp(SKI.source, "gi"), " "))) return ski(a);   // a ute that tows one is still a ute
     var small = sxs(a) || ebike(a); if (small) return small;
@@ -95,9 +96,9 @@
     var fake = !ask || ask < 300 || /^ADD THE PRICE/i.test(r.v.verdict || "");
     o = { title: called(x), price: ask, worth: r.f.resale, fair: r.v.fair, offer: offer, max: Math.max(0, max), km: km || KM_YEAR * age, kmGuessed: !km, need: need, trip: trip };
     function say(answer, head, line) { o.answer = answer; o.head = head; o.line = line + (trip && trip.road >= 15 && !trip.tooFar ? " It's about " + trip.road + " km by road, so " + cash(go) + " for fuel and your day is already taken off." : lost && answer !== "skip" ? " We don't know how far " + a.place + " is, so work out the drive." : "") + (o.kmGuessed && answer !== "skip" ? " Check the km: this assumes about " + (Math.round(o.km / 10000) * 10000).toLocaleString("en-AU") + "." : ""); return o; }
-    if ((r.v.why || []).some(function (w) { return w[0] === "bad"; })) { o.offer = 0; return say("skip", "Skip", "The ad has a red flag."); }
+    if ((r.v.why || []).some(function (w) { return w[0] === "bad"; })) { o.offer = o.max = 0; return say("skip", "Skip", "The ad has a red flag."); }
     if (trip && trip.tooFar) { o.offer = 0; return say("skip", "Too far", (trip.road ? "It's about " + trip.road + " km by road, further" : trip.town + " is further") + " than you said you'd go."); }
-    if (r.v.broken) { o.offer = 0; return say("skip", "Skip for now", "The ad says it's broken. Get a repair quote first. Fixed, it would sell for about " + cash(r.f.resale) + "."); }
+    if (r.v.broken) { o.offer = o.max = 0; return say("skip", "Skip for now", "The ad says it's broken. Get a repair quote first. Fixed, it would sell for about " + cash(r.f.resale) + "."); }
     if (fake) { o.offer = 0; o.price = 0; o.noPrice = true; return max < 300 ? say("skip", "Skip", "There's no money in it after costs.") : say("maybe", "Buy at " + cash(max) + " or less", "It has no real price yet. At that price you'd clear about " + cash(tens(need)) + "."); }
     profit = o.profit = Math.round(r.at(ask) - go); o.profitAtOffer = Math.round(r.at(offer) - go);
     if (ask < r.v.fair * 0.55) return say("maybe", "Very cheap: find out why", "It's " + Math.round((1 - ask / r.v.fair) * 100) + "% under what we'd expect. There's usually a reason, so read the ad and see it in person.");

@@ -68,6 +68,7 @@ body:has(section[data-v="home"]:not([hidden])) .mbar{display:none!important}
 .panel.lined>.nums .num b{font:750 32px/1.05 var(--hfont)!important;letter-spacing:-.025em!important}
 .panel.vp>.advice{background:none!important;padding:12px 0 0!important;border-top:1px solid var(--bf-line);border-radius:0!important}
 .panel.dont>.nums .num b{color:var(--bf-stop)}
+.panel.wait>.nums{grid-template-columns:1fr!important}
 .sheethead{background:var(--bf-bg)!important}
 @media (max-width:959px){
  .top{padding-top:calc(8px + env(safe-area-inset-top,0px))!important;padding-bottom:8px!important}

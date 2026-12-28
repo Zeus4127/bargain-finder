@@ -4,10 +4,11 @@
   "use strict";
   function money(el) { var m = el && el.textContent.replace(/[^0-9.]/g, ""); return m ? +m : 0; }
   function dress(p) {
-    if (p.classList.contains("vp")) return;
     var kid = function (s) { return [].find.call(p.children, function (e) { return e.matches(s); }); };
     var v = kid(".verdict"), n = kid(".nums");
-    if (!v) return;
+    if (!v || v.dressed) return;
+    v.dressed = true;   /* on the verdict, not the panel: "Fix the details" and the type buttons redraw the answer inside the same panel */
+    p.classList.remove("noname", "wait", "dont", "lined");
     p.classList.add("vp");
     if (!n) return;
     var gap = n.nextElementSibling;
@@ -19,6 +20,11 @@
     if (name) { var c = document.createElement("div"); c.className = "vcar"; c.textContent = name.textContent; p.insertBefore(c, v); }
     else p.classList.add("noname");
     var b = n.querySelectorAll(".num b"), ask = money(b[0]), fair = money(b[1]), walk = money(b[3]);
+    /* held (BF.held, put on the verdict by held.js): show what to check first, or "Don't", and no amounts whatever the asking price is */
+    var hold = v.getAttribute("data-hold") || "";
+    if (hold && b[3]) { if (hold !== "Don't") { b[2].previousElementSibling.textContent = "Before you offer"; p.classList.add("wait"); }
+      b[2].textContent = hold; b[3].parentNode.hidden = true; p.classList.add("dont"); }
+    if (hold) quiet(p);
     if (!fair || (!ask && !/^add the price/i.test(v.textContent.trim())) || (ask && !walk)) return;
     var flag = v.matches(".bad") && ask < fair;   /* a red flag, not a price problem: the whole line goes red */
     var title = name ? name.textContent : "", low = title.toLowerCase(), chip = p.querySelector(".chips [aria-pressed=true]");
@@ -29,12 +35,16 @@
     p.insertBefore(host, n); p.classList.add("lined");
     var no = word === "Add the price";   /* no price, or a stand-in like $1: show the fair price alone, not a gap or a walk-away made from it */
     if (no) { ask = 0; b[3].parentNode.hidden = true; if (gap && gap.classList.contains("vgap")) gap.hidden = true; }
-    /* a write-off or similar: the advice says don't buy, so don't print an offer beside it (the website does the same) */
-    if (flag && /^\s*(Worth buying\?)?\s*Not worth buying/.test((p.querySelector(".advice") || {}).textContent || "")) { b[2].textContent = "Don't"; b[3].parentNode.hidden = true; p.classList.add("dont"); }
-    var broke = word === "Repairs first";   /* the ad says it is broken: no offer until there's a repair quote */
-    if (broke) { b[3].parentNode.hidden = true; b[2].textContent = "Get a quote"; if (gap && gap.classList.contains("vgap")) gap.textContent = "The fair price is for one that runs."; }
+    var broke = !hold && word === "Repairs first";   /* the ad says it is broken: no offer until there's a repair quote */
+    if (broke) { quiet(p); b[3].parentNode.hidden = true; b[2].textContent = "Get a quote"; if (gap && gap.classList.contains("vgap")) gap.textContent = "The fair price is for one that runs."; }
     PriceLine.mount(host, { scene: PriceLine.pick(x), ask: ask, fair: fair, broke: broke, offer: broke ? 0 : money(b[2]), flag: flag, word: word, year: y });
     try { flipLine(p, fair); } catch (e) {}
+  }
+  /* the haggling card on those: keep the questions, faults and tips, leave out the amounts and the offer messages */
+  function quiet(p) {
+    var h = p.querySelector(".hag"); if (!h) return;
+    [].forEach.call(h.querySelectorAll(".nums,[data-tpl=offer],[data-tpl=meet],[data-tpl=final]"), function (e) { e.remove(); });
+    [].forEach.call(h.querySelectorAll("li"), function (l) { if (/meet in the middle/.test(l.textContent)) l.remove(); });
   }
   /* the short answer for someone reselling: good, only at a lower price, or skip. Same rule as the phone alerts (flipcall.js) */
   function flipLine(p, fair) {

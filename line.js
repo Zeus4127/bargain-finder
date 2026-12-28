@@ -77,7 +77,9 @@
     if (b > g.W - 24) b = g.W;   // no sliver of a third colour at the edge
     if (d.flag) hs = '<i style="left:0;right:0;background:#A8281C"></i>';
     else if (d.fair) hs = '<i style="left:0;width:' + Math.max(0, a) + 'px;background:#1A7A4C"></i><i style="left:' + a + "px;width:" + (b - a) + 'px;background:#C8922A"></i><i style="left:' + b + 'px;right:0;background:#A8281C"></i>';
-    var s = step((g.phone ? 38 : 84) / k), v = Math.ceil(Math.max(0, V(-40)) / s) * s, xx, dark, half;
+    var s = step((g.phone ? 38 : 84) / k), wide = function () { var n = 0, q = Math.ceil(Math.max(0, V(0)) / s) * s; for (; X(q) < g.W; q += s) n = Math.max(n, short(q).length); return n * 7.8 + 6; };
+    while (g.phone && wide() > s * k) s = step(s * 1.01);   // "$15.4k" needs more room than "$15k"
+    var v = Math.ceil(Math.max(0, V(-40)) / s) * s, xx, dark, half;
     for (; (xx = X(v)) < g.W + 40; v += s) {
       dark = !d.flag && xx > a && xx < b ? " d" : "";
       half = X(v + s / 2);

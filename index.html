@@ -193,32 +193,35 @@ html[data-lay="compact"] .tile{height:200px}
       var whyH = pick.length ? '<ul class="why v-why">' + pick.map(function (w) { return '<li class="' + (w[0] === "bad" ? "bad" : w[0] === "warn" ? "warn" : w[0] === "good" ? "good" : "") + '">' + esc(plain(w[1], x)) + "</li>"; }).join("") + "</ul>" : "";
       var how = flagged || x.cat === "car" ? "" : method(v); if (how && !pick.some(function (w) { return w[1].indexOf(how.slice(1, 40)) > -1; })) whyH += '<p class="v-how"><b>How:</b> ' + esc(plain(how, x)) + "</p>";
       var more = '<p class="v-more"><a href="flip-pro.html" id="dMore">Reselling it? See the profit after costs</a></p>' + (v.fair ? '<p class="v-more">Fair price means a private sale. Auctions usually sell for less.</p>' : "");
-      var h, cls = "", word, broke = false;
+      var h, cls = "", word, broke = false, hold = BF.held(x, v), holdH = hold ? '<div class="n2"><div class="no"><span>' + (hold === "Don't" ? "Offer" : "Before you offer") + '</span><b>' + esc(hold) + '</b></div></div>' : "";
       if (v.fair && noPrice && !flagged) {
         word = "Add the price";
-        h = '<p class="tk-k">No real asking price yet' + (conf ? " <span>(" + esc(conf.toLowerCase()) + ")</span>" : "") + '</p><p class="v-hero">Worth about ' + money(v.fair) + '</p><p class="v-sub">Ask the seller what they want for it</p>' +
-          (v.offer ? '<div class="n2"><div><span>Offer</span><b>' + money(v.offer) + "</b></div></div>" : "") + whyH + more;
+        h = '<p class="tk-k">No real asking price yet' + (conf ? " <span>(" + esc(conf.toLowerCase()) + ")</span>" : "") + '</p><p class="v-hero">Worth about ' + money(v.fair) + '</p>' + (hold ? "" : '<p class="v-sub">Ask the seller what they want for it</p>') +
+          (hold ? holdH + (v.advice ? '<p class="v-adv">' + esc(sentences(v.advice, 120)) + "</p>" : "") : v.offer ? '<div class="n2"><div><span>Offer</span><b>' + money(v.offer) + "</b></div></div>" : "") + whyH + more;
       } else if (v.fair && price) {
         var r = price / v.fair, gap = Math.abs(price - v.fair), diff = Math.round((r - 1) * 100);
         cls = r <= 0.95 ? "good" : r >= 1.06 ? "bad" : "";
         word = r <= 0.95 ? "Below market" : r >= 1.06 ? "Above market" : "Fair price";
         var lbl = diff === 0 ? "Right on the fair price" : money(gap) + " (" + Math.abs(diff) + "%) " + (diff < 0 ? "under" : "over") + " the fair price";
-        broke = !flagged && !!v.broken;
+        broke = !flagged && !v.hold && !!v.broken;
         if (flagged) { cls = "bad"; word = "Walk away"; lbl = "Red flag: cheap for a reason"; }
         if (broke) { cls = ""; word = "Repairs first"; lbl = "Worth about " + money(v.fair) + " if it ran properly"; }
+        var held = v.hold && v.hold !== "Don't" ? v.hold : "";   /* money owing or a write-off: what to check first, never an offer */
         h = '<p class="tk-k">The verdict' + (conf && !flagged ? " <span>(" + esc(conf.toLowerCase()) + ")</span>" : "") + '</p><p class="v-hero">' + esc(word) + "</p>" +
           '<p class="v-sub">' + esc(lbl) + "</p>" +
-          '<div class="n2">' + (broke ? '<div><span>Offer</span><b>Get a repair quote</b></div>' : flagged ? '<div class="no"><span>Offer</span><b>Don\'t</b></div>' : '<div><span>Offer</span><b>' + (v.offer ? money(v.offer) : "-") + "</b></div>") + (v.walk && !flagged && !broke ? '<div><span>Walk away over</span><b>' + money(v.walk) + '</b></div>' : '') + "</div>" +
+          '<div class="n2">' + (held ? '<div class="no"><span>Before you offer</span><b>' + esc(held) + '</b></div>' : broke ? '<div><span>Offer</span><b>Get a repair quote</b></div>' : flagged || v.hold ? '<div class="no"><span>Offer</span><b>Don\'t</b></div>' : '<div><span>Offer</span><b>' + (v.offer ? money(v.offer) : "-") + "</b></div>") + (v.walk && !flagged && !v.hold && !broke ? '<div><span>Walk away over</span><b>' + money(v.walk) + '</b></div>' : '') + "</div>" +
           (v.advice && !(flagged && /^Yes/.test(v.advice)) ? '<p class="v-adv">' + esc(sentences(v.advice, 120)) + "</p>" : "") + whyH + more;
       } else {
         word = vd ? vd.charAt(0) + vd.slice(1).toLowerCase() : "Need more info";
-        h = '<p class="tk-k">The verdict</p><p class="v-hero">' + esc(word) + "</p>" + '<p class="v-adv">' + (v.fair ? esc(sentences(v.advice || "", 160)) : missing(x, v)) + "</p>" + more;
+        h = '<p class="tk-k">The verdict</p><p class="v-hero">' + esc(word) + "</p>" + holdH + '<p class="v-adv">' + (v.fair ? esc(sentences(v.advice || "", 160)) : missing(x, v)) + "</p>" + more;
       }
       out.className = "vd " + cls;
       out.innerHTML = h;
-      PriceLine.show({ scene: PriceLine.pick(x), ask: price, fair: v.fair, offer: broke ? 0 : v.offer, flag: flagged, broke: broke, word: word, sample: isEx, year: x.year }, true);
-      $("dMore").onclick = function () { try { localStorage.setItem("bf_web_paste", t);   // take this ad's numbers to the profit page
-        if (v.fair && price >= 300) sessionStorage.setItem("bf_resell", JSON.stringify({ buy: price, sell: v.fair, cat: x.moto ? "bike" : x.cat, eng: window.QDUTY && !x.moto ? QDUTY(price, t).engine : null, name: [x.year, name(x)].filter(Boolean).join(" ") })); else sessionStorage.removeItem("bf_resell"); } catch (er) {} };
+      PriceLine.show({ scene: PriceLine.pick(x), ask: price, fair: v.fair, offer: broke || v.hold ? 0 : v.offer, flag: flagged, broke: broke, word: word, sample: isEx, year: x.year }, true);
+      /* take this ad to the profit page in the link itself, so a new tab or a reload keeps it. Always send the red flag, even when we have no price */
+      var ad = { hold: hold || (v.broken || (x.flags && x.flags.broken) ? "Get a repair quote" : flagged ? "Don't" : ""), buy: price >= 300 ? price : 0, sell: v.fair || 0, cat: x.moto ? "bike" : x.cat, eng: window.QDUTY && !x.moto ? QDUTY(price, t).engine : null, name: name(x) ? [x.year, name(x)].filter(Boolean).join(" ") : "" };
+      $("dMore").href = "flip-pro.html#ad=" + encodeURIComponent(JSON.stringify(ad));
+      $("dMore").onclick = function () { try { localStorage.setItem("bf_web_paste", t); } catch (er) {} };
     }).catch(function () { out.innerHTML = '<p class="idle">Couldn\'t load the checker. <a href="app.html">Open the full checker</a></p>'; });
   }
   PriceLine.init({ scene: "ute", ask: 27500, fair: 35500, offer: 25600, word: "Below market", sample: true });

@@ -141,7 +141,7 @@
         var stop = f.filter(function (q) { return q.level === "stop"; })[0];
         v.why = f.map(function (q) { return ["warn", q.msg]; }).concat(v.why || []);
         v.trouble = f;
-        if (stop && v.fair && !(v.why || []).some(function (w) { return w[0] === "bad"; }) && !/^ADD THE PRICE/i.test(v.verdict || "")) {
+        if (stop && v.fair && !v.hold && !(v.why || []).some(function (w) { return w[0] === "bad"; }) && !/^ADD THE PRICE/i.test(v.verdict || "")) {
           v.verdict = "REPAIRS FIRST"; v.cls = "wr"; v.broken = stop.key;
           v.advice = stop.msg + " The fair price is for one that runs. Get a repair quote before you offer anything.";
         }
