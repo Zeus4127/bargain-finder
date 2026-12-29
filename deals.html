@@ -115,7 +115,7 @@ html[data-photo="off"] .ph img{opacity:0}
  #addBtn{min-height:48px}
 }
 </style>
-<link rel="stylesheet" href="pages-line.css"><link rel="stylesheet" href="pro-pro.css"></head>
+<link rel="stylesheet" href="pages-line.css"><link rel="stylesheet" href="pro-pro.css?v=14i3"></head>
 <body class="over pl-sub">
 
 
@@ -156,7 +156,7 @@ html[data-photo="off"] .ph img{opacity:0}
 <script src="engine.js"></script>
 <script src="flippro.js"></script>
 <script src="adcheck.js"></script>
-<script src="undermarket.js"></script><script src="held.js"></script><script src="pro-pro.js"></script>
+<script src="undermarket.js?v=14i3"></script><script src="held.js"></script><script src="pro-pro.js?v=14i3"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -206,10 +206,14 @@ html[data-photo="off"] .ph img{opacity:0}
       var under = fair ? 1 - x.price / fair : null, drop = x.first > x.price ? x.first - x.price : 0;
       if (e && e.moto) r.cat = "bike";   // the engine knows side-by-sides and quads even when the words don't say "bike"
       else if (e && e.cat === "car" && ["car", "caravan", "boat", "trailer", "bike"].indexOf(r.cat) < 0) r.cat = "car";
-      return { x: x, r: r, e: e, n: n, fair: fair, from: from, conf: r.value ? r.conf : g && g.conf, under: under, drop: drop,
+      var hd = window.BFPro && BFPro.honestyDetail ? BFPro.honestyDetail({ title: x.title, text: x.text, ask: x.price }) : { kind: "", msg: "" };
+      var isMajor = r.tier === "careful" || (r.flags || []).some(function (k) { return /^(wovr|stolen|finance|scam|nopapers|flood)$/.test(k); }) || hd.kind === "redflag";
+      var heldKind = isMajor ? "redflag" : hd.kind;
+      var isHeld = isMajor || !!heldKind;
+      return { x: x, r: r, e: e, n: n, fair: isHeld ? null : fair, from: isHeld ? "" : from, conf: r.value ? r.conf : g && g.conf, under: isHeld ? null : under, drop: drop,
         year: e && e.year, km: e && e.km, town: x.loc || "", dist: r.km, distGuess: r.kmGuess, cat: r.cat || (e && e.cat === "car" ? "car" : "other"),
-        profit: r.value ? r.profit : null, roi: r.value ? r.roi : null, flags: r.flags || [], star: r.tier === "BUY",
-        major: r.tier === "careful" || (r.flags || []).some(function (k) { return /^(wovr|stolen|finance|scam|nopapers|flood)$/.test(k); }) || !!(window.BFPro && BFPro.honestyBlock({ title: x.title, text: x.text, ask: x.price })) };
+        profit: isHeld ? null : (r.value ? r.profit : null), roi: isHeld ? null : (r.value ? r.roi : null), flags: r.flags || [], star: !isHeld && r.tier === "BUY",
+        major: isHeld, heldKind: heldKind };
     });
   }
 
@@ -242,8 +246,8 @@ html[data-photo="off"] .ph img{opacity:0}
     var u = d.under, cls = d.major ? "flag" : u == null ? "none" : u >= 0.05 ? "good" : u > -0.05 ? "fair" : "bad";
     var gap = d.fair ? Math.abs(d.fair - d.x.price) : 0, pct = u == null ? 0 : Math.round(Math.abs(u) * 100);
     // the saving leads; asking and fair price sit under it. Cheap because something is wrong is never shown as a green deal.
-    var big = d.major ? "Red flag" : u == null ? "No value yet" : Math.abs(u) < 0.05 ? "Fair price" : pct + "% " + (u > 0 ? "under" : "over");
-    var sub = d.major ? "Cheap for a reason" : u == null ? "Add sold prices in Flip Pro" : gap < 100 ? "Right on market" : money(gap) + (u > 0 ? " under" : " over") + " market";
+    var big = d.heldKind === "placeholder" ? "Ask seller" : d.heldKind === "rare" ? "Rare special" : d.major ? "Red flag" : u == null ? "No value yet" : Math.abs(u) < 0.05 ? "Fair price" : pct + "% " + (u > 0 ? "under" : "over");
+    var sub = d.heldKind === "placeholder" ? "Placeholder price — ask seller" : d.heldKind === "rare" ? "Needs verified local comps" : d.major ? "Cheap for a reason" : u == null ? "Add sold prices in Flip Pro" : gap < 100 ? "Right on market" : money(gap) + (u > 0 ? " under" : " over") + " market";
     var facts = [d.year ? d.year : "", d.km ? "" + d.km.toLocaleString("en-AU") + " km" : "", d.town ? esc(d.town) : "", d.dist != null ? (d.dist < 5 ? "Local" : (d.distGuess ? "about " : "") + d.dist + " km away") : ""].filter(Boolean);
     var note = d.profit != null ? "Flip it: <b>" + UM.pct(d.roi) + " profit, about " + money(d.profit) + "</b> after costs"
       : d.from === "guide" ? (d.conf === "low" ? "Rough guess: compare it with a few similar listings." : "") : "";
@@ -252,8 +256,8 @@ html[data-photo="off"] .ph img{opacity:0}
     var title = esc(d.x.title.replace(/\s*\d{1,3},?\d{3}\s?km\b/i, "").replace(/\s+(statutory|repairable) write-?off\b/i, "")).replace(/(\S+-\S+)/g, '<span class="nb">$1</span>');
     var ageBadge = window.BFPro ? BFPro.renderAgeBadge(d.x) : "";
     var proBlock = window.BFPro ? '<div class="bfp-card-pro">' +
-      BFPro.renderCompBand({ id: d.x.id, title: d.x.title, text: d.x.text, ask: d.x.price, fair: d.fair, cat: d.cat, distKm: d.dist, major: d.major, held: d.r && d.r.hold, from: d.from }) +
-      BFPro.renderHaggleCard({ id: d.x.id, title: d.x.title, text: d.x.text, town: d.town, ask: d.x.price, fair: d.fair, cat: d.cat, distKm: d.dist, major: d.major, held: d.r && d.r.hold }) +
+      BFPro.renderCompBand({ id: d.x.id, title: d.x.title, text: d.x.text, ask: d.x.price, fair: d.fair, cat: d.cat, distKm: d.dist, major: d.heldKind === "redflag", held: d.r && d.r.hold, from: d.from }) +
+      BFPro.renderHaggleCard({ id: d.x.id, title: d.x.title, text: d.x.text, town: d.town, ask: d.x.price, fair: d.fair, cat: d.cat, distKm: d.dist, major: d.heldKind === "redflag", held: d.r && d.r.hold }) +
       "</div>" : "";
     return '<article class="card dc ' + cls + '"><div class="ph' + (pf ? "" : " noph") + '">' + (pf ? '<img src="media/' + pf + '.webp" alt="" loading="lazy">' : '<span class="tn">' + typeName(pr, d.e) + "</span>") +
       (d.drop ? '<span class="drop">▼ Down ' + money(d.drop) + "</span>" : "") + "</div>" +
@@ -262,7 +266,7 @@ html[data-photo="off"] .ph img{opacity:0}
       (ageBadge ? '<div class="bfp-meta-row">' + ageBadge + "</div>" : "") +
       (d.flags.length ? '<div class="flags">' + d.flags.map(function (k) { return "<span>" + esc(FLAG[k] || k) + "</span>"; }).join("") + "</div>" : "") +
       (d.drop ? '<p class="note dn">' + esc(UM.priceNote(d.x)) + "</p>" : "") + '<p class="note">' + note + "</p></div>" +
-      '<div class="deal"><b class="dv">' + big + '</b><span class="dw">' + sub + '</span><span class="pr">Asking <b>' + money(d.x.price) + "</b> · Fair <b>" + (d.fair ? money(d.fair) : "?") + "</b></span></div>" +
+      '<div class="deal"><b class="dv">' + big + '</b><span class="dw">' + sub + '</span><span class="pr">Asking <b>' + money(d.x.price) + "</b> · " + (d.major ? 'Price <b>Held</b>' : 'Fair <b>' + (d.fair ? money(d.fair) : "?") + '</b>') + "</span></div>" +
       '<div class="acts"><button class="btn sm" data-check="' + d.n + '"><span class="t-l">Check it in full</span><span class="t-s">Check it \u2192</span></button>' + link + (examples ? "" : '<button class="btn line sm" data-gone="' + esc(d.x.id) + '" aria-label="Remove ' + esc(d.x.title) + '">Gone</button>') + "</div>" + proBlock + "</article>";
   }
 
@@ -326,7 +330,7 @@ html[data-photo="off"] .ph img{opacity:0}
   chipsUI(); $("exBtn").onclick();
   // checking an example saves it, so a list holding nothing but examples still shows the examples
   if (items.length && !items.every(function (i) { return examples.some(function (x) { return x.price === i.price && same(x.title) === same(i.title); }); })) $("exBtn").onclick();
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (r) { if (r && r.update) return r.update(); }).catch(function () {});
 })();
 </script>
 </body>

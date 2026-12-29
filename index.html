@@ -13,7 +13,7 @@
 <link rel="preload" as="image" href="media/line-ute2.webp" imagesrcset="media/line-ute2-1400.webp 1400w, media/line-ute2.webp 2400w" imagesizes="(max-width:700px) 700px, 100vw" fetchpriority="high">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="line.css">
-<link rel="stylesheet" href="pro-pro.css">
+<link rel="stylesheet" href="pro-pro.css?v=14i3">
 <script>try{if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)location.replace("app.html")}catch(e){}</script>
 <script src="site.js"></script>
 <script src="line.js"></script>
@@ -196,10 +196,33 @@ html[data-lay="compact"] .tile{height:200px}
       var how = flagged || x.cat === "car" ? "" : method(v); if (how && !pick.some(function (w) { return w[1].indexOf(how.slice(1, 40)) > -1; })) whyH += '<p class="v-how"><b>How:</b> ' + esc(plain(how, x)) + "</p>";
       var more = '<p class="v-more"><a href="flip-pro.html" id="dMore">Reselling it? See the profit after costs</a></p>' + (v.fair ? '<p class="v-more">Fair price means a private sale. Auctions usually sell for less.</p>' : "");
       var h, cls = "", word, broke = false, hold = BF.held(x, v), holdH = hold ? '<div class="n2"><div class="no"><span>' + (hold === "Don't" ? "Offer" : "Before you offer") + '</span><b>' + esc(hold) + '</b></div></div>' : "";
-      if (v.fair && noPrice && !flagged) {
+      var rawAsk = Number(x.price || x.ask || 0);
+      var firstLine = t.split(/\r?\n/)[0] || "";
+      var hd = (window.BFPro && BFPro.honestyDetail) ? BFPro.honestyDetail({ title: firstLine, text: t, ask: rawAsk, major: flagged, held: !!hold }) : { kind: "", msg: "" };
+      if (hd.kind === "redflag") {
+        flagged = true;
+        hold = hold || "Don't";
+        cls = "bad";
+        word = "Walk away";
+        var rfLbl = "Red flag: cheap for a reason";
+        h = '<p class="tk-k">The verdict</p><p class="v-hero">' + esc(word) + "</p>" +
+          '<p class="v-sub">' + esc(rfLbl) + "</p>" +
+          '<div class="n2"><div class="no"><span>' + (hold === "Don't" ? "Offer" : "Before you offer") + '</span><b>' + esc(hold) + '</b></div></div>' +
+          '<p class="v-adv">' + esc(hd.msg) + "</p>" + whyH + more;
+      } else if (hd.kind === "rare") {
+        hold = "Held";
+        cls = "";
+        word = "Rare special";
+        h = '<p class="tk-k">The verdict</p><p class="v-hero">' + esc(word) + "</p>" +
+          '<p class="v-sub">Needs verified local comps — price held</p>' +
+          '<div class="n2"><div class="no"><span>Before you offer</span><b>Held</b></div></div>' +
+          '<p class="v-adv">' + esc(hd.msg) + "</p>" + more;
+      } else if (hd.kind === "placeholder" || (v.fair && noPrice && !flagged)) {
+        hold = hold || (hd.kind === "placeholder" ? "Ask seller" : "");
         word = "Add the price";
-        h = '<p class="tk-k">No real asking price yet' + (conf ? " <span>(" + esc(conf.toLowerCase()) + ")</span>" : "") + '</p><p class="v-hero">Worth about ' + money(v.fair) + '</p>' + (hold ? "" : '<p class="v-sub">Ask the seller what they want for it</p>') +
-          (hold ? holdH + (v.advice ? '<p class="v-adv">' + esc(sentences(v.advice, 120)) + "</p>" : "") : v.offer ? '<div class="n2"><div><span>Offer</span><b>' + money(v.offer) + "</b></div></div>" : "") + whyH + more;
+        h = '<p class="tk-k">No real asking price yet' + (conf ? " <span>(" + esc(conf.toLowerCase()) + ")</span>" : "") + '</p><p class="v-hero">' + (hd.kind === "placeholder" ? "Ask the seller" : "Worth about " + money(v.fair)) + '</p><p class="v-sub">Ask the seller what they want for it</p>' +
+          '<div class="n2"><div class="no"><span>Before you offer</span><b>Ask seller</b></div></div>' +
+          (hd.msg ? '<p class="v-adv">' + esc(hd.msg) + "</p>" : "") + whyH + more;
       } else if (v.fair && price) {
         var r = price / v.fair, gap = Math.abs(price - v.fair), diff = Math.round((r - 1) * 100);
         cls = r <= 0.95 ? "good" : r >= 1.06 ? "bad" : "";
@@ -219,9 +242,10 @@ html[data-lay="compact"] .tile{height:200px}
       }
       out.className = "vd " + cls;
       out.innerHTML = h;
-      PriceLine.show({ scene: PriceLine.pick(x), ask: price, fair: v.fair, offer: broke || v.hold ? 0 : v.offer, flag: flagged, broke: broke, word: word, sample: isEx, year: x.year }, true);
+      var suppressLine = !!hd.kind;
+      PriceLine.show({ scene: PriceLine.pick(x), ask: suppressLine ? 0 : price, fair: suppressLine ? 0 : v.fair, offer: suppressLine || broke || v.hold || flagged ? 0 : v.offer, flag: flagged, broke: broke, word: word, sample: isEx, year: x.year }, true);
       /* take this ad to the profit page in the link itself, so a new tab or a reload keeps it. Always send the red flag, even when we have no price */
-      var ad = { hold: hold || (v.broken || (x.flags && x.flags.broken) ? "Get a repair quote" : flagged ? "Don't" : ""), buy: price >= 300 ? price : 0, sell: v.fair || 0, cat: x.moto ? "bike" : x.cat, eng: window.QDUTY && !x.moto ? QDUTY(price, t).engine : null, name: name(x) ? [x.year, name(x)].filter(Boolean).join(" ") : "" };
+      var ad = { hold: hold || (v.broken || (x.flags && x.flags.broken) ? "Get a repair quote" : flagged ? "Don't" : ""), buy: suppressLine ? 0 : (price >= 300 ? price : 0), sell: suppressLine ? 0 : (v.fair || 0), cat: x.moto ? "bike" : x.cat, eng: window.QDUTY && !x.moto ? QDUTY(price, t).engine : null, name: name(x) ? [x.year, name(x)].filter(Boolean).join(" ") : "" };
       $("dMore").href = "flip-pro.html#ad=" + encodeURIComponent(JSON.stringify(ad));
       $("dMore").onclick = function () { try { localStorage.setItem("bf_web_paste", t); } catch (er) {} };
     }).catch(function () { out.innerHTML = '<p class="idle">Couldn\'t load the checker. <a href="app.html">Open the full checker</a></p>'; });
@@ -233,12 +257,12 @@ html[data-lay="compact"] .tile{height:200px}
     ["pointerdown", "keydown", "touchstart", "scroll"].forEach(function (ev) { addEventListener(ev, warm, { passive: true, once: true }); }); }
 })();
 </script>
-<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});</script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (r) { if (r && r.update) return r.update(); }).catch(function () {});</script>
 <script>
 /* the first tap in the box picks up the whole sample ad, so a paste or typing replaces it */
 (function(){var t=document.getElementById("dText"),was=t.value;t.addEventListener("focus",function(){if(t.value===was)setTimeout(function(){t.select()},0)},{once:true})})();
 </script>
 <script src="duty.js"></script>
-<script src="pro-pro.js"></script>
+<script src="pro-pro.js?v=14i3"></script>
 </body>
 </html>
