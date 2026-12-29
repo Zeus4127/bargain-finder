@@ -1,10 +1,10 @@
-Stock photos and videos for the Bargain Finder front page, from Pexels (pexels.com), downloaded 16 Nov 2026 with zac's OK.
+Stock photos and videos for the Bargain Finder front page, from Pexels (pexels.com), downloaded 16 Nov 2026.
 Pexels licence: free for commercial use, no attribution required (pexels.com/license). Raw files are in media_raw\, compressed copies in media\.
 Photos (Pexels ids): 8229756 hero road, 38212765 caravan road, 35751901 Tenterfield road, 32915493 + 17147177 utes, 3927311 + 37114015 caravans,
 15267106 boat, 37517717 trailer hitch, 20296343 motorbike, 9229821 mower, 6870295 mechanic, 7144207 keys handshake, 97075 car key.
 Videos (Pexels ids): 27025794 outback drive, 8152829 caravan dirt road, 8987018 man inspecting a car.
 Added 17 Nov 2026 (Pexels ids): 3809175 Rolex, 20706251 Dodge Challenger, 24589327 Corvette, 5028193 Toyota 86 at night, 27639784 white sports car, 19133798 RZR Turbo R, 12608565 RZR in sand (hero), 9718176 motocross, 14585894 + 35112800 dune buggies.
-Added 24 Nov 2026 with zac OK ("Yes, start fixes") (Pexels ids): 37934196 4WD at Rainbow Beach QLD (ute-4wd-qld), 12231771 tray-back ute at Rosebank NSW (ute-tray-nsw, cropped), 14936593 brass and coins (collect-brass).
+Added 24 Nov 2026 (Pexels ids): 37934196 4WD at Rainbow Beach QLD (ute-4wd-qld), 12231771 tray-back ute at Rosebank NSW (ute-tray-nsw, cropped), 14936593 brass and coins (collect-brass).
 Removed from media 24 Nov: ute-ranger.webp (Ford badge) -> media_unused\.
 Added 25 Nov 2026 (Pexels ids, free licence): 16530753 Isuzu D-Max (ute-dmax), 15244414 Mitsubishi Triton/L200 in Victoria, plate blurred (ute-triton), 37436475 quad bike (quad-red), 14088842 jet ski (jetski), 8957803 tinnie in Tasmania (boat-tinnie-tas), 7163672 caravan in hills at sunset (caravan-sunset).
 Added 25 Nov 2026 (6.4 redesign): caravan-day.webp = the sunny caravan-lake photo above (Pexels, already in media_raw\caravan-lake.jpg), with the brand names, number plate, spare-tyre logo and the child in the window blurred (tools: _review_2026-11-25_redesign\tools\make_caravan_day.py). Used for the Caravans header, caravan cards and the van check, labelled Stock photo. No new download used. Photos are swappable.

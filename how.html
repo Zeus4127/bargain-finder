@@ -4,187 +4,59 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How we price it · Bargain Finder</title>
-<meta name="description" content="How Bargain Finder works out a fair price, checks it against real sales, and how it keeps itself honest.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><meta name="theme-color" content="#9C3D1F">
-<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="pages.css">
+<title>How it works · Bargain Finder</title>
+<meta name="description" content="What Bargain Finder does right now: search links, saved listings, buyer checklists, and official Queensland statutory costs.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#1F4D3A">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="pages-line.css">
+<script src="honest-store.js"></script>
 <script src="site.js"></script>
-<style>
-.hh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:1rem 20px}.hh>div{grid-column:span 2}
-.hh h1{font-size:clamp(2.3rem,3.8vw,3.6rem);max-width:12.5em}
-.hh .lead{max-width:27rem;margin:0 0 .3rem;font-size:1.08rem;text-wrap:balance}
-/* one real ad, start to finish */
-.story{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto 1fr;gap:0 20px;margin-top:1.7rem}
-.st{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;padding:22px 24px 24px}
-.st h2{display:flex;align-items:center;gap:.7rem;font-size:1.6rem}
-.st h2 i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--gum);color:#fff;font:800 1.05rem/1 "BF Text";letter-spacing:0}
-.st>p{margin-top:.65rem;color:var(--mute);font-size:1rem;line-height:1.45}
-.st-v{display:flex;flex-direction:column;padding-top:1.1rem}
-.ad{flex:0 0 auto;display:grid;align-content:start;gap:.05rem;min-height:8.6rem;background:var(--field);border-radius:14px;box-shadow:inset 0 0 0 1.5px rgba(30,27,24,.34),inset 0 2px 5px rgba(30,27,24,.07);padding:.8rem 1rem;font:500 1.04rem/1.5 "BF Text"}
-.st-l{font:800 .78rem "BF Text";letter-spacing:.14em;text-transform:uppercase;margin:1.05rem 0 .5rem}
-.chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
-.chips li{background:rgba(31,77,58,.13);border-radius:99px;padding:.34rem .78rem;font:700 .92rem/1.2 "BF Text"}
-.st-ph{aspect-ratio:1600/977;border-radius:14px;box-shadow:none;margin:0}
-.wl li{background:rgba(156,61,31,.11);color:#7A2C14}
-@media (max-width:1259px){.wlk,.wl,.tl-l,.tl .lg-only{display:none}.tl{grid-template-columns:minmax(0,.72fr) minmax(0,1.3fr);column-gap:40px!important}.tl>div{grid-template-columns:2.6rem 1fr}.trust{margin-top:2.8rem}.tl>div{padding:.75rem 0}.tl-h .btn{margin-top:.9rem}}
-.okline{margin-top:.75rem;font-weight:750;font-size:.96rem;color:var(--good)}
-.st-ph .cap{padding:34px 14px 10px;font-size:.9rem}
-.quote{margin-top:.2rem;padding-left:.9rem;border-left:3px solid var(--brass);font-size:.98rem;line-height:1.45}
-/* the answer card is gum green, like every answer on the site */
-.st.res{background:var(--gum);color:#fff;box-shadow:var(--sh2)}
-.st.res h2,.st.res>p{color:#fff}
-.st.res h2 i{background:#fff;color:var(--gum)}
-.vd-w{font:900 clamp(2.1rem,3.2vw,3rem)/1 var(--hfont);letter-spacing:-.035em}
-.vd-s{font-weight:650;margin-top:.4rem}
-.st.res .meter{margin:1.25rem 3px .7rem;box-shadow:0 0 0 3px rgba(255,255,255,.94)}
-.st.res .meter-l{color:#fff}
-.vn{margin-top:auto;padding-top:.9rem}
-.vn div{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;padding:.48rem 0;border-top:1px solid rgba(255,255,255,.3)}
-.vn span{font-size:.98rem}.vn b{font:900 1.3rem/1.1 var(--hfont);letter-spacing:-.02em}
-/* how it stays honest */
-.trust{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;margin-top:3.6rem;align-items:stretch}
-.tl h2{margin-bottom:1.1rem}
-.tl div{padding:.95rem 0;border-top:1px solid var(--line)}
-.tl b{display:block;font:900 1.35rem/1.15 var(--hfont);letter-spacing:-.02em;margin-bottom:.2rem}
-.tl span{font-size:1rem;color:var(--mute);line-height:1.5}
-.tl .btn{margin-top:.9rem}
-.trust{grid-template-columns:1fr}
-.tl{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);column-gap:72px;align-items:start}.tl-h{grid-column:1;grid-row:1/4}.tl-h h2{font-size:clamp(2rem,3vw,2.8rem);margin-bottom:.8rem}.tl-l{color:var(--mute);font-size:1.05rem;line-height:1.5;max-width:26rem}.tl-h .btn{margin-top:1.3rem}.tl>div{grid-column:2;display:grid;grid-template-columns:3.2rem 1fr;column-gap:.4rem;padding:1.05rem 0}.tl>div:first-of-type{border-top:0;padding-top:.2rem}.tl>div::before{grid-row:1/3;font:900 1.6rem/1 var(--hfont);color:var(--accent)}.tl>div:nth-of-type(1)::before{content:"01"}.tl>div:nth-of-type(2)::before{content:"02"}.tl>div:nth-of-type(3)::before{content:"03"}
-/* against the other ways */
-.cmp{margin-top:3.6rem}.cmp.band-d{margin-top:3rem}
-.cmp h2{margin-bottom:1rem}
-.cmp table{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
-.cmp th,.cmp td{padding:.85rem 1.1rem;vertical-align:middle}
-.cmp tr:last-child td{border-bottom:0}
-.cmp th:last-child,.cmp td:last-child{background:rgba(31,77,58,.11)}
-.cmp td:first-child{font-weight:700}
-.cmp td.y{color:var(--good);font-weight:750}.cmp td.n{color:var(--bad);font-weight:600}
-.cmp .sm{display:none}
-p,td,li,span{text-wrap:pretty}
-@media (max-width:1259px){
- .hh{column-gap:14px}.story{gap:0 14px}.st{padding:18px 18px 20px}.st h2{font-size:1.35rem;gap:.55rem}.st h2 i{width:34px;height:34px}
- .st>p{font-size:.96rem}.ad{font-size:.98rem;padding:.7rem .85rem}.chips li{font-size:.88rem;padding:.3rem .65rem}
- .quote{font-size:.94rem}.vn span{font-size:.92rem}.vn b{font-size:1.15rem}
- .trust{gap:36px}.tl{column-gap:24px}
-}
-@media (max-width:999px){
- .hh{display:block}.hh h1{font-size:2rem}.hh .lead{margin-top:.6rem;font-size:1rem;max-width:none}
- .trust{margin-top:2.4rem}.cmp{margin-top:2.4rem}
-}
-@media (max-width:799px){
- .lg-only{display:none}
- .story{grid-template-columns:1fr;grid-template-rows:none;gap:12px;margin-top:1.1rem}
- .st{display:block;grid-row:auto;padding:16px 16px 18px}
- .st h2{font-size:1.4rem}
- .st>p{margin-top:.5rem}
- .st-v{padding-top:.85rem}
- .ad{min-height:0;line-height:1.4}
- .st-l{margin:.8rem 0 .45rem}
- .st-ph{aspect-ratio:auto;height:132px}.st-ph img{object-position:50% 30%}
- .vd-w{font-size:2.3rem}
- .trust{grid-template-columns:1fr;gap:16px}.tl{display:block}.st-ph{display:none}
- .tr-ph,.trust .kick,.cmp .kick,.tl .btn,.st-ph+.st-l{display:none}
- .quote{margin-top:.8rem}
- .trust,.cmp{margin-top:2rem}
- .tl div{padding:.65rem 0}.tl h2{margin-bottom:.6rem}.tl-l,.wlk,.wl{display:none}
- /* the table keeps all six rows and swaps to short answers */
- .cmp .lg{display:none}.cmp .sm{display:inline}
- .cmp table{table-layout:fixed}
- .cmp th,.cmp td{padding:.6rem .3rem;font-size:.92rem;text-align:center;line-height:1.25}
- .cmp th{font-size:.76rem;letter-spacing:.04em;vertical-align:bottom}
- .cmp th:first-child,.cmp td:first-child{width:39%;text-align:left;padding-left:.9rem}
- .cmp td:first-child{font-size:.94rem}
-}
-@media (min-width:1000px) and (max-width:1259px){.trust{margin-top:2.4rem}}
-</style>
-<link rel="stylesheet" href="pages-line.css"></head>
+</head>
 <body class="over pl-sub">
 <main>
-  <header class="banner bs ib" style="--bp:50% 60%;--bpm:68% 60%"><img src="media/v15-how-hero.webp" srcset="media/v15-how-hero-900.webp 900w, media/v15-how-hero.webp 2000w" sizes="(max-width:700px) 100vw, 1000px" alt="LandCruiser 80 Series with roof rack driving along a surf beach">
-    <div><p class="kick">How we price it</p><h1>From paste to price in three steps.</h1>
-    <p class="lead">No account and no upload. It all happens on your device, in about a second. <span class="lg-only">Here is one real ad, start to finish.</span></p></div>
+  <header class="banner bs ib" style="--bp:50% 60%;--bpm:68% 60%">
+    <img src="media/v15-how-hero-900.webp" srcset="media/v15-how-hero-900.webp 900w, media/v15-how-hero.webp 2000w" sizes="100vw" alt="Four-wheel drive with roof rack driving along a beach">
+    <div>
+      <p class="kick">How it works · updated 30 Dec 2026</p>
+      <h1>Only what is verified stays on the site.</h1>
+      <p class="lead">No accounts, no tracking, and nothing uploaded. Everything you save stays in your browser on your device.</p>
+    </div>
   </header>
-  <ol class="story">
-    <li class="card st">
-      <h2><i>1</i>Paste the ad</h2>
-      <p>Copy it straight from Marketplace, Gumtree, carsales or eBay. <span class="lg-only">It reads the details and spots warning words like "write-off" or "finance owing".</span></p>
-      <div class="st-v">
-        <div class="ad"><span>2016 Toyota Hilux SR5 4x4</span><span>$27,500</span><span>168,000&nbsp;km</span><span>Warwick,&nbsp;QLD</span></div>
-        <p class="st-l">What it read</p>
-        <ul class="chips" id="hwRead"><li>2016</li><li>Toyota HiLux</li><li>SR5</li><li>168,000&nbsp;km</li><li>Warwick</li><li>Asking $27,500</li></ul>
-        <p class="okline" id="hwFlags">✓ No warning words in this ad</p>
-        <p class="st-l wlk">Words it watches for</p>
-        <ul class="chips wl"><li>write-off</li><li>finance owing</li><li>no rego</li><li>needs work</li><li>swap</li></ul>
-      </div>
-    </li>
-    <li class="card st">
-      <h2><i>2</i>It works out the price</h2>
-      <p>It starts from the price guide for that model and trim, adjusts for age and kilometres, then checks it against any matching sales in 1,390 real car, ute and motorbike auction results. Caravans, boats and trailers have no auction results behind them, so those are estimates.</p>
-      <div class="st-v">
-        <figure class="photo st-ph"><img loading="lazy" decoding="async" src="media/hilux-sr5-2016.webp" srcset="media/hilux-sr5-2016-900.webp 900w, media/hilux-sr5-2016.webp 2000w" sizes="(max-width:700px) 100vw, 1000px" alt="White 2016 Toyota HiLux SR5 parked on an Australian street"><figcaption class="cap">A 2016 HiLux SR5, the model in the ad</figcaption></figure>
-        <p class="st-l">Its working, in its own words</p>
-        <p class="quote" id="hwWhy">New today about $67,000 for the SR5 trim. At 10 years old a car like this keeps about 55% of that with 168k km.</p>
-      </div>
-    </li>
-    <li class="card st res">
-      <h2><i>3</i>You get the price</h2>
-      <p>Below, fair or above market, with an opening offer, a walk-away line and any red flags.</p>
-      <div class="st-v">
-        <p class="vd-w" id="hwWord">Below market</p>
-        <p class="vd-s" id="hwSub">$8,000 (23%) under the fair price</p>
-        <div class="meter" aria-hidden="true"><i id="hwKnob" style="left:12.3%"></i></div><div class="meter-l" aria-hidden="true"><span>Below</span><span>Fair</span><span>Above</span></div>
-        <div class="vn"><div><span>Asking</span><b id="hwAsk">$27,500</b></div><div><span>Fair price</span><b id="hwFair">$35,500</b></div><div><span>Offer about</span><b id="hwOffer">$25,600</b></div><div><span>Walk away above</span><b id="hwWalk">$27,500</b></div></div>
-      </div>
-    </li>
-  </ol>
-  <section class="trust">
-    <div class="tl">
-      <header class="tl-h"><p class="kick">How it stays honest</p>
-      <h2>Built to be right, then checked.</h2>
-      <p class="tl-l">No guesswork dressed up as a number. Every price leans on what things really sold for.</p>
-      <a class="btn" href="index.html#top">Check a price</a></header>
-      <div><b>Cars, utes and bikes checked against real sales</b><span>Auction results, sold prices you add, and your own flips. <span class="lg-only">An asking price counts for about a third of a sale.</span></span></div>
-      <div><b>Tested on deals that sold</b><span>Every deal it flags is saved with what was known that day. Once about 30 have sold, it's scored against flagging nothing at all.</span></div>
-      <div><b>It learns from what sold</b><span>If things keep selling for less than it guessed, it adjusts<span class="lg-only">, but only after the fix proves itself on newer deals</span>.</span></div>
+
+  <aside class="bf-notice" role="note">
+    <b>Notice:</b> Automated estimates and ratings are off. Recorded past auction sales are shown on <a href="index.html#past-sales">Home</a> as plain facts only, not a valuation.
+  </aside>
+
+  <section class="bf-sec" aria-labelledby="nowH">
+    <div class="bf-sec-h">
+      <h2 id="nowH">What is active today</h2>
+    </div>
+    <div class="bf-places">
+      <article class="bf-place">
+        <h3>1. Places to search &amp; saved lists</h3>
+        <p>Open public Australian classifieds and auction sites directly, and store your own search URLs and listing links with the date read and notes.</p>
+        <div class="bf-pfoot"><small>Check dates per link</small><a href="deals.html">Saved lists &rarr;</a></div>
+      </article>
+      <article class="bf-place">
+        <h3>2. Plain buyer checklists</h3>
+        <p>Check finance owing on ppsr.gov.au, confirm QLD safety certificates, verify auction reserves, spot deposit-only ads, and inspect for wrecks or write-offs.</p>
+        <div class="bf-pfoot"><small>Zero guessed figures</small><a href="guides.html">Checklists &rarr;</a></div>
+      </article>
+      <article class="bf-place">
+        <h3>3. One QLD costs calculator</h3>
+        <p>Official Queensland vehicle registration duty, transfer fee, and safety certificate fees with links and the date each official page was read. You type all other costs.</p>
+        <div class="bf-pfoot"><small>Read 30 Dec 2026</small><a href="flip-pro.html">QLD costs &rarr;</a></div>
+      </article>
     </div>
   </section>
-  <section class="cmp bleed band-d" id="cmp">
-  <p class="kick">Side by side</p>
-  <h2>Against the other ways.</h2>
-  <table>
-    <tr><th></th><th><span class="lg">Guessing from other ads</span><span class="sm">Other ads</span></th><th><span class="lg">Asking on forums</span><span class="sm">Forums</span></th><th>Bargain Finder</th></tr>
-    <tr><td>Cars checked against real sold prices</td><td class="n" aria-label="No: Asking prices only"><span class="lg">✕ Asking prices only</span><span class="sm" aria-hidden="true">✕</span></td><td aria-label="Sometimes"><span class="lg">Sometimes</span><span class="sm" aria-hidden="true">Maybe</span></td><td class="y" aria-label="Yes for cars, utes and motorbikes: 1,390 auction results, and your own sales"><span class="lg">✓ 1,390 car, ute and bike auction results, and your sales</span><span class="sm" aria-hidden="true">✓</span></td></tr>
-    <tr><td>Time to an answer</td><td aria-label="An hour of scrolling"><span class="lg">An hour of scrolling</span><span class="sm" aria-hidden="true">1 hour</span></td><td aria-label="Hours, if anyone replies"><span class="lg">Hours, if anyone replies</span><span class="sm" aria-hidden="true">Hours</span></td><td class="y" aria-label="Yes: About a second"><span class="lg">✓ About a second</span><span class="sm" aria-hidden="true">✓ 1 sec</span></td></tr>
-    <tr><td>Offer and walk-away price</td><td class="n" aria-label="No: No"><span class="lg">✕ No</span><span class="sm" aria-hidden="true">✕</span></td><td class="n" aria-label="No: No"><span class="lg">✕ No</span><span class="sm" aria-hidden="true">✕</span></td><td class="y" aria-label="Yes: Both, every time"><span class="lg">✓ Both, every time</span><span class="sm" aria-hidden="true">✓</span></td></tr>
-    <tr><td>Red-flag check</td><td class="n" aria-label="No: No"><span class="lg">✕ No</span><span class="sm" aria-hidden="true">✕</span></td><td aria-label="If you're lucky"><span class="lg">If you're lucky</span><span class="sm" aria-hidden="true">Maybe</span></td><td class="y" aria-label="Yes: 11 kinds"><span class="lg">✓ 11 kinds</span><span class="sm" aria-hidden="true">✓ 11</span></td></tr>
-    <tr><td>Profit after every cost</td><td class="n" aria-label="No: No"><span class="lg">✕ No</span><span class="sm" aria-hidden="true">✕</span></td><td class="n" aria-label="No: No"><span class="lg">✕ No</span><span class="sm" aria-hidden="true">✕</span></td><td class="y" aria-label="Yes: Fees, duty, travel, repairs"><span class="lg">✓ Fees, duty, travel, repairs</span><span class="sm" aria-hidden="true">✓</span></td></tr>
-    <tr><td>Private</td><td class="y" aria-label="Yes: Yes"><span class="lg">✓ Yes</span><span class="sm" aria-hidden="true">✓</span></td><td class="n" aria-label="No: Public post"><span class="lg">✕ Public post</span><span class="sm" aria-hidden="true">✕</span></td><td class="y" aria-label="Yes: Nothing uploaded"><span class="lg">✓ Nothing uploaded</span><span class="sm" aria-hidden="true">✓</span></td></tr>
-  </table>
+
+  <section class="bf-sec card bf-calc-card" aria-labelledby="offH">
+    <h2 id="offH">Why automated ratings are paused</h2>
+    <p style="margin-top:.6rem">Earlier versions used estimated curves and mixed auction rows that could misstate what a vehicle sells for or miss major damage, reserve-not-met bids, and deposit-only ads. Rather than replace those guesses with softer guesses, all automated pricing and rating tools are turned off until real, verified sold data is ready.</p>
   </section>
 </main>
-<script>
-(function () {
-  "use strict";
-  var $ = function (id) { return document.getElementById(id); };
-  // the worked example is the live engine on the same ad the home page opens with, so the two can never disagree
-  BFS.load(BFS.ENGINE).then(function () {
-    var money = BFS.money, esc = BFS.esc, x = BF.parse("2016 Toyota Hilux SR5 4x4\n$27,500\n168,000 km\nWarwick, QLD"), v = BF.value(x, []), price = x.price || x.ask;
-    if (!v || !v.fair || !price) return;
-    var r = price / v.fair, diff = Math.round((r - 1) * 100), gap = Math.abs(price - v.fair);
-    $("hwWord").textContent = r <= 0.95 ? "Below market" : r >= 1.06 ? "Above market" : "Fair price";
-    $("hwSub").textContent = diff === 0 ? "Right on the fair price" : money(gap) + " (" + Math.abs(diff) + "%) " + (diff < 0 ? "under" : "over") + " the fair price";
-    $("hwAsk").textContent = money(price); $("hwFair").textContent = money(v.fair);
-    if (v.offer) $("hwOffer").textContent = money(v.offer);
-    if (v.walk) $("hwWalk").textContent = money(v.walk);
-    $("hwKnob").style.left = Math.max(6, Math.min(94, 50 + (r - 1) / 0.3 * 50)) + "%";
-    var read = [x.year, [x.make, x.model].filter(Boolean).join(" "), x.trim && x.trim.name, x.km ? Math.round(x.km).toLocaleString("en-AU") + " km" : "", x.loc, "Asking " + money(price)].filter(Boolean);
-    $("hwRead").innerHTML = read.map(function (t) { return "<li>" + esc(String(t)) + "</li>"; }).join("");
-    var bad = (v.why || []).filter(function (w) { return w && w[0] === "bad"; });
-    if (bad.length) { $("hwFlags").textContent = "! " + bad.length + " warning word" + (bad.length > 1 ? "s" : "") + " found"; $("hwFlags").style.color = "var(--bad)"; }
-    var why = (v.why || []).filter(function (w) { return w && w[0] === "info" && w[1]; })[0];
-    if (why) $("hwWhy").textContent = why[1];
-  }).catch(function () {});
-})();
-</script>
 </body>
 </html>

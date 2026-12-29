@@ -1,336 +1,279 @@
 <!doctype html>
-<html lang="en-AU" data-bf-noscramble>
+<html lang="en-AU">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#9C3D1F">
-<title>Deals board · Bargain Finder</title>
-<meta name="description" content="Paste your saved-search alerts and see every listing as a card: asking price, fair price, how far under market, price drops, km, year and town. Free, and nothing leaves your device.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
-<link rel="stylesheet" href="site.css"><script src="site.js"></script>
-<style>
-:root{--f:"BF Text",sans-serif}
-/* green band opener: what the board is, the totals, and the button to add your own */
-.sm-only,.nx-s{display:none}.t-s{display:none}
-.dt-row{display:flex;align-items:center;gap:1.1rem 2.6rem;flex-wrap:wrap;margin-top:1.1rem}
-.bsum{display:flex;flex-wrap:wrap;gap:8px 30px}
-.bsum span{font-size:.94rem;font-weight:600;color:#fff;white-space:nowrap}
-.bsum b{display:block;font:900 2rem/1 var(--hfont);letter-spacing:-.04em;color:#fff}
-.bsum .bb b{color:var(--brass-l)}
-.dt-ph{margin:0;height:200px;border-radius:20px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.3)}
-.dt-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
-html[data-photo="off"] .dt-ph{display:none}
-/* add your own listings (opens under the band) */
-.addbox{margin-top:18px;padding:20px 22px}
-.addbox label{display:block;font:800 .8rem "BF Text";letter-spacing:.14em;text-transform:uppercase;margin-bottom:.55rem}
-.addbox label span{font-weight:600;letter-spacing:0;text-transform:none;color:var(--mute);margin-left:.4rem}
-.prow{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin-top:.8rem}
-.msg{flex:1 1 16rem;font-size:.92rem;color:var(--mute)}
-/* filters */
-.bar{margin-top:16px;padding:10px 14px;display:flex;align-items:center;gap:.6rem 1rem}
-.chips{display:flex;flex-wrap:wrap;gap:.6rem .7rem;align-items:center;flex:1}
-.fchk{display:flex;gap:.55rem;align-items:center;font:700 .96rem "BF Text";margin-left:.5rem;white-space:nowrap;min-height:44px;cursor:pointer}
-.srt{display:flex;align-items:center;gap:.6rem;font:700 .96rem "BF Text";color:var(--mute);margin-left:auto;white-space:nowrap}
-#fBtn{display:none}
-.example{margin:.75rem 2px 0;font-size:.94rem;color:var(--mute)}
-.example b{color:var(--ink)}
-/* one listing = one row: photo, what it is, the saving, the button */
-.grid{display:grid;gap:12px;margin-top:.75rem}
-.dc{display:grid;grid-template-columns:186px 1fr 17.5rem auto;gap:0 28px;align-items:center;padding:10px 24px 10px 10px;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
-.dc:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
-html[data-depth="off"] .dc:hover{transform:none}
-.ph{position:relative;height:118px;background:var(--soft);overflow:hidden;border-radius:12px}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
-.dc .ph img[src*="v15-hilux"]{object-position:22% 72%}
-html[data-photo="off"] .ph img{opacity:0}
-.noph{background:var(--gum);display:flex;align-items:flex-end}.noph .tn{font:900 1.5rem/1 var(--hfont);color:#fff;padding:0 0 .8rem .9rem}
-.drop{position:absolute;left:8px;bottom:8px;border-radius:99px;background:var(--ink);color:#fff;padding:.42rem .7rem;font:800 .8rem/1 "BF Text"}
-.body h3{font-size:1.4rem;margin-bottom:.3rem}
-.lfacts{display:flex;flex-wrap:wrap;gap:.05rem 1.15rem;color:var(--mute);font-size:.98rem}
-.flags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.4rem}.flags span{background:var(--bad);color:#fff;border-radius:99px;padding:.3rem .65rem;font:700 .8rem/1.2 "BF Text"}
-.note{font-size:.92rem;color:var(--mute);margin-top:.2rem}.note b{color:var(--ink)}.note:empty{display:none}
-.deal{padding-left:28px;border-left:1px solid var(--line)}
-.deal .dv{display:block;font:800 1.7rem/1 "BF Text";letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--fair);white-space:nowrap}
-.dc.fair .dv{color:var(--ink)}.dc.good .dv{color:var(--good)}.dc.bad .dv,.dc.flag .dv{color:var(--bad)}.dc.none .dv{color:var(--mute)}
-.deal .dw{display:block;font:750 .98rem/1.3 "BF Text";margin-top:.2rem}
-.deal .pr{display:block;font-size:.94rem;color:var(--mute);margin-top:.3rem;white-space:nowrap}.deal .pr b{color:var(--ink);font-weight:750}
-.acts{display:flex;flex-direction:column;gap:.45rem;align-items:stretch}
-.moreRow{display:flex;justify-content:center;padding-top:.4rem}
-.legend{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;font-size:.92rem;color:var(--mute)}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.4rem}
-@media (min-width:1000px){.dh>div{max-width:min(56%,46rem)}.dh .bsum .bb{display:none}}
-/* quieter row buttons: one outlined action per row, the saving does the shouting */
-.acts [data-check]{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
-.acts [data-check]:hover{background:var(--accent);color:#fff}
-@media (min-width:1260px){.grid{gap:16px}.dc{grid-template-columns:200px minmax(0,1fr) 17rem auto;gap:0 32px}.ph{height:134px}}
-/* big screens: two columns of cards, bigger photos */
-@media (min-width:1300px){
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
- .dc{grid-template-columns:260px minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:0 24px;align-items:start;padding:10px 22px 14px 10px}
- .ph{grid-row:1/4;height:100%;min-height:196px}
- .body{grid-column:2;padding-top:6px}
- .ph{min-height:232px}
- .deal{grid-column:2;align-self:end;border-left:0;padding:.6rem 0 0;margin-top:.7rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .75rem}
- .deal .dw{margin:0}.deal .pr{flex:1 1 100%}
- .acts{grid-column:2;flex-direction:row;margin-top:.75rem}
-}
-/* the best deal gets the big card */
-.tlab{display:inline-block;background:var(--gum);color:#fff;border-radius:99px;padding:.36rem .8rem;font:800 .78rem/1 "BF Text";letter-spacing:.1em;text-transform:uppercase;margin-bottom:.6rem}
-.dc.top .body h3{font-size:1.9rem;line-height:1.08}
-.dc.top .deal .dv{font:800 2.7rem/1 "BF Text";letter-spacing:-.03em}
-@media (min-width:1300px){.dc.top .body h3{min-height:0}.dc.top{grid-column:1/-1;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);padding:12px 36px 22px 12px;column-gap:40px}.dc.top .ph{min-height:330px}.dc.top .body{padding-top:22px}.dc.top .lfacts{font-size:1.05rem}}
-@media (min-width:1000px) and (max-width:1299px){.dc.top{grid-template-columns:250px 1fr 14.2rem}.dc.top .ph{height:220px}.dc.top .body h3{font-size:1.32rem;text-wrap:balance}.tlab{white-space:nowrap;font-size:.72rem;letter-spacing:.08em;align-self:flex-start}.dc .note{text-wrap:pretty}.dc.top .deal .dv{font-size:2.4rem}}
-@media (max-width:999px){.dc.top{grid-template-columns:minmax(0,1fr)}.dc.top .ph{grid-column:1;height:200px}.dc.top .body{grid-column:1;padding-top:.75rem}.dc.top .body h3{font-size:1.4rem}.dc.top .deal .dv{font-size:2.1rem}}
-.empty{text-align:center;padding:3rem 1rem;color:var(--mute)}.empty h2{margin-bottom:.5rem}
-@media (min-width:1000px) and (max-width:1299px){
- .lg-only{display:none}
- .chips{flex-wrap:nowrap;gap:.5rem}.chips select,.srt select{font-size:.92rem;padding-left:.95rem;padding-right:2.1rem}.fchk{font-size:.92rem;margin-left:.3rem}.srt span{display:none}
- .bsum .bb{display:none}
- .dc{grid-template-columns:176px 1fr 15.4rem;gap:0 26px;padding:12px 22px 12px 12px;align-items:center}.ph{height:140px}
- .body h3{font-size:1.25rem}.deal{padding:0;border-left:0}.deal .dv{font-size:1.6rem}
- .acts{grid-column:3;padding:.65rem 0 0;border-left:0;flex-direction:row;align-self:start}.deal{align-self:end}
- .ph{grid-row:span 2}.body{grid-row:span 2;align-self:stretch;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line);padding-right:22px}
-}
-@media (max-width:999px){
- .lg-only,.nx-l{display:none}
- .dh .bsum span,.dh .bsum b{color:var(--ink)}.dh .bsum .bb b{color:var(--accent)}.dh #addBtn{background:var(--accent);color:#fff}.sm-only,.nx-s{display:inline}
- .dt-row{margin-top:1rem;gap:.9rem 1.4rem}.bsum{gap:6px 22px}.bsum b{font-size:1.7rem}.bsum .bb{display:none}
- .addbox{padding:16px 16px;margin-top:14px}.addbox label span{display:block;margin:.2rem 0 0}
- .bar{flex-wrap:wrap;padding:10px 12px;margin-top:14px}
- #fBtn{display:inline-flex;min-height:48px}.chips{display:none;order:3;flex:1 1 100%;grid-template-columns:1fr 1fr;gap:.5rem}.bar.open .chips{display:grid}
- .chips select,.srt select{width:100%;min-height:48px}.fchk{margin-left:.2rem;min-height:48px}
- .srt span{display:none}.srt select{max-width:56vw}
- .example{font-size:.9rem}
- .dc{grid-template-columns:112px minmax(0,1fr);gap:0 14px;padding:12px 12px 14px 10px;align-items:start}
- .ph{grid-column:1;height:96px;margin:0;grid-row:auto}.drop{left:5px;bottom:5px;padding:.3rem .45rem;font-size:.75rem;white-space:nowrap}
- .body{grid-column:2;padding:2px 0 0}.body h3{font-size:1.12rem;line-height:1.18}.lfacts{font-size:.9rem;gap:.1rem .8rem}
- .deal{grid-column:1/-1;border:0;padding:.6rem 2px 0;margin-top:.6rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:.18rem .7rem}
- .deal .dv{font-size:1.5rem}.deal .dw{margin:0}.deal .pr{margin:0;flex:1 1 100%}
- .acts{grid-column:1/-1;flex-direction:row;padding:0 2px;margin-top:.65rem}.acts .btn{flex:1;min-height:48px}
- .dc .note{display:none}
- .dc{position:relative}.t-l{display:none}.t-s{display:inline}
- .acts:has(>[data-check]:only-child){position:static;margin-top:.6rem;padding:0 2px}
- .acts:has(>[data-check]:only-child) [data-check]{flex:1;min-height:48px;padding:0 .9rem;background:transparent;box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent);font-weight:800;text-decoration:none}
- .deal .pr{font-size:.88rem}
- #addBtn{min-height:48px}
-}
-</style>
-<link rel="stylesheet" href="pages-line.css"><link rel="stylesheet" href="pro-pro.css?v=14i3"></head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saved searches and listings · Bargain Finder</title>
+<meta name="description" content="Keep your saved searches and saved listings with the date read and direct link to the original ad. Everything stays on your device.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#1F4D3A">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="pages-line.css">
+<script src="honest-store.js"></script>
+<script src="site.js"></script>
+</head>
 <body class="over pl-sub">
-
-
 <main>
-<header class="banner bs ib dh" style="--bp:50% 60%"><img src="media/v14-beach-troopy.webp" srcset="media/v14-beach-troopy-900.webp 900w, media/v14-beach-troopy.webp 2000w" sizes="(max-width:700px) 100vw, 1000px" alt="LandCruiser Troop Carrier parked on a wide beach at dusk">
-  <div>
-    <p class="kick">Deals board</p>
-    <h1>Your listings, best deal first.</h1>
-    <p class="lead">Paste <span class="lg-only">your saved-search alerts or </span>a list of ads. Each one gets a fair price and how far under market it is.<span class="lg-only"> Paste the same list again later and price drops are flagged.</span></p>
-    <div class="dt-row"><div class="bsum" id="bsum" aria-live="polite"></div><button class="btn sand" type="button" id="addBtn" aria-expanded="false" aria-controls="addbox">Add your own listings</button></div>
-  </div>
-</header>
+  <header class="banner bs ib" style="--bp:50% 60%">
+    <img src="media/v14-beach-troopy-900.webp" srcset="media/v14-beach-troopy-900.webp 900w, media/v14-beach-troopy.webp 2000w" sizes="100vw" alt="Four-wheel drive parked on a wide beach at dusk">
+    <div>
+      <p class="kick">Saved lists · data read 30 Dec 2026</p>
+      <h1>Saved searches and listings.</h1>
+      <p class="lead">Save your own search URLs and listing links with the date read and notes. Nothing leaves your device.</p>
+    </div>
+  </header>
 
-<div class="addbox card" id="addbox" hidden>
-  <form id="pasteF" autocomplete="off">
-    <label for="pasteT">Paste your listings <span>One per line, or a whole alert email</span></label>
-    <textarea class="field-box" id="pasteT" rows="3" required placeholder="2016 Hilux SR5 168,000 km $27,500 Warwick"></textarea>
-    <div class="prow"><button class="btn" type="submit">Add to the board</button><button class="btn line" type="button" id="exBtn">Show examples</button><span class="msg" id="msg" aria-live="polite">Nothing you paste leaves this device. The board shares its list with Flip Pro.</span></div>
-  </form>
-</div>
+  <aside class="bf-notice" role="note">
+    <b>Notice:</b> Automated estimates and ratings are off. Saved items from earlier visits keep their title, link, date and notes only.
+  </aside>
 
-<div class="bar card" id="bar">
-  <button class="btn line sm" type="button" id="fBtn" aria-expanded="false" aria-controls="chips">Filters</button>
-  <div class="chips" role="group" aria-label="Filters" id="chips"></div>
-  <label class="srt"><span>Sort</span><select id="sort" aria-label="Sort by"><option value="under">Most under market</option><option value="drop">Biggest drop</option><option value="cheap">Cheapest</option><option value="near">Nearest</option><option value="new">Newest</option></select></label>
-</div>
+  <section class="bf-sec" aria-labelledby="srchH">
+    <div class="bf-sec-h">
+      <h2 id="srchH">Saved searches</h2>
+      <span class="bf-meta">Check dates shown per link</span>
+    </div>
 
-<p class="example"><b id="count"></b> <span id="exNote" hidden><span class="nx-l">These are example listings with stock photos, to show how the board works.</span><span class="nx-s">Example listings with stock photos.</span> <a href="#addbox" id="addLink">Add your own</a> to replace them.</span><span class="nx-l"> Green is 5% or more under market, red is 5% or more over.</span></p>
-<div class="grid" id="grid" aria-live="polite"></div>
-<section class="card bfp-tracker" id="bfpTracker" aria-label="Flip profit tracker"></section>
+    <form class="card bf-calc-card" id="searchForm" autocomplete="off">
+      <div class="bf-form-grid">
+        <div class="bf-field">
+          <label for="sTitle">Search name</label>
+          <input id="sTitle" required placeholder="e.g. Dual-cab utes near Toowoomba">
+        </div>
+        <div class="bf-field">
+          <label for="sCat">Category</label>
+          <select id="sCat">
+            <option value="car">Cars &amp; utes</option>
+            <option value="bike">Motorbikes</option>
+            <option value="caravan">Caravans &amp; campers</option>
+            <option value="trailer">Trailers</option>
+            <option value="boat">Boats</option>
+            <option value="auction">Auctions</option>
+            <option value="all">General</option>
+          </select>
+        </div>
+        <div class="bf-field full">
+          <label for="sUrl">Search page URL (https://...)</label>
+          <input id="sUrl" type="url" required placeholder="https://www.gumtree.com.au/...">
+        </div>
+        <div class="bf-field full">
+          <label for="sNotes">Notes (optional)</label>
+          <input id="sNotes" placeholder="What to watch for when checking this search">
+        </div>
+      </div>
+      <div class="bf-actions">
+        <button class="btn sm" type="submit">Save search</button>
+        <span class="muted" id="sMsg" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <div class="bf-saved-grid" id="searchList" style="margin-top:16px"></div>
+  </section>
+
+  <section class="bf-sec" aria-labelledby="listH">
+    <div class="bf-sec-h">
+      <h2 id="listH">Saved listings</h2>
+      <p>Keep a link to the original listing, seller asking price, date read, and status. Need QLD statutory fees? <a href="flip-pro.html">Open the QLD Costs Calculator</a>.</p>
+    </div>
+
+    <form class="card bf-calc-card" id="itemForm" autocomplete="off">
+      <div class="bf-form-grid">
+        <div class="bf-field">
+          <label for="iTitle">Listing title</label>
+          <input id="iTitle" required placeholder="e.g. 2016 Toyota Hilux SR5">
+        </div>
+        <div class="bf-field">
+          <label for="iCat">Category</label>
+          <select id="iCat">
+            <option value="car">Car or ute</option>
+            <option value="bike">Motorbike</option>
+            <option value="caravan">Caravan or camper</option>
+            <option value="trailer">Trailer</option>
+            <option value="boat">Boat</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="bf-field">
+          <label for="iTown">Location (optional)</label>
+          <input id="iTown" placeholder="e.g. Warwick QLD">
+        </div>
+        <div class="bf-field">
+          <label for="iAsk">Seller asking price $ (optional)</label>
+          <input id="iAsk" inputmode="numeric" placeholder="Leave blank if not stated">
+        </div>
+        <div class="bf-field full">
+          <label for="iLink">Original listing URL (optional, https://...)</label>
+          <input id="iLink" type="url" placeholder="https://...">
+        </div>
+        <div class="bf-field full">
+          <label for="iNotes">Personal notes (optional)</label>
+          <input id="iNotes" placeholder="Inspection notes, VIN check status, seller replies">
+        </div>
+      </div>
+      <div class="bf-actions">
+        <button class="btn sm" type="submit">Add listing</button>
+        <button class="btn line sm" type="button" id="csvBtn">Download CSV</button>
+        <span class="muted" id="iMsg" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <div class="bf-saved-grid" id="itemList" style="margin-top:16px"></div>
+  </section>
+
+  <section class="bf-sec" aria-labelledby="dirH">
+    <div class="bf-sec-h">
+      <h2 id="dirH">Places to search</h2>
+      <span class="bf-meta">Check dates shown per link</span>
+    </div>
+    <div class="bf-places" id="placesDir"></div>
+  </section>
 </main>
-
-
-
-<script src="duty.js"></script>
-<script src="guide.js"></script>
-<script src="sales.js"></script>
-<script src="engine.js"></script>
-<script src="flippro.js"></script>
-<script src="adcheck.js"></script>
-<script src="undermarket.js?v=14i3"></script><script src="held.js"></script><script src="pro-pro.js?v=14i3"></script>
 <script>
 (function () {
-  var $ = function (id) { return document.getElementById(id); };
-  var store = { get: function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
-  var money = function (n) { return n == null ? "-" : (n < 0 ? "-$" : "$") + Math.abs(Math.round(n)).toLocaleString("en-AU"); };
-  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-  var today = function () { var d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };   // the date where you are
+  "use strict";
+  if (!window.BFHonest) return;
+  var H = window.BFHonest, esc = H.esc;
 
-  // the same saved list, sold prices and settings as Flip Pro, so both pages agree
-  var items = store.get("fp_um_items", []), db = store.get("fp_sold", []), opts = Object.assign({}, FP.DEFAULTS, store.get("fp_opts", {}));
-  var cfg = Object.assign({}, UM.CFG, store.get("fp_um", {})), examples = null;
-  var F = { type: "all", price: "any", dist: "any", under: false }, sortBy = "under";
-
-  var TYPES = [["all", "All types"], ["car", "Cars and utes"], ["bike", "Bikes and quads"], ["caravan", "Caravans"], ["boat", "Boats, jet skis"], ["trailer", "Trailers"], ["other", "Other"]];
-  var PRICES = [["any", "Any price"], ["5", "Under $5k"], ["20", "$5k to $20k"], ["50", "$20k to $50k"], ["50+", "$50k+"]];
-  var DISTS = [["any", "Any distance"], ["100", "Within 100 km"], ["300", "Within 300 km"]];
-  var FLAG = { wovr: "Written off", nopapers: "No papers", stolen: "Stolen check", finance: "Finance owing", scam: "Scam signs", odometer: "Low km for its age", rust: "Rust", needswork: "Needs work", norego: "No rego", flood: "Flood damage", hail: "Hail damage", toogood: "Too good to be true" };
-
-  function photo(r, e) {   // a stock photo only when it really shows that kind of thing; otherwise null (a plain type block)
-    var t = (r.title || "").toLowerCase();
-    if (r.cat === "caravan") return /camper/.test(t) ? "v15-camper" : "prado-jayco";
-    if (r.cat === "boat") return /waverunner/.test(t) ? "v15-jetski" : /jet.?ski|sea.?doo|pwc/.test(t) ? "jetski" : "boat-tinnie-tas";
-    if (r.cat === "trailer") return "box-trailer";
-    if (r.cat === "bike") return /rzr|maverick|side.?by|sxs|utv|can.?am x3/.test(t) ? "v14-deal-rzr" : /quad|atv|sportsman|outlander|four.?wheeler/.test(t) ? (/honda|trx/.test(t) ? "v15-quad" : "quad-blue") : /crf250l/.test(t) ? "v15-crf" : /crf|yz|kx|ktm|exc|dirt|mx|enduro|wr\d/.test(t) ? "dirtbike-dust" : "motorbike";
-    if (/d.?max/.test(t)) return "v15-dmax"; if (/triton/.test(t)) return "ute-triton"; if (/landcruiser|prado|patrol/.test(t)) return "v15-lc80";
-    if (/hilux/.test(t)) return "v15-hilux"; if (/ranger/.test(t)) return "v15-ranger";
-    if (/navara|bt.?50|amarok|ute|dual cab|tray/.test(t)) return "ute-tray-nsw";
-    if (e && e.cat === "car") return /challenger/.test(t) ? "car-challenger" : /corvette/.test(t) ? "car-corvette-red" : "corolla-ascent";
-    if (/mower/.test(t)) return "mower"; if (/rolex/.test(t)) return "watch-rolex-gold";
-    return "corolla-ascent";
+  function renderSearches() {
+    var box = document.getElementById("searchList");
+    var list = H.getSearches();
+    if (!list.length) {
+      box.innerHTML = '<div class="bf-saved-card"><p class="muted">No saved searches yet. Add a search URL above.</p></div>';
+      return;
+    }
+    box.innerHTML = list.map(function (s) {
+      var metaDate = s.checkedDate
+        ? '<span>Checked ' + esc(s.checkedDate) + '</span>'
+        : (s.dateRead ? '<span>Saved ' + esc(s.dateRead) + '</span>' : '<span>Open directly in your browser</span>');
+      return '<article class="bf-saved-card">' +
+        '<h3>' + esc(s.title) + '</h3>' +
+        '<div class="bf-saved-facts"><span>Category: ' + esc(s.cat) + '</span>' + metaDate + '</div>' +
+        (s.notes ? '<p class="muted">' + esc(s.notes) + '</p>' : '') +
+        '<div class="bf-sacts">' +
+          '<a class="btn sm" href="' + esc(s.url) + '" target="_blank" rel="noopener">Open search &#8599;</a>' +
+          '<button class="btn line sm" type="button" data-del-search="' + esc(s.id) + '">Remove</button>' +
+        '</div>' +
+      '</article>';
+    }).join("");
   }
-  function typeName(r, e) { var t = (r.title || "").toLowerCase();
-    if (/hilux|d.?max|triton|navara|bt.?50|amarok|ute|dual cab/.test(t)) return "Ute";
-    if (/quad|atv|outlander|sportsman/.test(t)) return "Quad"; if (/jet.?ski|waverunner|sea.?doo/.test(t)) return "Jet ski";
-    return { car: "Car", bike: "Bike", caravan: "Caravan", boat: "Boat", trailer: "Trailer" }[r.cat] || (e && e.cat === "car" ? "Car" : "Listing"); }
-  function typeOf(r) { return ["car", "bike", "caravan", "boat", "trailer"].indexOf(r.cat) >= 0 ? r.cat : "other"; }
 
-  function build(list) {   // value every listing: Flip Pro's ranking (sold prices, costs), with the engine's guide price where there are no sold prices yet
-    if (!list.length) return [];
-    var res = UM.rank(list, db, cfg, opts, today()), byId = {};
-    res.top.concat(res.rest).forEach(function (r) { byId[r.id] = r; });
-    return list.map(function (x, n) {
-      var r = byId[x.id] || {}, e = null, g = null;
-      try { e = BF.parse((x.text || x.title) + "\n$" + x.price + (x.loc ? "\nListed today in " + x.loc : "")); g = BF.value(e, []); } catch (er) {}
-      var fair = r.value || (g && g.fair) || null, from = r.value ? "sold" : fair ? "guide" : "";
-      var under = fair ? 1 - x.price / fair : null, drop = x.first > x.price ? x.first - x.price : 0;
-      if (e && e.moto) r.cat = "bike";   // the engine knows side-by-sides and quads even when the words don't say "bike"
-      else if (e && e.cat === "car" && ["car", "caravan", "boat", "trailer", "bike"].indexOf(r.cat) < 0) r.cat = "car";
-      var hd = window.BFPro && BFPro.honestyDetail ? BFPro.honestyDetail({ title: x.title, text: x.text, ask: x.price }) : { kind: "", msg: "" };
-      var isMajor = r.tier === "careful" || (r.flags || []).some(function (k) { return /^(wovr|stolen|finance|scam|nopapers|flood)$/.test(k); }) || hd.kind === "redflag";
-      var heldKind = isMajor ? "redflag" : hd.kind;
-      var isHeld = isMajor || !!heldKind;
-      return { x: x, r: r, e: e, n: n, fair: isHeld ? null : fair, from: isHeld ? "" : from, conf: r.value ? r.conf : g && g.conf, under: isHeld ? null : under, drop: drop,
-        year: e && e.year, km: e && e.km, town: x.loc || "", dist: r.km, distGuess: r.kmGuess, cat: r.cat || (e && e.cat === "car" ? "car" : "other"),
-        profit: isHeld ? null : (r.value ? r.profit : null), roi: isHeld ? null : (r.value ? r.roi : null), flags: r.flags || [], star: !isHeld && r.tier === "BUY",
-        major: isHeld, heldKind: heldKind };
+  function renderListings() {
+    var box = document.getElementById("itemList");
+    var list = H.getListings();
+    if (!list.length) {
+      box.innerHTML = '<div class="bf-saved-card"><p class="muted">No saved listings yet. Add a listing above to keep its link, date read and notes here.</p></div>';
+      return;
+    }
+    box.innerHTML = list.map(function (it) {
+      var opts = H.ALLOWED_STATUS.map(function (st) {
+        return '<option value="' + esc(st) + '"' + (it.status === st ? ' selected' : '') + '>' + esc(st) + '</option>';
+      }).join("");
+      return '<article class="bf-saved-card">' +
+        '<h3>' + esc(it.title) + '</h3>' +
+        '<div class="bf-saved-facts">' +
+          (it.ask ? '<span>Seller asking: <b>' + esc(H.formatAsking(it.ask)) + '</b></span>' : '') +
+          (it.town ? '<span>' + esc(it.town) + '</span>' : '') +
+          '<span>Date read: ' + esc(it.dateRead) + '</span>' +
+        '</div>' +
+        (it.notes ? '<p class="muted">' + esc(it.notes) + '</p>' : '') +
+        '<div class="bf-sacts">' +
+          (it.link ? '<a class="btn sm" href="' + esc(it.link) + '" target="_blank" rel="noopener">Original listing &#8599;</a>' : '') +
+          '<select aria-label="Status for ' + esc(it.title) + '" data-status-id="' + esc(it.id) + '">' + opts + '</select>' +
+          '<button class="btn line sm" type="button" data-del-item="' + esc(it.id) + '">Remove</button>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+  }
+
+  function renderPlaces() {
+    var box = document.getElementById("placesDir");
+    box.innerHTML = H.PLACES.map(function (p) {
+      return '<article class="bf-place">' +
+        '<h3>' + esc(p.name) + '</h3>' +
+        '<p>' + esc(p.note) + '</p>' +
+        '<div class="bf-pfoot"><small>' + esc(H.formatCheckedLabel(p.checkedDate)) + '</small>' +
+        '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">Open site &#8599;</a></div>' +
+      '</article>';
+    }).join("");
+  }
+
+  document.getElementById("searchForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var added = H.addSearch({
+      title: document.getElementById("sTitle").value,
+      cat: document.getElementById("sCat").value,
+      url: document.getElementById("sUrl").value,
+      notes: document.getElementById("sNotes").value
     });
-  }
+    var msg = document.getElementById("sMsg");
+    if (!added) {
+      msg.textContent = "Enter a name and a valid https:// search URL.";
+      return;
+    }
+    this.reset();
+    msg.textContent = "Search saved on this device.";
+    renderSearches();
+  });
 
-  function chipsUI() {   // filters as drop-downs and one switch (a website form, not app chips)
-    var sel = function (key, label, list) { return '<select data-k="' + key + '" aria-label="' + label + '">' + list.map(function (c) { return '<option value="' + c[0] + '"' + (F[key] === c[0] ? " selected" : "") + ">" + esc(c[1]) + "</option>"; }).join("") + "</select>"; };
-    $("chips").innerHTML = sel("type", "Type", TYPES) + sel("price", "Price", PRICES) + sel("dist", "Distance", DISTS) +
-      '<label class="fchk"><input type="checkbox" data-k="under"' + (F.under ? " checked" : "") + "> <span>15%+ under<span class=\"lg-only\"> only</span></span></label>";
-    [].forEach.call($("chips").querySelectorAll("select"), function (s) { s.onchange = function () { F[s.dataset.k] = s.value; showAll = false; draw(); }; });
-    $("chips").querySelector("[data-k=under]").onchange = function (e) { F.under = e.target.checked; draw(); };
-  }
+  document.getElementById("itemForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var added = H.addListing({
+      title: document.getElementById("iTitle").value,
+      cat: document.getElementById("iCat").value,
+      town: document.getElementById("iTown").value,
+      ask: document.getElementById("iAsk").value,
+      link: document.getElementById("iLink").value,
+      notes: document.getElementById("iNotes").value,
+      dateRead: H.todayIso(),
+      status: "Watching"
+    });
+    var msg = document.getElementById("iMsg");
+    if (!added) {
+      msg.textContent = "Enter a listing title.";
+      return;
+    }
+    this.reset();
+    msg.textContent = "Listing saved on this device.";
+    renderListings();
+  });
 
-  function keep(d) {
-    var p = d.x.price;
-    if (F.type !== "all" && typeOf(d) !== F.type) return false;
-    if (F.price === "5" && !(p < 5000)) return false; if (F.price === "20" && !(p >= 5000 && p < 20000)) return false;
-    if (F.price === "50" && !(p >= 20000 && p < 50000)) return false; if (F.price === "50+" && !(p >= 50000)) return false;
-    if (F.dist !== "any" && !(d.dist != null && d.dist <= +F.dist)) return false;
-    if (F.under && !(d.under >= 0.15 && !d.major)) return false;
-    return true;
-  }
-  var SORTS = {
-    under: function (a, b) { return (a.major - b.major) || (b.under == null ? -9 : b.under) - (a.under == null ? -9 : a.under); },
-    drop: function (a, b) { return b.drop - a.drop || SORTS.under(a, b); },
-    cheap: function (a, b) { return a.x.price - b.x.price; },
-    near: function (a, b) { return (a.dist == null ? 1e9 : a.dist) - (b.dist == null ? 1e9 : b.dist); },
-    new: function (a, b) { return b.n - a.n; }
-  };
+  document.getElementById("searchList").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-del-search]");
+    if (!b) return;
+    H.removeSearch(b.dataset.delSearch);
+    renderSearches();
+  });
 
-  function card(d) {
-    var u = d.under, cls = d.major ? "flag" : u == null ? "none" : u >= 0.05 ? "good" : u > -0.05 ? "fair" : "bad";
-    var gap = d.fair ? Math.abs(d.fair - d.x.price) : 0, pct = u == null ? 0 : Math.round(Math.abs(u) * 100);
-    // the saving leads; asking and fair price sit under it. Cheap because something is wrong is never shown as a green deal.
-    var big = d.heldKind === "placeholder" ? "Ask seller" : d.heldKind === "rare" ? "Rare special" : d.major ? "Red flag" : u == null ? "No value yet" : Math.abs(u) < 0.05 ? "Fair price" : pct + "% " + (u > 0 ? "under" : "over");
-    var sub = d.heldKind === "placeholder" ? "Placeholder price — ask seller" : d.heldKind === "rare" ? "Needs verified local comps" : d.major ? "Cheap for a reason" : u == null ? "Add sold prices in Flip Pro" : gap < 100 ? "Right on market" : money(gap) + (u > 0 ? " under" : " over") + " market";
-    var facts = [d.year ? d.year : "", d.km ? "" + d.km.toLocaleString("en-AU") + " km" : "", d.town ? esc(d.town) : "", d.dist != null ? (d.dist < 5 ? "Local" : (d.distGuess ? "about " : "") + d.dist + " km away") : ""].filter(Boolean);
-    var note = d.profit != null ? "Flip it: <b>" + UM.pct(d.roi) + " profit, about " + money(d.profit) + "</b> after costs"
-      : d.from === "guide" ? (d.conf === "low" ? "Rough guess: compare it with a few similar listings." : "") : "";
-    var link = d.x.link && /^https?:\/\//.test(d.x.link) ? '<a class="btn line sm" href="' + esc(d.x.link) + '" target="_blank" rel="noopener">See the ad</a>' : "";
-    var pr = d.r.cat ? d.r : { cat: d.cat, title: d.x.title }, pf = photo(pr, d.e);
-    var title = esc(d.x.title.replace(/\s*\d{1,3},?\d{3}\s?km\b/i, "").replace(/\s+(statutory|repairable) write-?off\b/i, "")).replace(/(\S+-\S+)/g, '<span class="nb">$1</span>');
-    var ageBadge = window.BFPro ? BFPro.renderAgeBadge(d.x) : "";
-    var proBlock = window.BFPro ? '<div class="bfp-card-pro">' +
-      BFPro.renderCompBand({ id: d.x.id, title: d.x.title, text: d.x.text, ask: d.x.price, fair: d.fair, cat: d.cat, distKm: d.dist, major: d.heldKind === "redflag", held: d.r && d.r.hold, from: d.from }) +
-      BFPro.renderHaggleCard({ id: d.x.id, title: d.x.title, text: d.x.text, town: d.town, ask: d.x.price, fair: d.fair, cat: d.cat, distKm: d.dist, major: d.heldKind === "redflag", held: d.r && d.r.hold }) +
-      "</div>" : "";
-    return '<article class="card dc ' + cls + '"><div class="ph' + (pf ? "" : " noph") + '">' + (pf ? '<img src="media/' + pf + '.webp" alt="" loading="lazy">' : '<span class="tn">' + typeName(pr, d.e) + "</span>") +
-      (d.drop ? '<span class="drop">▼ Down ' + money(d.drop) + "</span>" : "") + "</div>" +
-      '<div class="body"><h3 role="heading" aria-level="2">' + title + "</h3>" +
-      (facts.length ? '<div class="lfacts">' + facts.map(function (f) { return "<span>" + f + "</span>"; }).join("") + "</div>" : "") +
-      (ageBadge ? '<div class="bfp-meta-row">' + ageBadge + "</div>" : "") +
-      (d.flags.length ? '<div class="flags">' + d.flags.map(function (k) { return "<span>" + esc(FLAG[k] || k) + "</span>"; }).join("") + "</div>" : "") +
-      (d.drop ? '<p class="note dn">' + esc(UM.priceNote(d.x)) + "</p>" : "") + '<p class="note">' + note + "</p></div>" +
-      '<div class="deal"><b class="dv">' + big + '</b><span class="dw">' + sub + '</span><span class="pr">Asking <b>' + money(d.x.price) + "</b> · " + (d.major ? 'Price <b>Held</b>' : 'Fair <b>' + (d.fair ? money(d.fair) : "?") + '</b>') + "</span></div>" +
-      '<div class="acts"><button class="btn sm" data-check="' + d.n + '"><span class="t-l">Check it in full</span><span class="t-s">Check it \u2192</span></button>' + link + (examples ? "" : '<button class="btn line sm" data-gone="' + esc(d.x.id) + '" aria-label="Remove ' + esc(d.x.title) + '">Gone</button>') + "</div>" + proBlock + "</article>";
-  }
+  document.getElementById("itemList").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-del-item]");
+    if (!b) return;
+    H.removeListing(b.dataset.delItem);
+    renderListings();
+  });
 
-  var built = [], showAll = false;
-  function rebuild() { built = build(examples || items); draw(); }
-  function draw() {
-    $("exNote").hidden = !examples;
-    var list = built.filter(keep).sort(SORTS[sortBy]), grid = $("grid");
-    var shown = Math.min(list.length, showAll ? list.length : (innerWidth < 1000 ? 5 : innerWidth < 1300 ? 6 : (sortBy === "under" ? 9 : 10)));
-    (function () { var b = $("bsum"); if (!b) return; if (!built.length) { b.innerHTML = ""; return; }
-      var u = built.filter(function (d) { return d.under != null && d.under >= 0.03 && !d.major; }), best = list[0], dr = built.filter(function (d) { return d.drop > 0; }).length;
-      b.innerHTML = "<span><b>" + built.length + "</b>listings</span><span><b>" + u.length + "</b>under market</span><span><b>" + dr + "</b>price drops</span>" +
-        (best && best.under > 0 && !best.major ? '<span class="bb"><b>' + Math.round(best.under * 100) + "% under</b>Top pick: " + BFS.esc(best.x.title.split(/ \d{2,3},?\d{3} ?km/)[0]) + "</span>" : ""); })();
-    $("count").textContent = built.length ? "Showing " + shown + " of " + list.length + (list.length < built.length ? " (" + built.length + " in all)" : "") + "." : "";
-    if (!built.length) { grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><h2>No listings yet</h2><p>Tap <b>Add your own listings</b> above and paste a saved-search alert or a list of ads.</p></div>'; return; }
-    if (!list.length) { grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><h2>Nothing matches those filters</h2><p>Try fewer filters.</p></div>'; return; }
-    var lim = innerWidth < 1000 ? 5 : innerWidth < 1300 ? 6 : (sortBy === "under" ? 9 : 10), more = list.length > lim && !showAll; grid.innerHTML = (more ? list.slice(0, lim) : list).map(card).join("") + (more ? '<div class="moreRow" style="grid-column:1/-1"><button class="btn line" type="button" id="showAll">Show all ' + list.length + ' listings</button></div>' : "");
-    (function () { var f = grid.firstElementChild; if (sortBy === "under" && f && f.classList.contains("good")) { f.classList.add("top"); var b = f.querySelector(".body"); if (b) b.insertAdjacentHTML("afterbegin", '<span class="tlab">Best deal on the board</span>'); } })();
-    if (more) $("showAll").onclick = function () { showAll = true; draw(); };
-    [].forEach.call(grid.querySelectorAll("[data-check]"), function (b) { b.onclick = function () {
-      var d = built[+b.dataset.check]; store.set("bf_web_paste", null);
-      try { localStorage.setItem("bf_web_paste", String(d.x.text || d.x.title).replace(/\s*\n\s*/g, ", ") + (/\$\s?\d/.test(d.x.text || d.x.title) ? "" : ", $" + d.x.price) + (d.x.loc && String(d.x.text || d.x.title).toLowerCase().indexOf(String(d.x.loc).toLowerCase()) < 0 ? ", " + d.x.loc : "")); } catch (e) {}
-      location.href = "app.html"; }; });
-    [].forEach.call(grid.querySelectorAll("[data-gone]"), function (b) { b.onclick = function () {
-      items = items.filter(function (i) { return i.id !== b.dataset.gone; }); store.set("fp_um_items", items); rebuild(); }; });
-  }
+  document.getElementById("itemList").addEventListener("change", function (e) {
+    var s = e.target.closest("select[data-status-id]");
+    if (!s) return;
+    H.updateListingStatus(s.dataset.statusId, s.value);
+  });
 
-  $("pasteF").onsubmit = function (ev) {
-    ev.preventDefault(); var t = $("pasteT").value.trim(); if (!t) { $("pasteT").focus(); return; }
-    var got = UM.readListings(t);
-    if (!got.length) { $("msg").textContent = "I couldn't find any prices in that. Put one listing per line with its price, like the example."; return; }
-    var m = UM.mergeListings(items, got, today(), Date.now().toString(36));
-    items = m.list.slice(-300); store.set("fp_um_items", items); examples = null; $("pasteT").value = "";
-    $("msg").textContent = "Added " + m.added.length + " new" + (m.dropped ? ", " + m.dropped + " dropped in price" : "") + (m.rose ? ", " + m.rose + " went up" : "") + (m.same ? ", " + m.same + " unchanged" : "") + ".";
-    rebuild();
-  };
-  $("exBtn").onclick = function () {
-    if (examples) { examples = null; $("exBtn").textContent = "Show examples"; rebuild(); return; }
-    examples = UM.readListings([
-      "2016 Toyota Hilux SR5 dual cab 4x4 auto 168,000 km, $27,500, Warwick QLD",
-      "2019 Ford Ranger XLT dual cab 92,000 km, $38,900, Toowoomba QLD",
-      "2012 Toyota Corolla Ascent 180,000 km statutory write-off, $5,900, Tenterfield NSW",
-      "2020 Polaris RZR XP 1000 registered, $18,000, Toowoomba QLD",
-      "2018 Honda CRF250L 14,000 km, $4,200, Stanthorpe QLD",
-      "2019 Honda TRX420 quad, $6,600, Inverell NSW",
-      "2015 Yamaha WaveRunner VX jet ski, $7,500, Gold Coast QLD",
-      "2019 Isuzu D-Max LS-U 110,000 km, $26,000, Armidale NSW",
-      "2019 Jayco Swan Outback camper trailer, $21,000, Stanthorpe QLD",
-      "1996 Toyota LandCruiser 80 Series GXL 4.2 diesel 340,000 km, $36,500, Gympie QLD"
-    ].join("\n"));
-    // two of the examples were seen before at a higher price, to show the price-drop tag
-    examples[0].first = 29500; examples[0].seen = "12 Nov"; examples[3].first = 19500; examples[3].seen = "10 Nov"; examples[3].drops = 2;
-    $("exBtn").textContent = "Hide examples"; rebuild();
-  };
-  $("sort").onchange = function () { sortBy = $("sort").value; draw(); };
-  function same(t) { return String(t || "").toLowerCase().replace(/[\d,.]+ ?km\b.*$/, "").replace(/[^a-z0-9]+/g, " ").trim().split(" ").slice(0, 3).join(" "); }
-  function openAdd(o) { $("addbox").hidden = !o; $("addBtn").setAttribute("aria-expanded", o); $("addBtn").textContent = o ? "Close" : "Add your own listings"; if (o) { try { $("pasteT").focus({ preventScroll: true }); } catch (e) {} } }
-  $("addBtn").onclick = function () { openAdd($("addbox").hidden); };
-  $("addLink").onclick = function (e) { e.preventDefault(); openAdd(true); window.scrollTo({ top: 0, behavior: "smooth" }); };
-  $("fBtn").onclick = function () { var o = $("bar").classList.toggle("open"); $("fBtn").setAttribute("aria-expanded", o); };
-  chipsUI(); $("exBtn").onclick();
-  // checking an example saves it, so a list holding nothing but examples still shows the examples
-  if (items.length && !items.every(function (i) { return examples.some(function (x) { return x.price === i.price && same(x.title) === same(i.title); }); })) $("exBtn").onclick();
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (r) { if (r && r.update) return r.update(); }).catch(function () {});
+  document.getElementById("csvBtn").addEventListener("click", function () {
+    var csv = H.exportListingsCsv();
+    var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "saved-listings-" + H.todayIso() + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 100);
+  });
+
+  H.sanitizeLegacyStorage(function () { renderListings(); });
+  renderSearches();
+  renderListings();
+  renderPlaces();
 })();
 </script>
 </body>

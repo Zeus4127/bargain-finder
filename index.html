@@ -4,265 +4,268 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bargain Finder: paste the ad, get the real price</title>
-<meta name="description" content="Paste any Marketplace, Gumtree, carsales or eBay ad. See if it's below, at or above market, the fair price, the offer to make and the walk-away line. Free, offline, nothing uploaded.">
+<title>Bargain Finder · Recorded past sales, buyer checklists and QLD costs</title>
+<meta name="description" content="Recorded past auction sales as plain facts, search links, saved searches and listings, buyer checklists, and official Queensland vehicle costs. Free, offline, nothing uploaded.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
-<meta name="theme-color" content="#9C3D1F">
+<meta name="theme-color" content="#1F4D3A">
 <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="media/line-ute2.webp" imagesrcset="media/line-ute2-1400.webp 1400w, media/line-ute2.webp 2400w" imagesizes="(max-width:700px) 700px, 100vw" fetchpriority="high">
+<link rel="preload" as="image" href="media/line-ute2-700.webp" imagesrcset="media/line-ute2-700.webp 700w, media/line-ute2-1400.webp 1400w, media/line-ute2.webp 2400w" imagesizes="(max-width:699px) 100vw, (max-width:1179px) 100vw, 72vw" fetchpriority="high">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="line.css">
-<link rel="stylesheet" href="pro-pro.css?v=14i3">
-<script>try{if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)location.replace("app.html")}catch(e){}</script>
+<script src="honest-store.js"></script>
 <script src="site.js"></script>
 <script src="line.js"></script>
-<style>
-/* photo row: tap one to try that kind of ad */
-.strip{position:relative;z-index:3;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:0}
-.tile{position:relative;height:250px;border:0;padding:0;border-radius:20px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;background:var(--soft);box-shadow:0 14px 34px rgba(30,20,10,.26)}
-.tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.tile:hover img{transform:scale(1.07)}
-.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:56px 16px 14px;color:#fff;background-image:linear-gradient(transparent,rgba(20,14,8,.9))}
-.tile .cap b{display:block;font:900 1.35rem/1.05 var(--hfont);letter-spacing:-.02em;white-space:nowrap}
-.tile .cap small{display:block;font:650 .92rem "BF Text";margin-top:.25rem;white-space:nowrap}
-.tile .cap small::after{content:"  \2192"}
-.tile[aria-pressed="true"]{outline:4px solid var(--brass);outline-offset:3px}
-html[data-photo="off"] .tile img{opacity:0}
-.swipe{display:none}.facts .src{grid-column:1/-1;margin:.2rem 0 0;font:600 .9rem "BF Text";text-align:center}.facts .src a{color:inherit;text-decoration:underline;min-height:44px;display:inline-flex;align-items:center}
-.facts{padding-top:14px;padding-bottom:4px}.facts b{font-size:2.1rem}.facts .src{margin:0}
-.any{display:flex;justify-content:space-between;align-items:end;gap:12px 40px;flex-wrap:wrap;margin:2.4rem 0 1.2rem}.any h2 br{display:none}.any .lead{margin-top:.5rem;max-width:none}.ortry{display:flex;flex-wrap:wrap;gap:0 clamp(7px,2vw,14px);align-items:center;font:600 1rem "BF Text"}.any-r .free{justify-content:flex-end}@media (max-width:999px){.any{margin:1.6rem 0 .9rem}.any-r .free{justify-content:flex-start}}
-.trust{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:center}
-.tr-ph{position:relative;margin:0}
-.tr-ph img{width:100%;height:350px;object-fit:cover;border-radius:24px;box-shadow:var(--sh2)}
-.tr-ph figcaption{display:none!important}
-.tr-p{font-size:1.1rem;margin:.9rem 0 1.2rem;max-width:38rem}
-.s3{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:1.5rem;counter-reset:s}
-.s3 li{counter-increment:s;background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:.9rem 1rem;font-size:.95rem;line-height:1.35}
-.s3 li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gum);color:#fff;font:800 .95rem "BF Text";margin-bottom:.5rem}
-.s3 b{display:block;font:900 1.15rem/1.15 var(--hfont);letter-spacing:-.02em}
-@media (min-width:1300px){.tr-ph{margin-bottom:22px}.tr-ph figcaption{display:block;position:absolute;right:-22px;bottom:-22px;background:var(--card);border-radius:18px;box-shadow:var(--sh2);padding:14px 20px;font:600 .94rem/1.3 "BF Text";max-width:15rem}
-.tr-ph figcaption b{display:block;font:900 1.9rem/1 var(--hfont);letter-spacing:-.03em;color:var(--good)}}
-html[data-lay="square"] .tile,html[data-lay="square"] .tr-ph img{border-radius:6px}
-html[data-lay="compact"] .tile{height:200px}
-/* smaller laptops */
-@media (min-width:1260px) and (max-width:1439px){.tile{height:220px}.tile .cap b{font-size:1.2rem}.strip{gap:14px}}
-/* tablets and small laptops: photo band on top, the card under the ute */
-@media (min-width:700px) and (max-width:1259px){
- .strip{gap:12px;margin-top:22px}.tile{height:172px}.tile .cap{padding:50px 12px 12px}.tile .cap b{font-size:1.12rem}.tile .cap small{font-size:.84rem}.tile .cap small::after{content:"  \2192"}
- .trust{gap:40px;grid-template-columns:.8fr 1.2fr}.tr-ph img{height:270px}.sec{margin-top:2.2rem}.foot-line{margin-top:2.2rem}.tr-p{margin:.6rem 0 .8rem;font-size:1.04rem}.s3{grid-template-columns:1fr;gap:8px;margin-bottom:1rem}.s3 li{display:grid;grid-template-columns:30px 1fr;gap:0 .7rem;padding:.45rem .9rem;font-size:.94rem}.s3 li::before{grid-row:span 2;margin:0}
-}
-@media (max-width:999px){
- .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 0;padding:0 0 20px}
- .swipe{display:block;font:700 .92rem "BF Text";color:var(--mute);margin:20px 0 0}
- .tile{box-shadow:0 10px 22px rgba(30,20,10,.22)}
- .trust{grid-template-columns:1fr;gap:10px}.tr-ph{display:none}
-}
-@media (max-width:699px){
- .strip{grid-template-columns:1fr 1fr}.strip .tile:last-child{grid-column:1/-1}.tile{height:128px}.tile .cap{padding:44px 10px 10px}.tile .cap b{font-size:1rem;white-space:nowrap}.tile .cap small{font-size:.8rem;white-space:normal;line-height:1.2}.tile .cap small::after{content:none}.swipe{font-size:1rem}.free{font-size:1rem}
- .swipe{margin-top:14px}.strip{padding-bottom:16px;margin-top:10px}
- .facts{gap:12px 0;padding-top:14px;padding-bottom:14px}.facts b{font-size:2rem}.facts span{font-size:.95rem;margin-top:.1rem}
- .trust .kick{display:none}
- .trust h2{margin-bottom:.9rem}.tr-p{display:none}
- .s3{grid-template-columns:1fr;gap:7px;margin-bottom:1rem}.s3 li{display:grid;grid-template-columns:30px 1fr;gap:0 .7rem;padding:.55rem .9rem}.s3 li::before{grid-row:span 2;margin:0}
- .sec{margin-top:1.5rem}.foot-line{margin-top:1.5rem}
-}
-@media (max-width:699px){.facts small,.tile .cap small{font-size:1rem}.tile .cap small{font-size:.95rem}}
-</style>
+<script src="past-sales.js"></script>
 </head>
 <body class="pl-on">
 <main id="top">
-  <section class="stage bleed">
+  <section class="stage bleed" aria-label="Recorded past sales on a price line">
     <div class="st-box">
-      <img class="st-img" data-n="ute" fetchpriority="high" src="media/line-ute2.webp" srcset="media/line-ute2-1400.webp 1400w, media/line-ute2.webp 2400w" sizes="(max-width:700px) 700px, 100vw" alt="Side view of a Toyota HiLux" width="2400" height="1160">
-      <div class="ln" role="img" aria-label="Price line"></div>
+      <img class="st-img" data-n="ute" fetchpriority="high" src="media/line-ute2-700.webp" srcset="media/line-ute2-700.webp 700w, media/line-ute2-1400.webp 1400w, media/line-ute2.webp 2400w" sizes="(max-width:699px) 100vw, (max-width:1179px) 100vw, 72vw" alt="Side view of a Toyota HiLux ute standing on a price line" width="2400" height="1160">
+      <div class="ln" role="region" aria-label="Recorded past sales price line"></div>
     </div>
-    <div class="hd st-in"><h1>Paste the ad. <em>Get the real price.</em></h1><p class="hd-free"><span>Free</span><span>No account</span><span>Nothing uploaded</span></p></div>
+
+    <div class="hd st-in">
+      <h1>Real past sales. <em>Not a valuation.</em></h1>
+      <p class="hd-sub">Alike recorded auction sales as equal neutral dots with body, gearbox, km and date, plus official Queensland vehicle fees.</p>
+      <p class="hd-free"><span>Free</span><span>No account</span><span>Nothing uploaded</span></p>
+    </div>
+
     <div class="cards st-in">
-        <form class="paste" id="demo" autocomplete="off">
-          <label for="dText">Paste the ad here, <span>or type over it</span></label>
-          <textarea class="field-box" id="dText" rows="4" placeholder="From Marketplace, Gumtree, carsales or eBay: title, price, km, where it is…"></textarea>
-          <div class="read" id="dReadW"><p class="read-k">What it read</p><ul class="read-c" id="dRead"><li>2016</li><li>Toyota HiLux</li><li>SR5</li><li>168,000 km</li><li>Warwick</li></ul></div>
-          <div class="paste-row">
-            <button class="btn" type="submit" id="dGo">Check a price</button>
-            <button class="tryb" type="button" data-ex="wo">Try a red-flag ad</button>
+      <div class="pl-card">
+        <div class="pl-card-h">
+          <h2>Plot one alike group</h2>
+          <span class="pl-count" id="plCount">Pick a model group</span>
+        </div>
+
+        <div class="pl-pick">
+          <label for="plModel">Alike group or plain list (completed sales only)</label>
+          <select id="plModel">
+            <option value="">Choose an alike model group or plain list…</option>
+            <optgroup label="Alike groups with 5+ recent sales (plotted on line)">
+              <option value="G|Ford Mustang|Convertible|1964–1973">Ford Mustang · Convertible (1964–1973) (10 alike sales)</option>
+              <option value="G|Ford Mustang|Coupe|1965–1970">Ford Mustang · Coupe (1965–1970) (8 alike sales)</option>
+              <option value="G|Holden EH|Ute|1964">Holden EH · Ute (1964) (5 alike sales)</option>
+              <option value="G|Holden CV8 Monaro|Coupe|2002–2004">Holden CV8 Monaro · Coupe (2002–2004) (5 alike sales)</option>
+              <option value="G|Holden HJ Sandman|Panel van|1975–1976">Holden HJ Sandman · Panel van (1975–1976) (5 alike sales)</option>
+            </optgroup>
+            <optgroup label="Mixed or fewer than 5 alike sales (plain list only, no line)">
+              <option value="M|Holden HQ Monaro GTS">Holden HQ Monaro GTS (10 sales — plain list)</option>
+              <option value="M|Ford Thunderbird">Ford Thunderbird (7 sales — plain list)</option>
+              <option value="M|Holden HZ GTS">Holden HZ GTS (6 sales — plain list)</option>
+              <option value="M|Holden EH Special">Holden EH Special (6 sales — plain list)</option>
+              <option value="M|Ford XY GT Tribute">Ford XY GT Tribute (5 sales — plain list)</option>
+              <option value="M|Holden 48-215 FX">Holden 48-215 FX (5 sales — plain list)</option>
+              <option value="M|Ford F100">Ford F100 (3 sales — plain list)</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="pl-quick" id="plQuick" role="group" aria-label="Quick model groups">
+          <button type="button" class="pl-qbtn" data-sel="G|Ford Mustang|Convertible|1964–1973" aria-pressed="false">Mustang Conv 64–73 (10)</button>
+          <button type="button" class="pl-qbtn" data-sel="G|Ford Mustang|Coupe|1965–1970" aria-pressed="false">Mustang Coupe 65–70 (8)</button>
+          <button type="button" class="pl-qbtn" data-sel="G|Holden HJ Sandman|Panel van|1975–1976" aria-pressed="false">HJ Sandman Van (5)</button>
+          <button type="button" class="pl-qbtn" data-sel="M|Holden HQ Monaro GTS" aria-pressed="false">HQ Monaro GTS (mixed)</button>
+        </div>
+
+        <div class="pl-detail" id="plStatus" aria-live="polite">
+          Dots plot only when at least <b>5 alike sales</b> share the same model, recorded body, a 10-year vehicle span, and recent sale dates (last 24 months). No dot is pre-selected. Buyer's premium is always stated or marked <b>not known</b>.
+        </div>
+
+        <ul class="pl-mini-list" id="plMini" aria-label="Recorded sales for chosen model" hidden></ul>
+
+        <p class="pl-note">Sales data (~84 KB) loads only when you pick a group or browse below, then stays offline on your device.</p>
+
+        <div class="pl-links">
+          <a href="#past-sales">Browse all 1,210 past sales &darr;</a>
+          <a href="flip-pro.html">QLD statutory costs &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts bleed" aria-label="What is on this site">
+    <div><b>1,210</b><span>recorded past sales kept</span><small>from 1,390 original rows (180 left out)</small></div>
+    <div><b>180</b><span>rows left out on audit</span><small>168 passed-in, 11 Just Cars, 1 Grays</small></div>
+    <div><b>1</b><span>QLD statutory calculator</span><small>official qld.gov.au rates read 30 Dec 2026</small></div>
+    <div><b>6</b><span>plain pre-buy checks</span><small>PPSR, safety cert, reserve, deposit, wrecks</small></div>
+  </section>
+
+  <aside class="bf-notice" role="note">
+    <b>Notice:</b> Automated estimates and ratings are off. Recorded past auction sales are shown below as plain facts only, not a valuation.
+  </aside>
+
+  <section class="bf-sec" aria-labelledby="startH">
+    <div class="bf-sec-h">
+      <h2 id="startH">What works right now</h2>
+      <span class="bf-meta">Checked 30 Dec 2026</span>
+    </div>
+    <div class="bf-places">
+      <article class="bf-place">
+        <h3>Saved searches &amp; listings</h3>
+        <p>Keep your own search URLs and listing links with the date read, seller location, and notes. Everything stays in your browser.</p>
+        <div class="bf-pfoot"><small>Local only</small><a href="deals.html">Open saved lists &rarr;</a></div>
+      </article>
+      <article class="bf-place">
+        <h3>QLD statutory costs</h3>
+        <p>One calculator for official Queensland vehicle duty, registration transfer or standard plate fee, and safety certificate fees. You type all other costs yourself.</p>
+        <div class="bf-pfoot"><small>Read 30 Dec 2026</small><a href="flip-pro.html">Open QLD calculator &rarr;</a></div>
+      </article>
+      <article class="bf-place">
+        <h3>Plain buyer checklists</h3>
+        <p>Tick off finance owing (PPSR), safety certificate, auction reserve, deposit-only wording, and wreck/write-off checks before paying.</p>
+        <div class="bf-pfoot"><small>Printable</small><a href="guides.html">Open checklists &rarr;</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="bf-sec" id="past-sales" aria-labelledby="psHeading">
+    <div class="bf-sec-h">
+      <h2 id="psHeading">Past sales we recorded. Not a valuation.</h2>
+      <span class="ps-order">Order: newest first</span>
+    </div>
+
+    <div class="card ps-box">
+      <div class="ps-audit" id="psAudit">
+        <b>1,210 recorded past sales</b> verified from 1,390 original auction rows (<b>180 left out:</b> 168 passed-in / top-bid lots that did not sell, 11 Seven82 rows traced to Just Cars whose terms forbid republishing, 1 unverified source [Grays]). Plain facts as recorded: item, body, gearbox, kilometres, sold price, buyer's premium status, sale date, place, and source.
+      </div>
+
+      <div id="psLoadWrap" class="bf-actions" style="margin-top:.5rem">
+        <button type="button" class="btn sm" id="psLoadBtn">Load 1,210 recorded past sales</button>
+        <span class="muted" style="align-self:center">Loads once (~84 KB) and works offline after that.</span>
+      </div>
+
+      <div id="psBodyWrap" hidden>
+        <div class="ps-filters" role="search" aria-label="Search and filter recorded past sales">
+          <div class="bf-field ps-search-f">
+            <label for="psQuery">Search</label>
+            <input id="psQuery" type="search" placeholder="Make, model, body, year, place or source">
           </div>
-        </form>
-        <section class="vd good" id="dRes" aria-live="polite">
-          <p class="tk-k">The verdict <span>(sample ad)</span></p><p class="v-hero">Below market</p><p class="v-sub">$8,000 (23%) under the fair price</p><div class="n2"><div><span>Offer</span><b>$25,600</b></div><div><span>Walk away over</span><b>$27,500</b></div></div><p class="v-adv">It could be worth buying. Offer about $25,600 first.</p><ul class="why v-why"><li class="warn">Our price for this model can read high. See what similar ones ask before you make an offer.</li></ul><p class="v-more"><a href="flip-pro.html" id="dMore">Reselling it? See the profit after costs</a></p>
-        </section>
+          <div class="bf-field">
+            <label for="psMake">Make</label>
+            <select id="psMake"><option value="">All makes</option></select>
+          </div>
+          <div class="bf-field">
+            <label for="psModel">Model</label>
+            <input id="psModel" type="text" placeholder="e.g. Mustang, Monaro">
+          </div>
+          <div class="bf-field">
+            <label for="psBody">Body</label>
+            <select id="psBody"><option value="">All bodies</option></select>
+          </div>
+          <div class="bf-field">
+            <label for="psYear">Vehicle year</label>
+            <input id="psYear" type="text" inputmode="numeric" placeholder="e.g. 1971 or 1965-1975">
+          </div>
+          <div class="bf-field">
+            <label for="psDate">Sale date</label>
+            <select id="psDate"><option value="">All sale dates</option></select>
+          </div>
+        </div>
+
+        <div class="ps-bar">
+          <span class="ps-bar-meta" id="psMeta" aria-live="polite">Loading…</span>
+          <button type="button" class="btn line sm" id="psClear">Clear filters</button>
+        </div>
+
+        <div class="ps-tbl-wrap">
+          <table class="ps-tbl">
+            <thead>
+              <tr>
+                <th>Item &amp; notes</th>
+                <th>Body &amp; gearbox</th>
+                <th>Km</th>
+                <th class="ps-pr-h">Price it sold for</th>
+                <th>Sale date</th>
+                <th>Source &amp; place</th>
+                <th>Price line</th>
+              </tr>
+            </thead>
+            <tbody id="psTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="ps-cards" id="psCards"></div>
+
+        <div class="ps-more">
+          <button type="button" class="btn sm" id="psMoreBtn" hidden>Show more sales</button>
+          <span class="muted" id="psMoreNote"></span>
+        </div>
+      </div>
     </div>
   </section>
-  <section class="facts bleed" aria-label="What the checker is built on">
-    <div><b>1,390</b><span>car, ute and bike auction results</span><small>caravans and boats are estimates</small></div>
-    <div><b>56</b><span>car makes</span><small>Corolla to Porsche</small></div>
-    <div><b>55</b><span>towns mapped</span><small>with estimated driving distances</small></div>
-    <div><b>11</b><span>red-flag checks</span><small>write-offs, money owing, scams</small></div>
-    <p class="src"><a href="questions.html#sources">Where these numbers come from</a></p>
-  </section>
-  <div class="any"><div><h2>For any ute, car, caravan, bike or trailer.</h2><p class="lead">Fair price, what to offer and when to walk away. Tap a photo to try that kind of ad.</p></div>
-  <div class="any-r"><p class="ortry" role="group" aria-label="Try an example"><span>Or try:</span><button class="tryb" type="button" data-ex="ranger">Ranger ute</button><button class="tryb" type="button" data-ex="rolex">Rolex</button><button class="tryb" type="button" data-ex="rzr">RZR</button><button class="tryb" type="button" data-ex="gt">Mustang</button><button class="tryb" type="button" data-ex="boat">Tinnie</button></p><p class="free"><span>Free</span><span>No account</span><span>Nothing uploaded</span></p></div></div>
-  <div class="strip" role="group" aria-label="Tap a photo to try that kind of ad">
-    <button type="button" class="tile lift" data-ex="dmax" aria-pressed="false"><img src="media/v14-tile-camper.webp" alt="Isuzu D-Max with a camper trailer on the Nullarbor cliffs" style="object-position:62% 60%"><span class="cap"><b>Utes and 4WDs</b><small>Try a D-Max LS-U</small></span></button>
-    <button type="button" class="tile lift" data-ex="rzr" aria-pressed="false"><img src="media/hero-rzr.webp" alt="Polaris RZR throwing sand"><span class="cap"><b>Side-by-sides</b><small>Try a Polaris RZR</small></span></button>
-    <button type="button" class="tile lift" data-ex="ktm" aria-pressed="false"><img src="media/dirtbike-dust.webp" alt="Dirt bike rider kicking up dust"><span class="cap"><b>Motorbikes</b><small>Try a CRF250L</small></span></button>
-    <button type="button" class="tile lift" data-ex="ski" aria-pressed="false"><img src="media/jetski.webp" alt="Jet ski spraying water at speed"><span class="cap"><b>Boats</b><small>Try a Sea-Doo</small></span></button>
-    <button type="button" class="tile lift" data-ex="camper" aria-pressed="false"><img src="media/v14-guide-caravan.webp" alt="Toyota Prado hitched to a Jayco pop-top caravan" style="object-position:50% 62%"><span class="cap"><b>Campers</b><small>Try a Jayco Swan</small></span></button>
-  </div>
 
-
-  <section class="sec trust">
-    <figure class="tr-ph"><img src="media/ute-surf.webp" srcset="media/ute-surf-900.webp 900w, media/ute-surf.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="White HiLux driving through the surf" style="object-position:50% 55%" loading="lazy"><figcaption><b>1,390</b>real car, ute and motorbike auction results to check against.</figcaption></figure>
-    <div>
-      <p class="kick">Where the prices come from</p><h2>Cars, utes and bikes, checked against real sales.</h2>
-      <p class="tr-p">The fair price starts from my price guide, then allows for age, kilometres and condition. Where the auctions have sold the same model, it is checked against those real prices too. No account, and the ads you paste never leave your device.</p>
-      <ol class="s3"><li><b>Paste the ad</b>From Marketplace, Gumtree, carsales or eBay.</li><li><b>It works out the value</b>Price guide first, then auction sales of that model.</li><li><b>You get the price</b>Fair price, offer and walk-away line.</li></ol>
-      <a class="btn alt" href="how.html">How we price it</a>
+  <section class="bf-sec" aria-labelledby="placesH">
+    <div class="bf-sec-h">
+      <h2 id="placesH">Places to search</h2>
+      <p>Public Australian listing and auction sites. Check dates are shown only on links that opened cleanly.</p>
     </div>
+    <div class="bf-chips" id="homeCats" role="group" aria-label="Filter places to search">
+      <button class="bf-chip" type="button" data-cat="all" aria-pressed="true">All sites</button>
+      <button class="bf-chip" type="button" data-cat="car" aria-pressed="false">Cars &amp; utes</button>
+      <button class="bf-chip" type="button" data-cat="bike" aria-pressed="false">Motorbikes</button>
+      <button class="bf-chip" type="button" data-cat="caravan" aria-pressed="false">Caravans</button>
+      <button class="bf-chip" type="button" data-cat="boat" aria-pressed="false">Boats</button>
+      <button class="bf-chip" type="button" data-cat="auction" aria-pressed="false">Auctions</button>
+    </div>
+    <div class="bf-places" id="homePlaces"></div>
+  </section>
+
+  <section class="bf-sec" aria-labelledby="chkH">
+    <div class="bf-sec-h">
+      <h2 id="chkH">Five checks before you pay</h2>
+      <p>Plain reminders with zero guessed figures. <a href="guides.html">Open the full tickable checklist</a>.</p>
+    </div>
+    <div class="bf-chk-list" id="homeChecklist"></div>
   </section>
 </main>
-
 <script>
 (function () {
   "use strict";
-  var $ = function (id) { return document.getElementById(id); };
-  var EX = {
-    ute: "2016 Toyota Hilux SR5 4x4\n$27,500\n168,000 km\nWarwick, QLD",
-    dmax: "2019 Isuzu D-Max LS-U 4x4\n$26,000\n110,000 km\nListed 2 days ago in Armidale, NSW",
-    lc: "1996 Toyota LandCruiser 80 Series GXL 4.2 diesel\n$36,500\n340,000 km\nListed 3 days ago in Gympie, QLD",
-    camper: "2019 Jayco Swan Outback camper trailer\n$21,000\nListed 3 days ago in Stanthorpe, QLD",
-    ktm: "2019 Honda CRF250L\n$4,700\n9,000 km\nListed 5 days ago in Stanthorpe, QLD",
-    rzr: "Polaris RZR XP 1000 2020\n$18,000\nListed 2 days ago in Toowoomba, QLD\nRegistered, harness seats, roof.",
-    ski: "2019 Sea-Doo GTI 130 jet ski with trailer\n$11,500\n85 hours\nListed 4 days ago in Gold Coast, QLD",
-    ranger: "2019 Ford Ranger XLT dual cab 4x4 auto\n$29,900\n142,000 km\nListed 2 days ago in Toowoomba, QLD\nRego till March, service history, tow bar.",
-    boat: "2015 tinnie 3.7 m, 30hp motor, with trailer\n$2,700\nListed 3 days ago in Stanthorpe, QLD",
-    rolex: "Rolex Submariner Date 2018, box and papers\n$12,500\nListed 3 days ago in Brisbane, QLD",
-    gt: "2018 Ford Mustang GT fastback auto\n$45,000\n38,000 km\nListed 4 days ago in Gold Coast, QLD",
-    wo: "2012 Toyota Corolla Ascent\n$5,900\n180,000 km\nListed today in Tenterfield, NSW\nStatutory write-off, finance owing"
-  };
-  var ta = $("dText"), out = $("dRes"), tiles = document.querySelectorAll(".tile");
-  function mark(b) { [].forEach.call(tiles, function (t) { t.setAttribute("aria-pressed", t === b); }); }
-  ta.addEventListener("focus", function () { BFS.load(BFS.ENGINE).catch(function () {}); }, { once: true });
-  [].forEach.call(document.querySelectorAll("[data-ex]"), function (b) { b.onclick = function () {
-    ta.value = EX[b.dataset.ex]; mark(b.classList.contains("tile") ? b : null); check();
-    if (!b.closest(".stage")) window.scrollTo({ top: 0, behavior: "smooth" }); }; });
-  $("demo").addEventListener("submit", function (e) { e.preventDefault(); check(); });
-  try { var p = localStorage.getItem("bf_web_paste"); if (p && p !== "null") ta.value = p; } catch (e) {}
+  if (!window.BFHonest) return;
+  var H = window.BFHonest, esc = H.esc;
+  var activeCat = "all";
 
-  function sentences(s, max) {   // whole sentences only, up to about max letters
-    var parts = String(s || "").match(/[^.!?]+[.!?]+(\s|$)/g) || [String(s || "")], o = "";
-    for (var i = 0; i < parts.length; i++) { if (o && (o + parts[i]).length > max) break; o += parts[i]; }
-    return o.trim();
+  function renderPlaces() {
+    var box = document.getElementById("homePlaces");
+    if (!box) return;
+    var list = H.PLACES.filter(function (p) {
+      return activeCat === "all" || p.cat === activeCat || p.cat === "all";
+    });
+    box.innerHTML = list.map(function (p) {
+      return '<article class="bf-place">' +
+        '<h3>' + esc(p.name) + '</h3>' +
+        '<p>' + esc(p.note) + '</p>' +
+        '<div class="bf-pfoot"><small>' + esc(H.formatCheckedLabel(p.checkedDate)) + '</small>' +
+        '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">Open site &#8599;</a></div>' +
+        '</article>';
+    }).join("");
   }
-  function name(x) {   // what it was priced as: make and model, or the price-guide entry it matched
-    if (x.model) return x.make && String(x.model).toLowerCase().indexOf(String(x.make).toLowerCase()) === 0 ? x.model : [x.make, x.model].filter(Boolean).join(" ");
-    return (x.classic && x.classic.name) || (x.moto && x.moto.name.replace(/\s*\([^)]*\)/, "")) || (x.guideItem && x.guideItem.name) || x.make || "";
+
+  var cats = document.getElementById("homeCats");
+  if (cats) {
+    cats.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-cat]");
+      if (!b) return;
+      activeCat = b.dataset.cat;
+      [].forEach.call(cats.querySelectorAll("button[data-cat]"), function (o) {
+        o.setAttribute("aria-pressed", o === b);
+      });
+      renderPlaces();
+    });
   }
-  function method(v) {   // the engine's own line on how it got the price, without the name in front
-    var w = (v.why || []).filter(function (w) { return w && /(keeps|sells? for) about/.test(w[1]) && !/auction/.test(w[1]); })[0];
-    if (!w) return "";
-    var s = sentences(w[1].replace(/^[^:]{3,90}: /, ""), 150); return s.charAt(0).toUpperCase() + s.slice(1);
+
+  var chkBox = document.getElementById("homeChecklist");
+  if (chkBox) {
+    chkBox.innerHTML = H.CHECKLIST_CORE.slice(0, 5).map(function (c) {
+      var lnk = c.linkUrl ? '<a href="' + esc(c.linkUrl) + '" target="_blank" rel="noopener">' + esc(c.linkLabel) + ' &#8599;</a>' : "";
+      return '<div class="bf-place"><h3>' + esc(c.title) + '</h3><p>' + esc(c.detail) + '</p>' + lnk + '</div>';
+    }).join("");
   }
-  function missing(x, v) {   // say what to add, not just that something is missing
-    if (x.cat === "caravan") return 'Caravans are priced by length and age. <a href="caravan.html">Check it in the caravan checker</a>';
-    var m = [name(x) ? "" : "the make and model", x.year ? "" : "the year", x.cat === "car" && !x.km ? "the kilometres" : ""].filter(Boolean);
-    return m.length ? "Add " + (m.length > 1 ? m.slice(0, -1).join(", ") + " and " + m[m.length - 1] : m[0]) + ", then check again." : BFS.esc(sentences((((v.why || []).filter(function (w) { return w && /can't price|hard to price|for me to price|give a price|aren't in the price guide/i.test(w[1]); })[0]) || [])[1] || "Add the exact model from the badge or the ad title, then check again.", 220));   // nothing missing: give the real reason, such as "too rare to price"
-  }
-  function plain(s, x) { var k = (x.moto && x.moto.kind) || ""; return k === "sxs" ? s.replace("bikes like this sell", "side-by-sides like this sell") : k === "quad" ? s.replace("bikes like this sell", "quads like this sell") : s; }
-  function fit() { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight + 4, 240) + "px"; }
-  ta.addEventListener("input", function () { fit(); mark(null); });
-  addEventListener("load", fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  function check() {
-    fit();
-    var t = ta.value.trim(), money = BFS.money, esc = BFS.esc, isEx = Object.keys(EX).some(function (k) { return EX[k] === t; });
-    if (!t) {   /* nothing pasted: clear the last answer and say so */
-      out.className = "vd"; out.innerHTML = '<p class="tk-k">Nothing to check yet</p><p class="v-hero">Paste an ad</p><p class="v-adv">Put the words from the ad in the box, then press Check a price.</p>';
-      $("dRead").innerHTML = ""; $("dReadW").hidden = true; mark(null);
-      PriceLine.show({ scene: "road" }); ta.focus(); return; }
-    out.className = "vd";
-    out.innerHTML = '<p class="idle"><span class="spin"></span>Working out the price…</p>';
-    BFS.load(BFS.ENGINE).then(function () {
-      var x = BF.parse(t), v = BF.value(x, []);
-      var rd = [x.year, name(x), x.trim && x.trim.name, x.km ? Math.round(x.km).toLocaleString("en-AU") + " km" : "", x.loc].filter(Boolean);
-      document.getElementById("dRead").innerHTML = rd.map(function (s) { return "<li>" + esc(String(s)) + "</li>"; }).join("") + (name(x) ? "" : '<li class="no">Make and model not read</li>'); document.getElementById("dReadW").hidden = false;
-      var vd = String(v.verdict || "").toUpperCase();
-      var price = x.price || x.ask, noPrice = /^ADD THE PRICE/.test(vd); if (noPrice) price = 0;   /* no price, or a stand-in like $1 */
-      var conf = { high: "Fairly sure", medium: "Somewhat sure", low: "Rough guess" }[v.conf] || "";
-      var why = (v.why || []).filter(function (w) { return w && w[1]; });
-      var of = function (k) { return why.filter(function (w) { return w[0] === k; }); };
-      var bad = of("bad"), flagged = bad.length > 0;
-      var pick = v.broken && !flagged ? (v.trouble || []).slice(1, 2).map(function (q) { return ["warn", q.msg]; }) : flagged ? bad.slice(0, 2) : (of("warn")[0] || of("good")[0] || why[0] ? [of("warn")[0] || of("good")[0] || why[0]] : []);
-      var whyH = pick.length ? '<ul class="why v-why">' + pick.map(function (w) { return '<li class="' + (w[0] === "bad" ? "bad" : w[0] === "warn" ? "warn" : w[0] === "good" ? "good" : "") + '">' + esc(plain(w[1], x)) + "</li>"; }).join("") + "</ul>" : "";
-      var how = flagged || x.cat === "car" ? "" : method(v); if (how && !pick.some(function (w) { return w[1].indexOf(how.slice(1, 40)) > -1; })) whyH += '<p class="v-how"><b>How:</b> ' + esc(plain(how, x)) + "</p>";
-      var more = '<p class="v-more"><a href="flip-pro.html" id="dMore">Reselling it? See the profit after costs</a></p>' + (v.fair ? '<p class="v-more">Fair price means a private sale. Auctions usually sell for less.</p>' : "");
-      var h, cls = "", word, broke = false, hold = BF.held(x, v), holdH = hold ? '<div class="n2"><div class="no"><span>' + (hold === "Don't" ? "Offer" : "Before you offer") + '</span><b>' + esc(hold) + '</b></div></div>' : "";
-      var rawAsk = Number(x.price || x.ask || 0);
-      var firstLine = t.split(/\r?\n/)[0] || "";
-      var hd = (window.BFPro && BFPro.honestyDetail) ? BFPro.honestyDetail({ title: firstLine, text: t, ask: rawAsk, major: flagged, held: !!hold }) : { kind: "", msg: "" };
-      if (hd.kind === "redflag") {
-        flagged = true;
-        hold = hold || "Don't";
-        cls = "bad";
-        word = "Walk away";
-        var rfLbl = "Red flag: cheap for a reason";
-        h = '<p class="tk-k">The verdict</p><p class="v-hero">' + esc(word) + "</p>" +
-          '<p class="v-sub">' + esc(rfLbl) + "</p>" +
-          '<div class="n2"><div class="no"><span>' + (hold === "Don't" ? "Offer" : "Before you offer") + '</span><b>' + esc(hold) + '</b></div></div>' +
-          '<p class="v-adv">' + esc(hd.msg) + "</p>" + whyH + more;
-      } else if (hd.kind === "rare") {
-        hold = "Held";
-        cls = "";
-        word = "Rare special";
-        h = '<p class="tk-k">The verdict</p><p class="v-hero">' + esc(word) + "</p>" +
-          '<p class="v-sub">Needs verified local comps — price held</p>' +
-          '<div class="n2"><div class="no"><span>Before you offer</span><b>Held</b></div></div>' +
-          '<p class="v-adv">' + esc(hd.msg) + "</p>" + more;
-      } else if (hd.kind === "placeholder" || (v.fair && noPrice && !flagged)) {
-        hold = hold || (hd.kind === "placeholder" ? "Ask seller" : "");
-        word = "Add the price";
-        h = '<p class="tk-k">No real asking price yet' + (conf ? " <span>(" + esc(conf.toLowerCase()) + ")</span>" : "") + '</p><p class="v-hero">' + (hd.kind === "placeholder" ? "Ask the seller" : "Worth about " + money(v.fair)) + '</p><p class="v-sub">Ask the seller what they want for it</p>' +
-          '<div class="n2"><div class="no"><span>Before you offer</span><b>Ask seller</b></div></div>' +
-          (hd.msg ? '<p class="v-adv">' + esc(hd.msg) + "</p>" : "") + whyH + more;
-      } else if (v.fair && price) {
-        var r = price / v.fair, gap = Math.abs(price - v.fair), diff = Math.round((r - 1) * 100);
-        cls = r <= 0.95 ? "good" : r >= 1.06 ? "bad" : "";
-        word = r <= 0.95 ? "Below market" : r >= 1.06 ? "Above market" : "Fair price";
-        var lbl = diff === 0 ? "Right on the fair price" : money(gap) + " (" + Math.abs(diff) + "%) " + (diff < 0 ? "under" : "over") + " the fair price";
-        broke = !flagged && !v.hold && !!v.broken;
-        if (flagged) { cls = "bad"; word = "Walk away"; lbl = "Red flag: cheap for a reason"; }
-        if (broke) { cls = ""; word = "Repairs first"; lbl = "Worth about " + money(v.fair) + " if it ran properly"; }
-        var held = v.hold && v.hold !== "Don't" ? v.hold : "";   /* money owing or a write-off: what to check first, never an offer */
-        h = '<p class="tk-k">The verdict' + (conf && !flagged ? " <span>(" + esc(conf.toLowerCase()) + ")</span>" : "") + '</p><p class="v-hero">' + esc(word) + "</p>" +
-          '<p class="v-sub">' + esc(lbl) + "</p>" +
-          '<div class="n2">' + (held ? '<div class="no"><span>Before you offer</span><b>' + esc(held) + '</b></div>' : broke ? '<div><span>Offer</span><b>Get a repair quote</b></div>' : flagged || v.hold ? '<div class="no"><span>Offer</span><b>Don\'t</b></div>' : '<div><span>Offer</span><b>' + (v.offer ? money(v.offer) : "-") + "</b></div>") + (v.walk && !flagged && !v.hold && !broke ? '<div><span>Walk away over</span><b>' + money(v.walk) + '</b></div>' : '') + "</div>" +
-          (v.advice && !(flagged && /^Yes/.test(v.advice)) ? '<p class="v-adv">' + esc(sentences(v.advice, 120)) + "</p>" : "") + whyH + more;
-      } else {
-        word = vd ? vd.charAt(0) + vd.slice(1).toLowerCase() : "Need more info";
-        h = '<p class="tk-k">The verdict</p><p class="v-hero">' + esc(word) + "</p>" + holdH + '<p class="v-adv">' + (v.fair ? esc(sentences(v.advice || "", 160)) : missing(x, v)) + "</p>" + more;
-      }
-      out.className = "vd " + cls;
-      out.innerHTML = h;
-      var suppressLine = !!hd.kind;
-      PriceLine.show({ scene: PriceLine.pick(x), ask: suppressLine ? 0 : price, fair: suppressLine ? 0 : v.fair, offer: suppressLine || broke || v.hold || flagged ? 0 : v.offer, flag: flagged, broke: broke, word: word, sample: isEx, year: x.year }, true);
-      /* take this ad to the profit page in the link itself, so a new tab or a reload keeps it. Always send the red flag, even when we have no price */
-      var ad = { hold: hold || (v.broken || (x.flags && x.flags.broken) ? "Get a repair quote" : flagged ? "Don't" : ""), buy: suppressLine ? 0 : (price >= 300 ? price : 0), sell: suppressLine ? 0 : (v.fair || 0), cat: x.moto ? "bike" : x.cat, eng: window.QDUTY && !x.moto ? QDUTY(price, t).engine : null, name: name(x) ? [x.year, name(x)].filter(Boolean).join(" ") : "" };
-      $("dMore").href = "flip-pro.html#ad=" + encodeURIComponent(JSON.stringify(ad));
-      $("dMore").onclick = function () { try { localStorage.setItem("bf_web_paste", t); } catch (er) {} };
-    }).catch(function () { out.innerHTML = '<p class="idle">Couldn\'t load the checker. <a href="app.html">Open the full checker</a></p>'; });
-  }
-  PriceLine.init({ scene: "ute", ask: 27500, fair: 35500, offer: 25600, word: "Below market", sample: true });
-  var fresh = !ta.value.trim(); if (fresh) ta.value = EX.ute;
-  if (!fresh && ta.value.trim() !== EX.ute) check();   /* a saved paste: check it now */
-  else { var warm = function () { BFS.load(BFS.ENGINE).catch(function () {}); ["pointerdown", "keydown", "touchstart", "scroll"].forEach(function (ev) { removeEventListener(ev, warm); }); };
-    ["pointerdown", "keydown", "touchstart", "scroll"].forEach(function (ev) { addEventListener(ev, warm, { passive: true, once: true }); }); }
+
+  renderPlaces();
 })();
 </script>
-<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (r) { if (r && r.update) return r.update(); }).catch(function () {});</script>
-<script>
-/* the first tap in the box picks up the whole sample ad, so a paste or typing replaces it */
-(function(){var t=document.getElementById("dText"),was=t.value;t.addEventListener("focus",function(){if(t.value===was)setTimeout(function(){t.select()},0)},{once:true})})();
-</script>
-<script src="duty.js"></script>
-<script src="pro-pro.js?v=14i3"></script>
 </body>
 </html>
