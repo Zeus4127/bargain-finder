@@ -56,7 +56,7 @@
 .ln-msg{position:absolute;left:14px;right:14px;bottom:6px;z-index:3;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 12px;font:700 13px/1.25 "BF Text",sans-serif;color:#FAF5EA}
 .ln-msg .ln-subnote{font-weight:600;opacity:.95}
 .ln-msg .ln-few{background:#1E1B18;color:#FAF5EA;padding:3px 10px;border-radius:99px;font-weight:800;border:1px solid rgba(255,255,255,.28)}
-.ln-empty{position:absolute;left:16px;right:16px;top:52px;z-index:3;font:700 1rem/1.35 "BF Text",sans-serif;color:#FAF5EA}
+.ln-empty{position:absolute;left:16px;right:16px;top:44px;bottom:8px;overflow-y:auto;z-index:3;font:700 min(1rem,19px)/1.28 "BF Text",sans-serif;color:#FAF5EA}
 .ln-empty b{color:#FFF}
 
 /* Photo caption pill */
@@ -64,14 +64,15 @@
 .sp2:empty{display:none}
 
 /* Right-hand / stacked model chooser card */
-.pl-card{background:var(--card);color:var(--ink);border-radius:18px;padding:15px 17px;box-shadow:0 18px 40px rgba(20,24,16,.28);display:flex;flex-direction:column;gap:9px}
+.pl-card{background:var(--card);color:var(--ink);border-radius:18px;padding:15px 17px;box-shadow:0 18px 40px rgba(20,24,16,.28);display:flex;flex-direction:column;gap:9px;min-width:0;overflow-wrap:break-word}
 .pl-card-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 10px}
 .pl-card-h h2{font-size:1.38rem;line-height:1.12}
-.pl-count{display:inline-block;font:750 .86rem/1.2 "BF Text",sans-serif;background:rgba(31,77,58,.12);color:#173B2C;padding:4px 10px;border-radius:99px}
-.pl-pick label{display:block;font:700 .94rem/1.25 "BF Text",sans-serif;color:var(--ink);margin-bottom:5px}
-.pl-pick select{width:100%;min-height:46px;border-radius:12px;box-shadow:none;border:1.5px solid rgba(30,27,24,.34);background-color:var(--field);font:650 .95rem/1.25 "BF Text",sans-serif;padding:.5rem 2.4rem .5rem .85rem}
+.pl-count{display:inline-block;max-width:100%;font:750 .86rem/1.2 "BF Text",sans-serif;background:rgba(31,77,58,.12);color:#173B2C;padding:4px 10px;border-radius:99px;overflow-wrap:break-word}
+.pl-pick{min-width:0}
+.pl-pick label{display:block;font:700 .94rem/1.25 "BF Text",sans-serif;color:var(--ink);margin-bottom:5px;overflow-wrap:break-word}
+.pl-pick select{width:100%;max-width:100%;min-width:0;min-height:46px;border-radius:12px;box-shadow:none;border:1.5px solid rgba(30,27,24,.34);background-color:var(--field);font:650 .95rem/1.25 "BF Text",sans-serif;padding:.5rem 2.4rem .5rem .85rem}
 .pl-quick{display:flex;flex-wrap:wrap;gap:6px}
-.pl-qbtn{min-height:44px;padding:6px 11px;border-radius:99px;border:1.5px solid rgba(30,27,24,.28);background:var(--field);color:var(--ink);font:700 .86rem/1.2 "BF Text",sans-serif;cursor:pointer}
+.pl-qbtn{min-height:44px;max-width:100%;padding:6px 11px;border-radius:99px;border:1.5px solid rgba(30,27,24,.28);background:var(--field);color:var(--ink);font:700 .86rem/1.2 "BF Text",sans-serif;cursor:pointer;white-space:normal;text-align:center;overflow-wrap:break-word}
 .pl-qbtn:hover{border-color:var(--gum);background:#fff}
 .pl-qbtn[aria-pressed="true"]{background:var(--gum);border-color:var(--gum);color:#fff}
 .pl-detail{padding:10px 12px;border-radius:12px;background:#F3E9D4;border:1px solid rgba(30,27,24,.15);font:550 .92rem/1.42 "BF Text",sans-serif;color:var(--ink)}
@@ -87,7 +88,7 @@
 .pl-mrow.on{border-color:var(--gum);background:#EBF4EE;box-shadow:inset 0 0 0 1px var(--gum)}
 .pl-mrow.static{cursor:default}
 .pl-mrow.static:hover{border-color:var(--line);background:var(--field)}
-.pl-mrow-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pl-mrow-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 8px}
 .pl-mrow-title{font-weight:750;color:var(--ink)}
 .pl-mrow-price{font-weight:850;color:var(--ink);white-space:nowrap}
 .pl-mrow-sub{color:var(--mute);font-size:.83rem;line-height:1.35}
@@ -112,13 +113,18 @@
   .stage{overflow:visible;background:var(--base);display:flex;flex-direction:column}
   .st-box{position:relative;height:480px;background:var(--sky)}
   .hd{position:absolute;z-index:3;left:var(--gut);right:var(--gut);top:20px;padding:0!important}
+  .hd-sub{font-size:min(1rem,19px)}
+  .hd-free{font-size:min(.95rem,18px)}
   .cards{padding:16px var(--gut) 0}
+}
+@media (min-width:700px) and (max-width:1179px){
+  .stage h1{font-size:min(clamp(2.4rem,min(4.2vw,8.8vh),4.6rem),7vw)}
 }
 
 @media (max-width:699px){
   .st-box{height:440px}
   .hd{left:16px;right:16px;top:14px}
-  .stage h1{font-size:clamp(1.95rem,9.2vw,2.85rem);line-height:1.02}
+  .stage h1{font-size:min(clamp(1.95rem,9.2vw,2.85rem),13vw);line-height:1.02;overflow-wrap:break-word}
   .hd-sub{display:none}
   .hd-free{display:none}
   .st-img{-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
@@ -162,20 +168,22 @@
 .ps-plot-btn:hover{background:var(--gum);border-color:var(--gum);color:#fff}
 .ps-cards{display:none}
 .ps-more{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:1rem}
+.ps-more .btn{white-space:normal;text-align:center;max-width:100%;line-height:1.25}
 
 @media (max-width:1100px){
-  .ps-filters{grid-template-columns:1fr 1fr 1fr}
+  .ps-filters{grid-template-columns:repeat(3,minmax(0,1fr))}
   .ps-filters .ps-search-f{grid-column:1/-1}
 }
 @media (max-width:699px){
   .ps-box{padding:1rem .95rem}
-  .ps-filters{grid-template-columns:1fr}
+  .ps-filters{grid-template-columns:minmax(0,1fr)}
   .ps-tbl-wrap{display:none}
   .ps-cards{display:grid;gap:10px}
-  .ps-card{padding:.95rem 1rem;border-radius:14px;background:var(--field);border:1px solid var(--line);display:grid;gap:6px}
-  .ps-card-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-  .ps-card-top b{font:800 1.05rem/1.25 var(--hfont);color:var(--ink)}
-  .ps-card-top span{font:800 1.05rem/1.2 "BF Text",sans-serif;color:var(--ink);white-space:nowrap}
+  .ps-card{padding:.95rem 1rem;border-radius:14px;background:var(--field);border:1px solid var(--line);display:grid;gap:6px;min-width:0;overflow-wrap:break-word}
+  .ps-card-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 8px}
+  .ps-card-top b{font:800 1.05rem/1.25 var(--hfont);color:var(--ink);overflow-wrap:break-word}
+  .ps-card-top span{font:800 1.05rem/1.2 "BF Text",sans-serif;color:var(--ink);white-space:normal}
   .ps-card-meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.92rem;color:var(--mute)}
   .ps-card-act{margin-top:4px}
+  .ps-plot-btn{white-space:normal;text-align:center;max-width:100%}
 }

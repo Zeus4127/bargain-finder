@@ -40,6 +40,7 @@
       <button class="btn sm" type="button" id="vanPrintBtn">Print checklist</button>
       <button class="btn line sm" type="button" id="vanResetBtn">Reset ticks</button>
       <a class="btn line sm" href="flip-pro.html">QLD caravan &amp; trailer fees &rarr;</a>
+      <span class="muted" id="vanPrintMsg" aria-live="polite"></span>
     </div>
   </section>
 
@@ -126,6 +127,14 @@
   });
 
   document.getElementById("vanPrintBtn").addEventListener("click", function () {
+    var msg = document.getElementById("vanPrintMsg");
+    if (window.CaravanApp && typeof window.CaravanApp.printPage === "function") {
+      window.__printResult = function (ok, note) {
+        if (msg) msg.textContent = note || (ok ? "Print screen opened." : "Printing is not available on this phone.");
+      };
+      window.CaravanApp.printPage("Bargain Finder - Caravan checklist");
+      return;
+    }
     window.print();
   });
 

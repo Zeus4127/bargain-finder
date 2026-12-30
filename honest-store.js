@@ -200,7 +200,13 @@
     var cat = String(raw.cat || fallbackCat || (raw.brand && raw.len ? "caravan" : "other")).toLowerCase();
     if (["car", "bike", "caravan", "trailer", "boat", "other"].indexOf(cat) < 0) cat = "other";
     var ask = cleanPrice(raw.ask != null ? raw.ask : raw.price);
-    var dateRead = stripHintWords(raw.dateRead || raw.seen || raw.date || (raw.addedAt ? String(raw.addedAt).slice(0, 10) : "") || DATA_READ_LABEL);
+    var seenDate = Array.isArray(raw.seen) && raw.seen.length && raw.seen[raw.seen.length - 1] && raw.seen[raw.seen.length - 1].d
+      ? raw.seen[raw.seen.length - 1].d
+      : (typeof raw.seen === "string" ? raw.seen : "");
+    var dateRead = stripHintWords(
+      raw.dateRead || raw.last || raw.first || seenDate || raw.date ||
+      (raw.addedAt ? String(raw.addedAt).slice(0, 10) : "") || DATA_READ_LABEL
+    );
     var statusRaw = String(raw.status || raw.stage || "Watching");
     var status = ALLOWED_STATUS.indexOf(statusRaw) >= 0 ? statusRaw : "Watching";
     var notes = stripHintWords(raw.notes || "");

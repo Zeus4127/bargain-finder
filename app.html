@@ -16,9 +16,10 @@
 <link rel="stylesheet" href="pages-line.css">
 <script src="honest-store.js"></script>
 <style>
-body.bf-mob main{padding:16px var(--gut,18px) 96px;max-width:960px;margin:0 auto}
+body.bf-mob main{padding:16px var(--gut,18px) calc(96px + 2.5rem);max-width:960px;margin:0 auto}
 .bf-mob-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:12px var(--gut,18px);background:var(--gum);color:#fff;position:sticky;top:0;z-index:20}
-.bf-mob-head .brand{color:#fff;font-size:1.35rem;min-height:44px;display:inline-flex;align-items:center}
+.bf-mob-head .brand{flex:1 1 auto;min-width:0;color:#fff;font-size:1.35rem;min-height:44px;display:inline-flex;align-items:center}
+.bf-mob-head .brand .bt{white-space:normal;overflow-wrap:break-word}
 .bf-mob-head .brand em{color:var(--brass-l)}
 .bf-mob-head a.back-web{color:#fff;font:700 .95rem "BF Text",sans-serif;text-decoration:underline;min-height:44px;display:inline-flex;align-items:center}
 @media (max-width:999px){body.bf-mob main{padding-left:16px;padding-right:16px}}
@@ -110,14 +111,40 @@ body.bf-mob main{padding:16px var(--gut,18px) 96px;max-width:960px;margin:0 auto
   if (!window.BFHonest) return;
   var H = window.BFHonest, esc = H.esc;
 
+  var TAB_IDS = ["tabSearch", "tabSaved", "tabChecklist"];
+  var LS_MOB_TAB = "bf_mob_tab_v1";
+
   function showTab(id) {
-    ["tabSearch", "tabSaved", "tabChecklist"].forEach(function (pid) {
+    if (TAB_IDS.indexOf(id) < 0) id = "tabSearch";
+    TAB_IDS.forEach(function (pid) {
       document.getElementById(pid).hidden = pid !== id;
     });
     [].forEach.call(document.querySelectorAll(".bf-app-tabs button[data-panel]"), function (b) {
       b.setAttribute("aria-selected", b.dataset.panel === id);
     });
+    try { localStorage.setItem(LS_MOB_TAB, id); } catch (e) {}
   }
+
+  window.__appBack = function () {
+    var openDialog = document.querySelector("dialog[open]");
+    if (openDialog) {
+      try { openDialog.close(); } catch (e) { openDialog.removeAttribute("open"); }
+      return true;
+    }
+    var modal = document.querySelector('[role="dialog"]:not([hidden]),[aria-modal="true"]:not([hidden])');
+    if (modal) {
+      var closeBtn = modal.querySelector('[data-close],[aria-label*="Close" i],button.close');
+      if (closeBtn) closeBtn.click();
+      else modal.hidden = true;
+      return true;
+    }
+    var openDetails = document.querySelector("details[open]");
+    if (openDetails) {
+      openDetails.open = false;
+      return true;
+    }
+    return false;
+  };
 
   [].forEach.call(document.querySelectorAll(".bf-app-tabs button[data-panel]"), function (b) {
     b.addEventListener("click", function () { showTab(b.dataset.panel); });
@@ -215,17 +242,71 @@ body.bf-mob main{padding:16px var(--gut,18px) 96px;max-width:960px;margin:0 auto
     renderChecklist();
   });
 
-  // Handle incoming share-target parameters cleanly (never estimates a price)
+  // Handle incoming shared text from Android app or PWA share-target cleanly (never estimates a price)
+  function parseSharedRaw(raw) {
+    var text = String(raw == null ? "" : raw).replace(/\r\n?/g, "\n").trim();
+    if (!text) return null;
+    var url = "";
+    var m = text.match(/https?:\/\/[^\s<>"']+/i);
+    if (m) {
+      url = H.safeUrl(m[0].replace(/[.,;:!?)\]]+$/, ""));
+      text = text.replace(m[0], " ").trim();
+    }
+    var lines = text.split("\n").map(function (l) { return l.replace(/\s+/g, " ").trim(); }).filter(Boolean);
+    var title = lines.length ? lines[0].slice(0, 120) : "";
+    var notes = lines.length > 1 ? lines.slice(1).join(" · ").slice(0, 240) : "";
+    if (!title && url) {
+      try {
+        var u = new URL(url);
+        title = ("Shared listing (" + u.hostname.replace(/^www\./, "") + ")").slice(0, 120);
+      } catch (e) {
+        title = "Shared listing";
+      }
+    }
+    return (title || url) ? { title: title, url: url, notes: notes } : null;
+  }
+
+  function applySharedDraft(draft) {
+    if (!draft) return false;
+    if (draft.title) document.getElementById("mTitle").value = String(draft.title).slice(0, 120);
+    if (draft.url) document.getElementById("mLink").value = H.safeUrl(draft.url);
+    if (draft.notes) document.getElementById("mNotes").value = String(draft.notes).slice(0, 240);
+    showTab("tabSaved");
+    var msg = document.getElementById("mMsg");
+    if (msg) msg.textContent = "Shared text filled in — check the details and tap Save listing to save.";
+    return true;
+  }
+
+  window.__sharedText = function (raw) {
+    return applySharedDraft(parseSharedRaw(raw));
+  };
+
+  var forcedTab = false;
   try {
     var qs = new URLSearchParams(location.search);
-    var sharedTitle = qs.get("title") || qs.get("text") || "";
+    var sharedTitle = qs.get("title") || "";
+    var sharedText = qs.get("text") || "";
     var sharedUrl = qs.get("url") || "";
-    if (sharedTitle || sharedUrl) {
-      document.getElementById("mTitle").value = sharedTitle.slice(0, 120);
-      document.getElementById("mLink").value = H.safeUrl(sharedUrl);
-      showTab("tabSaved");
+    if (sharedTitle || sharedText || sharedUrl) {
+      var combined = [sharedTitle, sharedText, sharedUrl].filter(Boolean).join("\n");
+      var parsed = parseSharedRaw(combined);
+      if (parsed) {
+        if (sharedUrl && !parsed.url) parsed.url = H.safeUrl(sharedUrl);
+        if (sharedTitle) parsed.title = sharedTitle.slice(0, 120);
+        applySharedDraft(parsed);
+        forcedTab = true;
+      }
     }
   } catch (e) {}
+
+  if (!forcedTab) {
+    try {
+      var savedTab = localStorage.getItem(LS_MOB_TAB);
+      if (savedTab && TAB_IDS.indexOf(savedTab) >= 0) {
+        showTab(savedTab);
+      }
+    } catch (e) {}
+  }
 
   H.sanitizeLegacyStorage(function () { renderSaved(); });
   renderSearch();

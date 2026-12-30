@@ -43,6 +43,7 @@
       <button class="btn line sm" type="button" id="resetChkBtn">Reset ticks</button>
       <a class="btn line sm" href="flip-pro.html">QLD statutory costs calculator &rarr;</a>
       <a class="btn line sm" href="caravan.html">Caravan checklist &rarr;</a>
+      <span class="muted" id="printMsg" aria-live="polite"></span>
     </div>
   </section>
 </main>
@@ -81,6 +82,14 @@
   });
 
   document.getElementById("printBtn").addEventListener("click", function () {
+    var msg = document.getElementById("printMsg");
+    if (window.CaravanApp && typeof window.CaravanApp.printPage === "function") {
+      window.__printResult = function (ok, note) {
+        if (msg) msg.textContent = note || (ok ? "Print screen opened." : "Printing is not available on this phone.");
+      };
+      window.CaravanApp.printPage("Bargain Finder - Pre-buy checklist");
+      return;
+    }
     window.print();
   });
 

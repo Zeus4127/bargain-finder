@@ -67,7 +67,8 @@
       reason: "",
       bpSummary: "",
       activeIdx: -1,
-      onSelect: null
+      onSelect: null,
+      onClear: null
     };
 
     function isWide() { return window.innerWidth >= 1180; }
@@ -101,12 +102,12 @@
       return { W: W, L: pad, R: Math.max(pad + 60, W - pad), phone: phone };
     }
 
-    function drawTape(tape, g, minVal, maxVal) {
+    function drawTape(tape, g, minVal, maxVal, minPxOverride) {
       var span = Math.max(1000, maxVal - minVal);
       var k = (g.R - g.L) / span;
       var X = function (v) { return g.L + (v - minVal) * k; };
       var V = function (x) { return minVal + (x - g.L) / k; };
-      var minPx = g.phone ? 54 : 84;
+      var minPx = minPxOverride || (g.phone ? 54 : 84);
       var s = stepSize(minPx / k);
       var start = Math.ceil(Math.max(0, V(-20)) / s) * s;
       var html = "";
@@ -128,6 +129,51 @@
       return X;
     }
 
+    function measureTape(tape, phone) {
+      var baseH = phone ? 34 : 38;
+      var baseMin = phone ? 54 : 84;
+      tape.innerHTML = '<s style="position:static;display:inline-block;width:auto;margin:0;visibility:hidden;white-space:nowrap">$100k</s>';
+      var probe = tape.firstChild;
+      var pw = probe ? probe.offsetWidth : 0;
+      var ph = probe ? probe.offsetHeight : 0;
+      tape.innerHTML = "";
+      var tapeH = Math.max(baseH, ph ? Math.ceil(ph + 14) : baseH);
+      var minPx = Math.max(baseMin, pw ? Math.ceil(pw + 18) : baseMin);
+      return { tapeH: tapeH, minPx: minPx };
+    }
+
+    function fitStageForText(g, sp2, tapeH, idleEl) {
+      var baseLnH = g.phone ? 156 : 152;
+      var needLnH = baseLnH;
+      if (idleEl) {
+        idleEl.style.top = (tapeH + 10) + "px";
+        needLnH = Math.max(baseLnH, Math.ceil(tapeH + 10 + idleEl.scrollHeight + 16));
+      } else if (tapeH > (g.phone ? 34 : 38)) {
+        needLnH = baseLnH + (tapeH - (g.phone ? 34 : 38));
+      }
+      if (needLnH > baseLnH) {
+        ln.style.height = needLnH + "px";
+      }
+      if (g.phone && needLnH > baseLnH && sp2) {
+        sp2.style.bottom = (needLnH + 4) + "px";
+      }
+      if (!isWide()) {
+        var baseBoxH = g.phone ? 440 : 480;
+        var hd = st.querySelector(".hd");
+        var hdH = hd ? hd.offsetHeight : 0;
+        var sp2H = (g.phone && sp2) ? (sp2.offsetHeight || 22) : 0;
+        var minUteBand = g.phone ? 150 : 185;
+        var needBoxH = Math.max(baseBoxH, Math.ceil(hdH + 22 + minUteBand + sp2H + needLnH));
+        if (needBoxH > baseBoxH) {
+          box.style.height = needBoxH + "px";
+        }
+      }
+      if (needLnH > baseLnH || box.style.height) {
+        return placeUte();
+      }
+      return g;
+    }
+
     function positionPin(pin, dotX, W) {
       var pw = pin.offsetWidth || 200;
       var left = Math.max(10, Math.min(W - pw - 10, dotX - pw / 2));
@@ -137,6 +183,8 @@
     function render() {
       if (!st || !box || !img || !ln) return;
       st.style.setProperty("--sky", UTE.sky);
+      box.style.height = "";
+      ln.style.height = "";
       ln.innerHTML = "";
       [].forEach.call(box.querySelectorAll(".sp2,.pl-pin"), function (n) { n.remove(); });
 
@@ -145,16 +193,24 @@
       var tape = el("div", "ln-tape");
       ln.appendChild(road);
       ln.appendChild(tape);
-      box.appendChild(el("div", "sp2", UTE.cap));
+      var sp2 = el("div", "sp2", UTE.cap);
+      box.appendChild(sp2);
+
+      var tm = measureTape(tape, g.phone);
+      if (tm.tapeH > (g.phone ? 34 : 38)) {
+        tape.style.height = tm.tapeH + "px";
+        road.style.top = tm.tapeH + "px";
+      }
 
       var sales = state.sales || [];
       var label = state.label || "";
 
       if (!label) {
-        drawTape(tape, g, 0, 120000);
         var idle = el("div", "ln-empty");
         idle.innerHTML = "<b>Recorded past sales line:</b> pick an alike model group to plot its real recorded sales (zero guesses).";
         ln.appendChild(idle);
+        g = fitStageForText(g, sp2, tm.tapeH, idle);
+        drawTape(tape, g, 0, 120000, tm.minPx);
         ln.setAttribute("aria-label", "Price line waiting for a model group choice");
         return;
       }
@@ -165,7 +221,6 @@
         var lo0 = sales.length ? Math.max(0, Math.min.apply(null, sales.map(function (s) { return s.price; })) * 0.8) : 0;
         var hi0 = sales.length ? Math.max.apply(null, sales.map(function (s) { return s.price; })) * 1.2 : 100000;
         if (hi0 <= lo0) hi0 = lo0 + 20000;
-        drawTape(tape, g, lo0, hi0);
         var fewCenter = el("div", "ln-empty");
         fewCenter.innerHTML = "<b>No price line plotted:</b> too few alike sales — plain list shown in the card.";
         ln.appendChild(fewCenter);
@@ -173,6 +228,8 @@
         msgFew.appendChild(el("span", "", label + " — " + countWord));
         msgFew.appendChild(el("span", "ln-few", "Too few alike sales — plain list only"));
         ln.appendChild(msgFew);
+        g = fitStageForText(g, sp2, tm.tapeH, fewCenter);
+        drawTape(tape, g, lo0, hi0, tm.minPx);
         ln.setAttribute("aria-label", label + ": " + countWord + ". Too few alike sales to plot a line; plain list shown below.");
         return;
       }
@@ -184,7 +241,8 @@
       var padAmt = Math.max(2000, Math.round((maxP - minP) * 0.1));
       var domainLo = Math.max(0, minP - padAmt);
       var domainHi = maxP + padAmt;
-      var X = drawTape(tape, g, domainLo, domainHi);
+      g = fitStageForText(g, sp2, tm.tapeH, null);
+      var X = drawTape(tape, g, domainLo, domainHi, tm.minPx);
 
       var dotsWrap = el("div", "pl-dots");
       ln.appendChild(dotsWrap);
@@ -300,6 +358,7 @@
         state.bpSummary = opts.bpSummary || "";
         state.activeIdx = -1; // Always start unselected so no dot looks like a target
         state.onSelect = opts.onSelect || null;
+        state.onClear = opts.onClear || null;
         render();
       },
       selectIndex: function (idx) {
@@ -307,6 +366,26 @@
         state.activeIdx = (idx >= 0 && idx < state.sales.length) ? idx : -1;
         render();
         if (typeof state.onSelect === "function") state.onSelect(state.activeIdx);
+      },
+      clearSelection: function () {
+        var pin = box ? box.querySelector(".pl-pin") : null;
+        var hadPin = !!(pin && !pin.hidden);
+        var hadActive = state.activeIdx >= 0;
+        if (!hadPin && !hadActive) return false;
+        state.activeIdx = -1;
+        if (pin) {
+          pin.hidden = true;
+          pin.textContent = "";
+        }
+        if (ln) {
+          [].forEach.call(ln.querySelectorAll(".pl-dot.on"), function (b) {
+            b.classList.remove("on");
+            b.setAttribute("aria-pressed", "false");
+            if (typeof b.blur === "function") b.blur();
+          });
+        }
+        if (typeof state.onClear === "function") state.onClear();
+        return true;
       }
     };
   }

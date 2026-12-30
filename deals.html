@@ -261,14 +261,59 @@
 
   document.getElementById("csvBtn").addEventListener("click", function () {
     var csv = H.exportListingsCsv();
+    var filename = "saved-listings-" + H.todayIso() + ".csv";
+    var msg = document.getElementById("iMsg");
+    if (window.CaravanApp && typeof window.CaravanApp.saveFile === "function") {
+      window.__fileSaved = function (ok, picked, where) {
+        if (!msg) return;
+        if (ok) {
+          msg.textContent = where
+            ? ("CSV saved to " + where + ".")
+            : ("CSV saved as " + filename + ".");
+        } else if (picked === false) {
+          msg.textContent = "CSV save cancelled.";
+        } else {
+          msg.textContent = "Could not save CSV file on this phone.";
+        }
+      };
+      window.CaravanApp.saveFile(filename, "text/csv", csv);
+      return;
+    }
     var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "saved-listings-" + H.todayIso() + ".csv";
+    a.download = filename;
     document.body.appendChild(a);
     a.click();
+    if (msg) msg.textContent = "Downloaded " + filename + " to your browser Downloads.";
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 100);
   });
+
+  function fillSharedDraft(draft) {
+    if (!draft) return;
+    var titleEl = document.getElementById("iTitle");
+    var linkEl = document.getElementById("iLink");
+    var notesEl = document.getElementById("iNotes");
+    var msg = document.getElementById("iMsg");
+    var form = document.getElementById("itemForm");
+    if (titleEl && draft.title) titleEl.value = String(draft.title).slice(0, 120);
+    if (linkEl && draft.url) linkEl.value = H.safeUrl(draft.url);
+    if (notesEl && draft.notes) notesEl.value = String(draft.notes).slice(0, 240);
+    if (msg) msg.textContent = "Shared text filled in — check the details and tap Add listing to save.";
+    if (form && typeof form.scrollIntoView === "function") {
+      try { form.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { form.scrollIntoView(); }
+    }
+  }
+
+  window.__bfFillSharedDraft = fillSharedDraft;
+
+  try {
+    var pendingDraft = sessionStorage.getItem("bf_shared_draft_v1");
+    if (pendingDraft) {
+      sessionStorage.removeItem("bf_shared_draft_v1");
+      fillSharedDraft(JSON.parse(pendingDraft));
+    }
+  } catch (e) {}
 
   H.sanitizeLegacyStorage(function () { renderListings(); });
   renderSearches();

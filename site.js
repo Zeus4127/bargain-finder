@@ -59,12 +59,111 @@
       }
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && side.classList.contains("open")) {
-        side.classList.remove("open");
-        mb.setAttribute("aria-expanded", "false");
+      if (e.key === "Escape") {
+        if (side.classList.contains("open")) {
+          side.classList.remove("open");
+          mb.setAttribute("aria-expanded", "false");
+        } else if (typeof window.__bfClosePriceLine === "function") {
+          window.__bfClosePriceLine();
+        }
       }
     });
   }
+
+  function closeOpenOverlay() {
+    var openDialog = document.querySelector("dialog[open]");
+    if (openDialog) {
+      try { openDialog.close(); } catch (e) { openDialog.removeAttribute("open"); }
+      return true;
+    }
+    var modal = document.querySelector('[role="dialog"]:not([hidden]),[aria-modal="true"]:not([hidden])');
+    if (modal) {
+      var closeBtn = modal.querySelector('[data-close],[aria-label*="Close" i],button.close');
+      if (closeBtn) closeBtn.click();
+      else modal.hidden = true;
+      return true;
+    }
+    var dp = document.querySelector(".dp.open");
+    if (dp) {
+      dp.classList.remove("open");
+      return true;
+    }
+    var side = document.getElementById("side");
+    if (side && side.classList.contains("open")) {
+      side.classList.remove("open");
+      var mb = document.querySelector(".topbar button[aria-controls='side']");
+      if (mb) mb.setAttribute("aria-expanded", "false");
+      return true;
+    }
+    if (typeof window.__bfClosePriceLine === "function" && window.__bfClosePriceLine()) {
+      return true;
+    }
+    var pin = document.querySelector(".pl-pin:not([hidden])");
+    if (pin) {
+      pin.hidden = true;
+      pin.textContent = "";
+      [].forEach.call(document.querySelectorAll(".pl-dot.on,.pl-mrow.on"), function (b) {
+        b.classList.remove("on");
+        b.setAttribute("aria-pressed", "false");
+      });
+      return true;
+    }
+    var openDetails = document.querySelector("details[open]");
+    if (openDetails) {
+      openDetails.open = false;
+      return true;
+    }
+    return false;
+  }
+
+  window.__appBack = closeOpenOverlay;
+
+  var SHARED_DRAFT_KEY = "bf_shared_draft_v1";
+
+  function parseSharedText(raw) {
+    var text = String(raw == null ? "" : raw).replace(/\r\n?/g, "\n").trim();
+    if (!text) return null;
+    var url = "";
+    var m = text.match(/https?:\/\/[^\s<>"']+/i);
+    if (m) {
+      url = m[0].replace(/[.,;:!?)\]]+$/, "");
+      if (window.BFHonest && typeof window.BFHonest.safeUrl === "function") {
+        url = window.BFHonest.safeUrl(url);
+      }
+      text = text.replace(m[0], " ").trim();
+    }
+    var lines = text.split("\n").map(function (l) {
+      return l.replace(/\s+/g, " ").trim();
+    }).filter(Boolean);
+    var title = lines.length ? lines[0].slice(0, 120) : "";
+    var notes = lines.length > 1 ? lines.slice(1).join(" · ").slice(0, 240) : "";
+    if (!title && url) {
+      try {
+        var u = new URL(url);
+        title = ("Shared listing (" + u.hostname.replace(/^www\./, "") + ")").slice(0, 120);
+      } catch (e) {
+        title = "Shared listing";
+      }
+    }
+    if (!title && !url) return null;
+    return { title: title, url: url, notes: notes };
+  }
+
+  window.__bfParseSharedText = parseSharedText;
+
+  window.__sharedText = function (raw) {
+    var draft = parseSharedText(raw);
+    if (!draft) return false;
+    if (typeof window.__bfFillSharedDraft === "function") {
+      window.__bfFillSharedDraft(draft);
+      return true;
+    }
+    try {
+      sessionStorage.setItem(SHARED_DRAFT_KEY, JSON.stringify(draft));
+    } catch (e) {}
+    location.href = "deals.html#itemForm";
+    return true;
+  };
 
   function footer() {
     var m = document.querySelector("main");

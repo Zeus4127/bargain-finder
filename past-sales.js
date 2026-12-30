@@ -442,8 +442,9 @@
           ? (" (" + extraCount + " unlike/other " + esc(grp.model) + " " + (extraCount === 1 ? "sale" : "sales") + " kept off this line.)")
           : "";
         plCount.textContent = grp.count + " alike sales";
+        var summaryHtml = "<b>" + esc(grp.label) + ":</b> " + grp.count + " alike sales plotted newest-first below. All dots are equal — tap any dot or row to inspect its exact price, body, gearbox, km and date. <b>" + esc(grp.bpSummary) + ".</b>" + extraNote;
         plStatus.className = "pl-detail";
-        plStatus.innerHTML = "<b>" + esc(grp.label) + ":</b> " + grp.count + " alike sales plotted newest-first below. All dots are equal — tap any dot or row to inspect its exact price, body, gearbox, km and date. <b>" + esc(grp.bpSummary) + ".</b>" + extraNote;
+        plStatus.innerHTML = summaryHtml;
         renderMiniList(-1);
         line.setGroup({
           label: grp.label,
@@ -465,6 +466,11 @@
               (s.lot ? (" (Lot " + s.lot + ")") : "") +
               ". <b>" + esc(bpLabel(s.bp)) + ".</b>" + esc(peerNote);
             renderMiniList(idx);
+          },
+          onClear: function () {
+            plStatus.className = "pl-detail";
+            plStatus.innerHTML = summaryHtml;
+            renderMiniList(-1);
           }
         });
         return;
@@ -758,6 +764,10 @@
     if (location.hash === "#past-sales") {
       ensureLoaded();
     }
+
+    root.__bfClosePriceLine = function () {
+      return !!(line && typeof line.clearSelection === "function" && line.clearSelection());
+    };
 
     // Initial render of the ute on the neutral price line (0 bytes of sales.js loaded yet)
     line.render();

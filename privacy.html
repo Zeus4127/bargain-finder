@@ -18,10 +18,12 @@
 .pol{margin-top:1.4rem}
 .pol section{display:grid;grid-template-columns:minmax(0,20rem) minmax(0,1fr);gap:8px 40px;padding:1.35rem 0;border-top:1px solid var(--line)}
 .pol section:first-child{border-top:0}
-.pol h2{font-size:1.45rem}
+.pol h2{font-size:1.45rem;min-width:0;overflow-wrap:break-word}
+.pol>section>div{min-width:0;overflow-wrap:break-word}
 .pol p,.pol li{margin:0 0 .55rem;line-height:1.55}
+.pol a{overflow-wrap:anywhere}
 .pol ul{padding-left:1.2rem}
-@media (max-width:999px){.pol section{grid-template-columns:1fr;gap:6px;padding:1rem 0}}
+@media (max-width:999px){.pol section{grid-template-columns:minmax(0,1fr);gap:6px;padding:1rem 0}}
 </style>
 </head>
 <body class="over pl-sub">

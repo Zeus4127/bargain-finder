@@ -16,10 +16,10 @@
 <script src="site.js"></script>
 <style>
 .cred-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;margin-top:1rem}
-.cred-list li{padding:.6rem 0;border-top:1px solid var(--line);font-size:.96rem;line-height:1.45}
-.cred-list a{font-weight:700;color:var(--ink)}
+.cred-list li{padding:.6rem 0;border-top:1px solid var(--line);font-size:.96rem;line-height:1.45;min-width:0;overflow-wrap:break-word}
+.cred-list a{font-weight:700;color:var(--ink);overflow-wrap:anywhere}
 .cred-list span{color:var(--mute)}
-@media (max-width:999px){.cred-list{grid-template-columns:1fr}}
+@media (max-width:999px){.cred-list{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body class="over pl-sub">
