@@ -1,0 +1,59 @@
+{
+  "basePath": "/bargain-finder/",
+  "widths": [
+    390,
+    800,
+    1366
+  ],
+  "requiredPages": [
+    "index.html",
+    "app.html",
+    "deals.html",
+    "flip-pro.html",
+    "flippro.html",
+    "tools.html",
+    "guides.html",
+    "how.html",
+    "questions.html",
+    "privacy.html",
+    "credits.html",
+    "get-app.html",
+    "caravan.html"
+  ],
+  "minimum": {
+    "files": 190,
+    "textFiles": 60,
+    "links": 180,
+    "pages": 13
+  },
+  "publicPhoneNumbers": {},
+  "scriptFolders": {},
+  "unusedScripts": {},
+  "knownMissing": {},
+  "approvedFiles": {
+    "ocr/eng.traineddata.gz": {
+      "sha256": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
+      "note": "Public Tesseract English reading data. Not readable as text."
+    },
+    "vision/group1-shard1of4": {
+      "sha256": "b837ab72b76b59e217750e0afed94b8f877fce7fff71b8d9cead71fc11612d8c",
+      "note": "Public MobileNet picture model, numbers only. The page that used it is paused."
+    },
+    "vision/group1-shard2of4": {
+      "sha256": "4b9b02a59ecfea1a698a576f1400e876170ef78abe0e06b16195ebfe2983f6d5",
+      "note": "Public MobileNet picture model, numbers only. The page that used it is paused."
+    },
+    "vision/group1-shard3of4": {
+      "sha256": "fab6533531d17b78ad67223c82d9a452263ccc4d309a20db91a5de3714aa6a00",
+      "note": "Public MobileNet picture model, numbers only. The page that used it is paused."
+    },
+    "vision/group1-shard4of4": {
+      "sha256": "617fd3639ac5cfb94a971bef032fcdfa7690816d524117f54a9cc693d0b2c5f4",
+      "note": "Public MobileNet picture model, numbers only. The page that used it is paused."
+    }
+  },
+  "offlineList": {
+    "minimum": 35
+  },
+  "hashRoutes": {}
+}

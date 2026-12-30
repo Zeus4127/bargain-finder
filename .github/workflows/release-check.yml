@@ -1,0 +1,46 @@
+# Release check: main is the live website, so main only changes after this passes.
+#
+# The checker that runs is the copy already on main, not the copy in the pull request, and it
+# fails if a pull request changes anything in .github. One gap remains: GitHub takes THIS file
+# from the pull request, so never merge a pull request that touches .github. Changing the lock
+# is done on purpose, with the lock switched off.
+# Do not add secrets, write permissions, caches, installs or build steps to this job.
+name: Release check
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-check-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  release-check:
+    # The lock on GitHub looks for this exact name. Do not rename it, and do not add an "if:"
+    # here: GitHub counts a skipped job as passed.
+    name: release-check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Get the approved checker from main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          path: trusted
+          persist-credentials: false
+
+      - name: Get the site exactly as it would go live
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: site
+          persist-credentials: false
+
+      - name: Privacy, links and page checks
+        run: node trusted/.github/release-check/check.mjs --site site --trusted trusted --chrome "$(command -v google-chrome)"
