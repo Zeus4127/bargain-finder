@@ -46,10 +46,6 @@
   var PLACES = [
     { name: "Facebook Marketplace", cat: "all", url: "https://www.facebook.com/marketplace/", note: "Browse and search manually in your browser or app.", checkedDate: "" },
     { name: "Gumtree Australia", cat: "all", url: "https://www.gumtree.com.au/", note: "Private and dealer classifieds across cars, trailers, tools and caravans.", checkedDate: "" },
-    { name: "Carsales", cat: "car", url: "https://www.carsales.com.au/", note: "Australian cars, utes and 4WDs.", checkedDate: DATA_READ_LABEL },
-    { name: "Bikesales", cat: "bike", url: "https://www.bikesales.com.au/", note: "Road bikes, dirt bikes, quads and scooters.", checkedDate: DATA_READ_LABEL },
-    { name: "CaravanCampingSales", cat: "caravan", url: "https://www.caravancampingsales.com.au/", note: "Caravans, pop-tops and camper trailers.", checkedDate: DATA_READ_LABEL },
-    { name: "Boatsales", cat: "boat", url: "https://www.boatsales.com.au/", note: "Tinnies, runabouts and jet skis.", checkedDate: DATA_READ_LABEL },
     { name: "eBay Australia", cat: "all", url: "https://www.ebay.com.au/", note: "Tools, parts, watches, machinery and vehicles.", checkedDate: "" },
     { name: "Pickles Auctions", cat: "auction", url: "https://www.pickles.com.au/", note: "Ex-fleet vehicles, machinery and salvage auctions (manual browsing only; check auction terms).", checkedDate: DATA_READ_LABEL },
     { name: "Grays", cat: "auction", url: "https://www.grays.com/", note: "Online vehicle, plant and general auctions (check buyer fees and GST).", checkedDate: DATA_READ_LABEL },
@@ -60,8 +56,6 @@
 
   var DEFAULT_SEARCHES = [
     { id: "s-cars", title: "Cars & utes in Queensland (Gumtree)", cat: "car", url: "https://www.gumtree.com.au/s-cars-vans-utes/qld/c18320l3008841", notes: "Check seller location, rego status and ad date.", checkedDate: "" },
-    { id: "s-vans", title: "Caravans & campers in Queensland (CaravanCampingSales)", cat: "caravan", url: "https://www.caravancampingsales.com.au/items/queensland-state/", notes: "Check ATM plate weight, leak signs and gas certificate.", checkedDate: DATA_READ_LABEL },
-    { id: "s-bikes", title: "Motorbikes in Queensland (Bikesales)", cat: "bike", url: "https://www.bikesales.com.au/bikes/queensland-state/", notes: "Confirm road-registered vs off-road only.", checkedDate: DATA_READ_LABEL },
     { id: "s-gov", title: "Government fleet auctions (GovAuctions)", cat: "auction", url: "https://govauctions.app/", notes: "Check buyer fees, GST and inspection times before bidding.", checkedDate: DATA_READ_LABEL }
   ];
 
@@ -205,7 +199,7 @@
       : (typeof raw.seen === "string" ? raw.seen : "");
     var dateRead = stripHintWords(
       raw.dateRead || raw.last || raw.first || seenDate || raw.date ||
-      (raw.addedAt ? String(raw.addedAt).slice(0, 10) : "") || DATA_READ_LABEL
+      (raw.addedAt ? String(raw.addedAt).slice(0, 10) : "") || todayIso()
     );
     var statusRaw = String(raw.status || raw.stage || "Watching");
     var status = ALLOWED_STATUS.indexOf(statusRaw) >= 0 ? statusRaw : "Watching";
