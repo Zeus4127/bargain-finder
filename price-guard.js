@@ -99,8 +99,10 @@
       after: /^ (?:orange|umber|red|copper|sienna|gold|bronze|amber)\b/ },
     { code: "burnt_flooded", re: "flood(?:ed|s|ing)?|water ?damag\\w*|under ?water|submerged|drowned|inundat\\w*|hail(?:ed|storm)?",
       after: /^ ?(?:lights?|lamps?|lighting)\b/ },
-    { code: "money_owing", re: "owing|owed|owes?|under finance|financed|shows finance|finance to pay|repo|repossess\\w*|(?:has|have|with|still on|still has) finance|finance (?:on it|to be paid|remaining)|loan (?:still )?on it|loan (?:remaining|outstanding)|money outstanding|encumber\\w*|encumbrances?|ppsr (?:hit|alert|encumbrance)|pay ?out figure",
+    { code: "money_owing", re: "owing|owed|owes?|under finance|financed|shows finance|finance to pay|repo|repossess\\w*|(?:has|have|with|still on|still has) finance|finance (?:on it|to be paid|remaining)|loan (?:still )?on it|loan (?:remaining|outstanding)|money outstanding|encumber\\w*|encumbrances?|ppsr (?:hit|alert|encumbrance)",
       after: /^ (?:available|approved|options?|can be arranged|welcome)\b/ },
+    // "Payout figure available" means a loan is still on it, so "available" does not clear this one.
+    { code: "money_owing", re: "pay ?out figure" },
     { code: "damaged_or_project", re: "non ?runn(?:er|ing)|not (?:currently )?(?:running|going|driv(?:ing|able|eable))|(?:does|do|did|will) not (?:run|start|drive|go)|not (?:start|run|drive)|no (?:engine|motor|gearbox|transmission)|needs (?:an? )?(?:new )?(?:engine|motor|gearbox|transmission)|(?:engine|motor|gearbox) (?:is )?(?:gone|stuffed|dead|cooked)|without (?:an? )?(?:engine|motor)|(?:engine|motor) (?:blown|seized|removed|missing|knock\\w*)|(?:blown|seized|dead|stuffed|cooked) (?:engine|motor|head gasket)|blown up",
       after: /^ (?:issues?|problems?|leaks?|noises?|lights?|troubles?|faults?|swaps?|mods?|modifications?|work)\b/, fixed: true },
     { code: "damaged_or_project", re: "wreck\\w*|salvage|crash(?:ed)?|smashed|accident|bent chassis|hit a roo|hit a kangaroo|damag\\w*" },
