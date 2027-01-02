@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bargain Finder · Recorded past sales, buyer checklists and QLD costs</title>
-<meta name="description" content="Recorded past auction sales as plain facts, search links, saved searches and listings, buyer checklists, and official Queensland vehicle costs. Free, offline, nothing uploaded.">
+<title>Bargain Finder · Classic auction archive, manual price compare and QLD/NSW costs</title>
+<meta name="description" content="Classic and collector auction archive as plain facts, manual price comparison with a We can't price this one guard, buyer checklists, and official Queensland and NSW vehicle costs. Free, offline, nothing uploaded.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <meta name="theme-color" content="#1F4D3A">
@@ -14,43 +14,44 @@
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="line.css">
 <script src="honest-store.js"></script>
+<script src="price-guard.js"></script>
 <script src="site.js"></script>
 <script src="line.js"></script>
 <script src="past-sales.js"></script>
 </head>
 <body class="pl-on">
 <main id="top">
-  <section class="stage bleed" aria-label="Recorded past sales on a price line">
+  <section class="stage bleed" aria-label="Classic auction archive on a price line">
     <div class="st-box">
       <img class="st-img" data-n="ute" fetchpriority="high" src="media/line-ute2-700.webp" srcset="media/line-ute2-700.webp 700w, media/line-ute2-1400.webp 1400w, media/line-ute2.webp 2400w" sizes="(max-width:699px) 100vw, (max-width:1179px) 100vw, 72vw" alt="Side view of a Toyota HiLux ute standing on a price line" width="2400" height="1160">
-      <div class="ln" role="region" aria-label="Recorded past sales price line"></div>
+      <div class="ln" role="region" aria-label="Classic auction archive price line"></div>
     </div>
 
     <div class="hd st-in">
       <h1>Real past sales. <em>Not a valuation.</em></h1>
-      <p class="hd-sub">Alike recorded auction sales as equal neutral dots with body, gearbox, km and date, plus official Queensland vehicle fees.</p>
+      <p class="hd-sub">Classic &amp; collector auction archive (1,210 past VIC/QLD sales — not everyday cars), manual price comparison, and official QLD &amp; NSW vehicle fees.</p>
       <p class="hd-free"><span>Free</span><span>No account</span><span>Nothing uploaded</span></p>
     </div>
 
     <div class="cards st-in">
       <div class="pl-card">
         <div class="pl-card-h">
-          <h2>Plot one alike group</h2>
-          <span class="pl-count" id="plCount">Pick a model group</span>
+          <h2>Plot one classic group</h2>
+          <span class="pl-count" id="plCount">Pick a classic group</span>
         </div>
 
         <div class="pl-pick">
-          <label for="plModel">Alike group or plain list (completed sales only)</label>
+          <label for="plModel">Classic &amp; collector archive group or plain list (completed sales only)</label>
           <select id="plModel">
-            <option value="">Choose an alike model group or plain list…</option>
-            <optgroup label="Alike groups with 5+ recent sales (plotted on line)">
+            <option value="">Choose a classic model…</option>
+            <optgroup label="Classic alike groups with 5+ recent sales (plotted on line)">
               <option value="G|Ford Mustang|Convertible|1964–1973">Ford Mustang · Convertible (1964–1973) (10 alike sales)</option>
               <option value="G|Ford Mustang|Coupe|1965–1970">Ford Mustang · Coupe (1965–1970) (8 alike sales)</option>
               <option value="G|Holden EH|Ute|1964">Holden EH · Ute (1964) (5 alike sales)</option>
               <option value="G|Holden CV8 Monaro|Coupe|2002–2004">Holden CV8 Monaro · Coupe (2002–2004) (5 alike sales)</option>
-              <option value="G|Holden HJ Sandman|Panel van|1975–1976">Holden HJ Sandman · Panel van (1975–1976) (5 alike sales)</option>
             </optgroup>
-            <optgroup label="Mixed or fewer than 5 alike sales (plain list only, no line)">
+            <optgroup label="Rare specials, mixed, or fewer than 5 recent alike sales (plain list only)">
+              <option value="M|Holden HJ Sandman">Holden HJ Sandman (5 sales — rare special, plain list)</option>
               <option value="M|Holden HQ Monaro GTS">Holden HQ Monaro GTS (10 sales — plain list)</option>
               <option value="M|Ford Thunderbird">Ford Thunderbird (7 sales — plain list)</option>
               <option value="M|Holden HZ GTS">Holden HZ GTS (6 sales — plain list)</option>
@@ -62,44 +63,145 @@
           </select>
         </div>
 
-        <div class="pl-quick" id="plQuick" role="group" aria-label="Quick model groups">
-          <button type="button" class="pl-qbtn" data-sel="G|Ford Mustang|Convertible|1964–1973" aria-pressed="false">Mustang Conv 64–73 (10)</button>
-          <button type="button" class="pl-qbtn" data-sel="G|Ford Mustang|Coupe|1965–1970" aria-pressed="false">Mustang Coupe 65–70 (8)</button>
-          <button type="button" class="pl-qbtn" data-sel="G|Holden HJ Sandman|Panel van|1975–1976" aria-pressed="false">HJ Sandman Van (5)</button>
-          <button type="button" class="pl-qbtn" data-sel="M|Holden HQ Monaro GTS" aria-pressed="false">HQ Monaro GTS (mixed)</button>
+        <div class="pl-quick" id="plQuick" role="group" aria-label="Quick classic archive groups">
+          <button type="button" class="pl-qbtn" data-sel="G|Ford Mustang|Convertible|1964–1973" aria-pressed="false">Mustang Conv 64–73</button>
+          <button type="button" class="pl-qbtn" data-sel="G|Ford Mustang|Coupe|1965–1970" aria-pressed="false">Mustang Coupe 65–70</button>
+          <button type="button" class="pl-qbtn" data-sel="G|Holden EH|Ute|1964" aria-pressed="false">Holden EH Ute 64</button>
+          <button type="button" class="pl-qbtn" data-sel="M|Holden HJ Sandman" aria-pressed="false">HJ Sandman (rare — no line)</button>
         </div>
 
         <div class="pl-detail" id="plStatus" aria-live="polite">
-          Dots plot only when at least <b>5 alike sales</b> share the same model, recorded body, a 10-year vehicle span, and recent sale dates (last 24 months). No dot is pre-selected. Buyer's premium is always stated or marked <b>not known</b>.
+          Dots plot only when at least <b>5 alike classic-archive sales</b> share the same model, recorded body, a 10-year vehicle span, and sale dates within the last 24 months (rare factory specials stay off the line). No dot is pre-selected.
         </div>
 
         <ul class="pl-mini-list" id="plMini" aria-label="Recorded sales for chosen model" hidden></ul>
 
-        <p class="pl-note">Sales data (~84 KB) loads only when you pick a group or browse below, then stays offline on your device.</p>
+        <p class="pl-note">Classic archive (~84 KB) loads only when you pick a group or browse below, then stays offline on your device.</p>
 
         <div class="pl-links">
-          <a href="#past-sales">Browse all 1,210 past sales &darr;</a>
-          <a href="flip-pro.html">QLD statutory costs &rarr;</a>
+          <a href="#compare-prices">Compare your own prices &darr;</a>
+          <a href="#past-sales">Classic archive (1,210) &darr;</a>
+          <a href="flip-pro.html">QLD &amp; NSW costs &rarr;</a>
         </div>
       </div>
     </div>
   </section>
 
   <section class="facts bleed" aria-label="What is on this site">
-    <div><b>1,210</b><span>recorded past sales kept</span><small>from 1,390 original rows (180 left out)</small></div>
-    <div><b>180</b><span>rows left out on audit</span><small>168 passed-in, 11 Just Cars, 1 Grays</small></div>
-    <div><b>1</b><span>QLD statutory calculator</span><small>official qld.gov.au rates read 30 Dec 2026</small></div>
+    <div><b>1,210</b><span>classic archive sales kept</span><small>VIC/QLD classic &amp; collector auctions — not everyday cars</small></div>
+    <div><b>0</b><span>guessed prices</span><small>rare specials, $1 ads &amp; write-offs blocked</small></div>
+    <div><b>2</b><span>states with official costs</span><small>QLD &amp; NSW statutory fees from .gov.au</small></div>
     <div><b>6</b><span>plain pre-buy checks</span><small>PPSR, safety cert, reserve, deposit, wrecks</small></div>
   </section>
 
   <aside class="bf-notice" role="note">
-    <b>Notice:</b> Automated estimates and ratings are off. Recorded past auction sales are shown below as plain facts only, not a valuation.
+    <b>Notice:</b> Automated estimates and ratings are off. The 1,210 sales below are a <b>classic and collector auction archive</b> (not an everyday-car valuation). To check an everyday car, compare it against real prices you found yourself below.
   </aside>
+
+  <aside class="bf-warn-box" id="homeOldDataNotice" role="note" hidden></aside>
+
+  <section class="bf-sec" id="compare-prices" aria-labelledby="mcHeading">
+    <div class="bf-sec-h">
+      <h2 id="mcHeading">Compare against prices you found yourself</h2>
+      <span class="bf-meta">Zero invented prices</span>
+    </div>
+
+    <div class="card mc-box">
+      <p class="muted">Type a vehicle and 1 to 5 real comparable prices you checked yourself. Answer six quick questions first. Any &ldquo;Yes&rdquo; or &ldquo;Not sure&rdquo;, and any $1 placeholder ad, gives <b>&ldquo;We can&rsquo;t price this one&rdquo;</b> and no numbers.</p>
+
+      <form id="mcForm" autocomplete="off" novalidate onsubmit="return false" style="margin-top:1rem">
+        <div class="bf-form-grid">
+          <div class="bf-field">
+            <label for="mcTitle">Vehicle ad title (checked for blocked types)</label>
+            <input id="mcTitle" type="text" placeholder="e.g. 2019 Toyota Hilux SR 4x4">
+          </div>
+          <div class="bf-field">
+            <label for="mcAsk">Seller asking price $ (optional)</label>
+            <input id="mcAsk" type="text" inputmode="decimal" placeholder="e.g. 26500">
+          </div>
+          <div class="bf-field">
+            <label for="mcExtra">Your extra costs $ (duty, rego, repairs, towing)</label>
+            <input id="mcExtra" type="text" inputmode="decimal" placeholder="0">
+            <small>Calculate official fees on <a href="flip-pro.html">QLD &amp; NSW costs</a> first if needed.</small>
+          </div>
+          <div class="bf-field">
+            <label for="mcBuffer">Your own safety buffer / margin $ (optional)</label>
+            <input id="mcBuffer" type="text" inputmode="decimal" placeholder="0">
+          </div>
+          <div class="bf-field full">
+            <label for="mcNotes">Ad wording or condition notes (optional)</label>
+            <input id="mcNotes" type="text" placeholder="e.g. clean logbooks, or write-off / hail / money owing">
+          </div>
+        </div>
+
+        <div class="mc-qs" id="mcQuestions">
+          <p class="mc-qs-h"><b>Six questions before any numbers show</b><span>Answer all six. Nothing is filled in for you.</span></p>
+          <fieldset class="mc-q" data-q="writtenOff">
+            <legend>Is it written off, or on the written-off register (WOVR)?</legend>
+            <div class="mc-q-opts">
+              <label><input type="radio" name="mcQ_writtenOff" value="no"> No</label>
+              <label><input type="radio" name="mcQ_writtenOff" value="yes"> Yes</label>
+              <label><input type="radio" name="mcQ_writtenOff" value="not_sure"> Not sure</label>
+            </div>
+          </fieldset>
+          <fieldset class="mc-q" data-q="stolen">
+            <legend>Is it stolen, or was it ever stolen and recovered?</legend>
+            <div class="mc-q-opts">
+              <label><input type="radio" name="mcQ_stolen" value="no"> No</label>
+              <label><input type="radio" name="mcQ_stolen" value="yes"> Yes</label>
+              <label><input type="radio" name="mcQ_stolen" value="not_sure"> Not sure</label>
+            </div>
+          </fieldset>
+          <fieldset class="mc-q" data-q="burntFlooded">
+            <legend>Has it been burnt, flooded or hail damaged?</legend>
+            <div class="mc-q-opts">
+              <label><input type="radio" name="mcQ_burntFlooded" value="no"> No</label>
+              <label><input type="radio" name="mcQ_burntFlooded" value="yes"> Yes</label>
+              <label><input type="radio" name="mcQ_burntFlooded" value="not_sure"> Not sure</label>
+            </div>
+          </fieldset>
+          <fieldset class="mc-q" data-q="moneyOwing">
+            <legend>Is there any money or finance owing on it?</legend>
+            <div class="mc-q-opts">
+              <label><input type="radio" name="mcQ_moneyOwing" value="no"> No</label>
+              <label><input type="radio" name="mcQ_moneyOwing" value="yes"> Yes</label>
+              <label><input type="radio" name="mcQ_moneyOwing" value="not_sure"> Not sure</label>
+            </div>
+          </fieldset>
+          <fieldset class="mc-q" data-q="notRunning">
+            <legend>Is it damaged, not running, a project, a shell or for parts?</legend>
+            <div class="mc-q-opts">
+              <label><input type="radio" name="mcQ_notRunning" value="no"> No</label>
+              <label><input type="radio" name="mcQ_notRunning" value="yes"> Yes</label>
+              <label><input type="radio" name="mcQ_notRunning" value="not_sure"> Not sure</label>
+            </div>
+          </fieldset>
+          <fieldset class="mc-q" data-q="rareSpecial">
+            <legend>Is it a rare factory special or collector car (like a GT-HO, A9X, Skyline or Falcon GT)?</legend>
+            <div class="mc-q-opts">
+              <label><input type="radio" name="mcQ_rareSpecial" value="no"> No</label>
+              <label><input type="radio" name="mcQ_rareSpecial" value="yes"> Yes</label>
+              <label><input type="radio" name="mcQ_rareSpecial" value="not_sure"> Not sure</label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div id="mcResult" class="pl-detail mc-out" aria-live="polite"></div>
+
+        <div class="mc-comp-rows" id="mcCompRows"></div>
+
+        <div class="bf-actions" style="margin-top:.65rem">
+          <button type="button" class="btn line sm" id="mcAddComp">Add another comparable price</button>
+          <button type="button" class="btn line sm" id="mcClear">Clear compare</button>
+        </div>
+      </form>
+    </div>
+  </section>
 
   <section class="bf-sec" aria-labelledby="startH">
     <div class="bf-sec-h">
       <h2 id="startH">What works right now</h2>
-      <span class="bf-meta">Checked 30 Dec 2026</span>
+      <span class="bf-meta">Offline-ready</span>
     </div>
     <div class="bf-places">
       <article class="bf-place">
@@ -108,9 +210,9 @@
         <div class="bf-pfoot"><small>Local only</small><a href="deals.html">Open saved lists &rarr;</a></div>
       </article>
       <article class="bf-place">
-        <h3>QLD statutory costs</h3>
-        <p>One calculator for official Queensland vehicle duty, registration transfer or standard plate fee, and safety certificate fees. You type all other costs yourself.</p>
-        <div class="bf-pfoot"><small>Read 30 Dec 2026</small><a href="flip-pro.html">Open QLD calculator &rarr;</a></div>
+        <h3>QLD &amp; NSW statutory costs</h3>
+        <p>One calculator for official Queensland and New South Wales vehicle duty, transfer or plate fees, and inspection fees, plus honest links for other states.</p>
+        <div class="bf-pfoot"><small>Official .gov.au</small><a href="flip-pro.html">Open QLD &amp; NSW calculator &rarr;</a></div>
       </article>
       <article class="bf-place">
         <h3>Plain buyer checklists</h3>
@@ -120,24 +222,26 @@
     </div>
   </section>
 
-  <section class="bf-sec" id="past-sales" aria-labelledby="psHeading">
+  <section class="bf-sec" id="past-sales" data-newest-sale="2026-10-07" data-audit-date="2026-12-30" aria-labelledby="psHeading">
     <div class="bf-sec-h">
-      <h2 id="psHeading">Past sales we recorded. Not a valuation.</h2>
-      <span class="ps-order">Order: newest first</span>
+      <h2 id="psHeading">Classic &amp; collector auction archive (1,210 past sales)</h2>
+      <span class="ps-order">Order: newest first · not everyday cars</span>
     </div>
 
     <div class="card ps-box">
       <div class="ps-audit" id="psAudit">
-        <b>1,210 recorded past sales</b> verified from 1,390 original auction rows (<b>180 left out:</b> 168 passed-in / top-bid lots that did not sell, 11 Seven82 rows traced to Just Cars whose terms forbid republishing, 1 unverified source [Grays]). Plain facts as recorded: item, body, gearbox, kilometres, sold price, buyer's premium status, sale date, place, and source.
+        <b>Classic &amp; Collector Auction Archive — 1,210 recorded past VIC/QLD sales</b> (not everyday cars; audited from 1,390 original rows with <b>180 left out:</b> 168 passed-in / top-bid lots, 11 Just Cars rows, 1 unverified row). Plain facts as recorded: item, body, gearbox, kilometres, sold price, buyer's premium status, sale date, place, and source. Rare factory specials stay in the table only and never plot on the price line.
       </div>
 
+      <div id="psStaleNotice" class="ps-fresh-note" role="note"></div>
+
       <div id="psLoadWrap" class="bf-actions" style="margin-top:.5rem">
-        <button type="button" class="btn sm" id="psLoadBtn">Load 1,210 recorded past sales</button>
+        <button type="button" class="btn sm" id="psLoadBtn">Load 1,210 classic-archive sales</button>
         <span class="muted" style="align-self:center">Loads once (~84 KB) and works offline after that.</span>
       </div>
 
       <div id="psBodyWrap" hidden>
-        <div class="ps-filters" role="search" aria-label="Search and filter recorded past sales">
+        <div class="ps-filters" role="search" aria-label="Search and filter classic and collector auction archive">
           <div class="bf-field ps-search-f">
             <label for="psQuery">Search</label>
             <input id="psQuery" type="search" placeholder="Make, model, body, year, place or source">

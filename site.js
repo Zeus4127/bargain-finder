@@ -33,7 +33,7 @@
       PAGES.map(function (p) {
         return '<a href="' + p[0] + '"' + (p[0] === here ? ' aria-current="page"' : "") + ">" + icon(p[2]) + p[1] + "</a>";
       }).join("") +
-      '</nav><div class="foot"><a class="nav-cta" href="flip-pro.html">QLD costs</a></div>';
+      '</nav><div class="foot"><a class="nav-cta" href="flip-pro.html">QLD &amp; NSW costs</a></div>';
 
     var top = document.createElement("header");
     top.className = "topbar";
@@ -173,13 +173,14 @@
     f.innerHTML =
       '<div class="fl-top">' +
         '<div class="fl-big">Bargain <em>Finder</em></div>' +
-        '<div class="fl-cta"><p>Recorded past auction sales, places to search, plain buyer checklists, saved links, and official Queensland vehicle costs.</p><a class="btn sand" href="flip-pro.html">QLD costs calculator</a></div>' +
+        '<div class="fl-cta"><p>Classic &amp; collector auction archive, manual price comparison, plain buyer checklists, saved links, and official QLD &amp; NSW vehicle costs.</p><a class="btn sand" href="flip-pro.html">QLD &amp; NSW costs</a></div>' +
       '</div>' +
       '<div class="fl-row">' +
         '<a href="index.html">Home</a>' +
-        '<a href="index.html#past-sales">Past sales</a>' +
+        '<a href="index.html#compare-prices">Compare prices</a>' +
+        '<a href="index.html#past-sales">Classic archive</a>' +
         '<a href="deals.html">Saved lists</a>' +
-        '<a href="flip-pro.html">QLD costs</a>' +
+        '<a href="flip-pro.html">QLD &amp; NSW costs</a>' +
         '<a href="guides.html">Checklists</a>' +
         '<a href="caravan.html">Caravans</a>' +
         '<a href="tools.html">Tools</a>' +
@@ -189,7 +190,7 @@
         '<a href="credits.html">Photo credits</a>' +
         '<a href="get-app.html">Phone app</a>' +
         '<a href="app.html">Mobile web view</a>' +
-        '<span class="fl-sp">Queensland · 30 Dec 2026</span>' +
+        '<span class="fl-sp">QLD &amp; NSW &middot; Offline-ready</span>' +
       '</div>';
     m.appendChild(f);
   }

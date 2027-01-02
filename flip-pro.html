@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Queensland Statutory Costs Calculator · Bargain Finder</title>
-<meta name="description" content="Official Queensland vehicle registration duty, transfer fee, plate issue fee, and safety certificate calculator. Type all other costs yourself. Official qld.gov.au pages read 30 Dec 2026.">
+<title>On-road Costs Calculator (QLD &amp; NSW) · Bargain Finder</title>
+<meta name="description" content="Official Queensland and New South Wales vehicle registration duty, transfer fee, plate issue fee, and safety inspection calculator. Type all other costs yourself.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <meta name="theme-color" content="#1F4D3A">
@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="pages.css">
 <link rel="stylesheet" href="pages-line.css">
 <script src="honest-store.js"></script>
+<script src="au-costs.js"></script>
 <script src="qld-costs.js"></script>
 <script src="duty.js"></script>
 <script src="site.js"></script>
@@ -22,30 +23,46 @@
   <header class="banner bs ib" style="--bp:50% 62%;--bpm:50% 69%">
     <img src="media/4wd-sunrise-900.webp" srcset="media/4wd-sunrise-900.webp 900w, media/4wd-sunrise.webp 2000w" sizes="100vw" alt="Four-wheel drive parked on an Australian beach at sunrise">
     <div>
-      <p class="kick">QLD Statutory Costs · read 30 Dec 2026</p>
-      <h1>Queensland vehicle costs calculator.</h1>
-      <p class="lead">Calculates official Queensland vehicle duty, transfer or standard plate fee, and statutory safety certificate fee. Anything not settled on qld.gov.au shows no figure.</p>
+      <p class="kick">QLD &amp; NSW Statutory Costs · official .gov.au pages</p>
+      <h1>On-road costs (QLD &amp; NSW).</h1>
+      <p class="lead">Calculates official Queensland and New South Wales vehicle duty, transfer or standard plate fees, and statutory inspection fees. Anything not confirmed on official .gov.au pages shows no figure.</p>
     </div>
   </header>
 
   <aside class="bf-notice" role="note">
-    <b>Notice:</b> Automated estimates and ratings are off. This is the only calculator on the site; it shows only official Queensland statutory fees and the costs you type.
+    <b>Notice:</b> Automated estimates and ratings are off. This is the only calculator on the site; it shows only confirmed QLD and NSW statutory fees and the costs you type yourself.
   </aside>
 
-  <section id="qld-calc" class="bf-calc-grid" aria-label="Queensland vehicle costs calculator">
+  <aside class="bf-warn-box" id="costStaleNotice" role="note" hidden></aside>
+
+  <section id="qld-calc" class="bf-calc-grid" aria-label="Queensland and New South Wales vehicle costs calculator">
     <form class="card bf-calc-card" id="calcForm" autocomplete="off" novalidate onsubmit="return false">
       <h2>Enter your figures</h2>
-      <p class="muted" style="margin:.35rem 0 1rem">Pick the item type and registration status. If you are not sure, pick <b>Not sure</b> for official links with no guessed total. All other costs stay $0 until you type them.</p>
+      <p class="muted" style="margin:.35rem 0 1rem">Pick the state where the vehicle will be registered. Automatic fees are loaded for <b>QLD</b> and <b>NSW</b>; other states show official links and a manual fees box. All other costs stay $0 until you type them.</p>
 
       <div class="bf-form-grid">
         <div class="bf-field full">
+          <label for="fState">State of registration</label>
+          <select id="fState">
+            <option value="QLD">Queensland (QLD) — official qld.gov.au rates</option>
+            <option value="NSW">New South Wales (NSW) — official nsw.gov.au / revenue.nsw.gov.au rates</option>
+            <option value="VIC">Victoria (VIC) — check official link &amp; type fees</option>
+            <option value="SA">South Australia (SA) — check official link &amp; type fees</option>
+            <option value="WA">Western Australia (WA) — check official link &amp; type fees</option>
+            <option value="TAS">Tasmania (TAS) — check official link &amp; type fees</option>
+            <option value="ACT">ACT — check official link &amp; type fees</option>
+            <option value="NT">Northern Territory (NT) — check official link &amp; type fees</option>
+          </select>
+        </div>
+
+        <div class="bf-field full" id="kindWrap">
           <label for="fKind">Item type</label>
           <select id="fKind">
             <option value="car">Car, ute or 4WD (&lt;= 4.5t GVM)</option>
             <option value="motorbike_petrol">Motorbike &mdash; petrol</option>
             <option value="motorbike_ev">Motorbike &mdash; electric</option>
-            <option value="trailer_light">Trailer or towed caravan (&lt;= 750 kg ATM)</option>
-            <option value="trailer_heavy">Trailer or towed caravan (&gt; 750 kg to 4.5t ATM)</option>
+            <option value="trailer_light">Trailer or towed caravan (&lt;= 750 kg ATM / unbraked)</option>
+            <option value="trailer_heavy">Trailer or towed caravan (&gt; 750 kg to 4.5t ATM / braked)</option>
             <option value="ebike">Compliant pedal-assist e-bike (&lt;= 250W)</option>
             <option value="not_sure">Not sure / other (boat, heavy &gt; 4.5t, quad/SSV, &gt; 250W e-bike)</option>
           </select>
@@ -55,15 +72,24 @@
           <label for="fRegStatus">Registration status</label>
           <select id="fRegStatus">
             <option value="registered">Currently QLD road-registered (transferring rego)</option>
+            <option value="interstate_to_qld">Registered interstate (bringing to QLD — must register in QLD within 14 days)</option>
             <option value="unregistered_road">Unregistered (will register for QLD roads)</option>
             <option value="unregistered_offroad">Unregistered (off-road / private property only)</option>
             <option value="not_sure">Not sure</option>
           </select>
-          <small>Unregistered items do not pay the $33.65 transfer fee; registering for QLD roads requires standard plates, safety cert (where applicable), duty (vehicles), and a TMR rego/CTP quote.</small>
+          <small id="regHint">Unregistered or interstate vehicles do not pay the $33.65 transfer fee; registering for QLD roads requires standard plates, safety cert (where applicable), duty (vehicles), and a TMR rego/CTP quote.</small>
+        </div>
+
+        <div class="bf-field full" id="ownNameWrap" hidden>
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px">
+            <input type="checkbox" id="fOwnName">
+            <span>Already registered interstate in my own name, and duty was paid there</span>
+          </label>
+          <small>Tick only if both are true and you can prove it. Leave it blank if you are buying the vehicle from someone else.</small>
         </div>
 
         <div class="bf-field full" id="engWrap">
-          <label for="fEng">Engine or fuel type</label>
+          <label for="fEng">Engine or fuel type (QLD duty band)</label>
           <select id="fEng">
             <option value="cyl14">1 to 4 cylinders / 2 rotors / steam ($3 per $100; $5 over $100k)</option>
             <option value="cyl56">5 or 6 cylinders / 3 rotors ($3.50 per $100; $5.50 over $100k)</option>
@@ -72,15 +98,45 @@
           </select>
         </div>
 
+        <div class="bf-field full" id="nswClassWrap" hidden>
+          <label for="fNswClass">NSW vehicle duty class (Revenue NSW)</label>
+          <select id="fNswClass">
+            <option value="passenger">Passenger vehicle (sedan, wagon, SUV, 4WD with seats &amp; windows — $5/$100 over $45k)</option>
+            <option value="non_passenger">Non-passenger / commercial ute (goods utility without rear seats &amp; windows — $3/$100; confirm at $45k or more)</option>
+          </select>
+        </div>
+
+        <div class="bf-field full" id="nswTrailerWrap" hidden>
+          <label for="fNswTrailerType">NSW trailer type (duty exemption check)</label>
+          <select id="fNswTrailerType">
+            <option value="caravan">Live-in caravan (duty exempt in NSW — $0)</option>
+            <option value="box_trailer">Box / utility trailer (duty not confirmed here — check Revenue NSW)</option>
+          </select>
+        </div>
+
+        <div class="bf-field full" id="nswPinkWrap" hidden>
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer">
+            <input type="checkbox" id="fNswPink">
+            <span>Include optional NSW eSafety check (Pink Slip) if rego renewal is due soon</span>
+          </label>
+          <small>Service NSW confirms no pink slip is needed just to transfer a current NSW registration.</small>
+        </div>
+
         <div class="bf-field">
           <label for="fPrice">Purchase price ($)</label>
           <input id="fPrice" type="text" inputmode="decimal" placeholder="e.g. 18500">
         </div>
 
         <div class="bf-field" id="dutiableWrap">
-          <label for="fDutiable">Higher QLD dutiable amount ($, optional)</label>
+          <label for="fDutiable" id="dutiableLabel">Higher QLD dutiable amount ($, optional)</label>
           <input id="fDutiable" type="text" inputmode="decimal" placeholder="Leave blank if same">
-          <small>QLD assesses used-vehicle duty on the higher of purchase price or open market amount.</small>
+          <small id="dutiableHint">QLD assesses used-vehicle duty on the higher of purchase price or open market amount.</small>
+        </div>
+
+        <div class="bf-field" id="manualStateWrap" hidden>
+          <label for="fManualState">State duty &amp; transfer fees you typed ($)</label>
+          <input id="fManualState" type="text" inputmode="decimal" placeholder="Check official state link">
+          <small>Check your state's official calculator below and enter the confirmed statutory fee total here.</small>
         </div>
 
         <div class="bf-field">
@@ -101,7 +157,7 @@
         <div class="bf-field">
           <label for="fRego">Registration / CTP you type ($)</label>
           <input id="fRego" type="text" inputmode="decimal" placeholder="0">
-          <small id="regoHint">Enter registration, Traffic Improvement Fee, and CTP only (exclude duty or plate fee if your TMR quote already includes them).</small>
+          <small id="regoHint">Enter registration, Traffic Improvement Fee / vehicle tax, and CTP only (exclude duty or plate fee if your quote already includes them).</small>
         </div>
 
         <div class="bf-field full">
@@ -121,7 +177,7 @@
       <div class="bf-sum-top">
         <p class="kick" id="outKick">Total outlay (purchase + QLD fees + your typed costs)</p>
         <div class="bf-sum-big" id="outTotal">No total</div>
-        <p class="bf-sum-sub" id="outSub">Enter a purchase price to calculate official Queensland costs.</p>
+        <p class="bf-sum-sub" id="outSub">Enter a purchase price to calculate official statutory costs.</p>
       </div>
       <div class="bf-sum-body">
         <div id="unsettledBox" class="bf-warn-box" style="margin-top:0;margin-bottom:1rem" hidden></div>
@@ -132,26 +188,26 @@
   </section>
 
   <section class="bf-sec card bf-calc-card" aria-labelledby="srcH">
-    <h2 id="srcH">Official Queensland sources</h2>
-    <p class="muted" style="margin-top:.35rem">Every fixed rate above was read from official Queensland Government pages on <b>30 Dec 2026</b>.</p>
+    <h2 id="srcH">Official Queensland &amp; New South Wales sources</h2>
+    <p class="muted" style="margin-top:.35rem">Every fixed rate above was read directly from official <b>qld.gov.au</b>, <b>revenue.nsw.gov.au</b>, <b>nsw.gov.au</b>, and <b>service.nsw.gov.au</b> pages on the date shown.</p>
     <table class="bf-src-tbl">
       <thead>
         <tr>
-          <th>Fee or rule</th>
+          <th>State &amp; fee or rule</th>
           <th>Date read</th>
           <th>Official link</th>
         </tr>
       </thead>
       <tbody id="srcBody"></tbody>
     </table>
-    <p class="fine" style="margin-top:1rem"><b>Left out on purpose (no figure shown):</b> Boats (marine transfer fees), heavy vehicles over 4.5t GVM (Certificate of Inspection fees vary), trailers over 4.5t ATM, conditional registration, new registration/CTP quotes (vary by term, concession and insurer), caravan gas certificates (private gas fitter quotes), auction buyer's premiums, selling fees, transport and repairs. Check the official agency or quote directly, then type your own confirmed amount in the boxes above.</p>
+    <p class="fine" style="margin-top:1rem"><b>Left out on purpose (no figure shown):</b> Boats, heavy vehicles over 4.5t GVM, trailers over 4.5t ATM, conditional registration, new registration / vehicle tax / CTP quotes (vary by term, weight, concession and insurer), NSW box/utility trailer duty (not separately confirmed on the Revenue NSW summary page opened 2 Jan 2027), NSW Special Number Plate transfer fees, caravan gas certificates, auction buyer's premiums, transport and repairs. Automatic formulas for VIC, SA, WA, TAS, ACT and NT are left out rather than guessed.</p>
   </section>
 </main>
 <script>
 (function () {
   "use strict";
-  if (!window.QLD_COSTS) return;
-  var Q = window.QLD_COSTS;
+  if (!window.AU_COSTS) return;
+  var A = window.AU_COSTS;
   var esc = window.BFHonest ? window.BFHonest.esc : function (s) { return String(s || ""); };
   var $ = function (id) { return document.getElementById(id); };
 
@@ -168,9 +224,24 @@
     ["v8", "7 or more cylinders ($4 per $100; $6 over $100k)"]
   ];
 
-  function syncEngineOptions(kind) {
-    var sel = $("fEng");
-    var opts = kind.engineMode === "petrol" ? PETROL_ENG_OPTIONS : ALL_ENG_OPTIONS;
+  var QLD_REG_OPTIONS = [
+    ["registered", "Currently QLD road-registered (transferring rego)"],
+    ["interstate_to_qld", "Registered interstate (bringing to QLD — must register in QLD within 14 days)"],
+    ["unregistered_road", "Unregistered (will register for QLD roads)"],
+    ["unregistered_offroad", "Unregistered (off-road / private property only)"],
+    ["not_sure", "Not sure"]
+  ];
+
+  var NSW_REG_OPTIONS = [
+    ["registered", "Currently NSW road-registered (transfer within 14 days — $42)"],
+    ["registered_late", "Currently NSW road-registered (late transfer after 14 days — $193)"],
+    ["interstate_to_nsw", "Registered interstate (bringing to NSW — needs Blue Slip & NSW rego)"],
+    ["unregistered_road", "Unregistered (will register for NSW roads — needs Blue Slip)"],
+    ["unregistered_offroad", "Unregistered (off-road / private property only)"],
+    ["not_sure", "Not sure"]
+  ];
+
+  function syncSelectOptions(sel, opts) {
     var cur = sel.value;
     var expected = opts.map(function (o) { return o[0]; }).join(",");
     if (sel.dataset.mode !== expected) {
@@ -187,10 +258,16 @@
   }
 
   function renderSources() {
-    var rows = Object.keys(Q.SOURCES).map(function (k) {
-      var s = Q.SOURCES[k];
+    var rows = [];
+    Object.keys(A.QLD_SOURCES).forEach(function (k) {
+      var s = A.QLD_SOURCES[k];
       var shortUrl = s.url.replace(/^https?:\/\/www\./, "");
-      return '<tr><td>' + esc(s.label) + '</td><td>' + esc(s.dateRead) + '</td><td><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(shortUrl) + ' &#8599;</a></td></tr>';
+      rows.push('<tr><td><b>QLD:</b> ' + esc(s.label) + '</td><td>' + esc(s.dateRead) + '</td><td><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(shortUrl) + ' &#8599;</a></td></tr>');
+    });
+    Object.keys(A.NSW_SOURCES).forEach(function (k) {
+      var s = A.NSW_SOURCES[k];
+      var shortUrl = s.url.replace(/^https?:\/\/www\./, "");
+      rows.push('<tr><td><b>NSW:</b> ' + esc(s.label) + '</td><td>' + esc(s.dateRead) + '</td><td><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(shortUrl) + ' &#8599;</a></td></tr>');
     });
     $("srcBody").innerHTML = rows.join("");
   }
@@ -201,23 +278,78 @@
     }).join(" ");
   }
 
+  function updateStaleBanner(stateCode) {
+    var box = $("costStaleNotice");
+    if (!box) return;
+    var age = A.getAgeStatus(stateCode);
+    if (age && age.stale) {
+      box.hidden = false;
+      box.innerHTML = '<b>' + esc(age.message.split(":")[0]) + ':</b>' + esc(age.message.slice(age.message.indexOf(":") + 1));
+    } else {
+      box.hidden = true;
+      box.innerHTML = "";
+    }
+  }
+
   function update(userInteracted) {
+    var stateCode = $("fState").value || "QLD";
+    var isQld = stateCode === "QLD";
+    var isNsw = stateCode === "NSW";
+    var isOther = !isQld && !isNsw;
+
+    updateStaleBanner(stateCode);
+
     var kindKey = $("fKind").value;
-    var kind = Q.KINDS[kindKey] || Q.KINDS.car;
-    var regStatus = kind.supportsRegStatus ? $("fRegStatus").value : (kind.unsettled ? "not_sure" : "registered");
+    var kind = A.KINDS[kindKey] || A.KINDS.car;
 
-    $("regWrap").hidden = !kind.supportsRegStatus;
-    var showEng = kind.hasEnginePicker && regStatus !== "unregistered_offroad" && regStatus !== "not_sure";
+    $("kindWrap").hidden = isOther;
+    $("manualStateWrap").hidden = !isOther;
+
+    if (isQld) {
+      syncSelectOptions($("fRegStatus"), QLD_REG_OPTIONS);
+      $("regHint").textContent = "Unregistered or interstate vehicles do not pay the $33.65 transfer fee; registering for QLD roads requires standard plates ($36.25), safety cert (where applicable), duty, and a TMR rego/CTP quote.";
+      $("dutiableLabel").textContent = "Higher QLD dutiable amount ($, optional)";
+      $("dutiableHint").textContent = "QLD assesses used-vehicle duty on the higher of purchase price or open market amount.";
+    } else if (isNsw) {
+      syncSelectOptions($("fRegStatus"), NSW_REG_OPTIONS);
+      $("regHint").textContent = "Transferring current NSW rego is $42 within 14 days ($193 late) with no pink slip required. Unregistered or interstate vehicles require a Blue Slip, standard plates ($58), duty, and Service NSW rego/CTP quote.";
+      $("dutiableLabel").textContent = "Higher NSW market value ($, optional)";
+      $("dutiableHint").textContent = "Revenue NSW assesses used-vehicle duty on the higher of sale price or market value (inc. GST).";
+    }
+
+    var regStatus = (!isOther && kind.supportsRegStatus)
+      ? $("fRegStatus").value
+      : ((!isOther && kind.unsettled) ? "not_sure" : "registered");
+
+    $("regWrap").hidden = isOther || !kind.supportsRegStatus;
+    var showOwnName = !isOther && kind.dutiable && (regStatus === "interstate_to_qld" || regStatus === "interstate_to_nsw");
+    $("ownNameWrap").hidden = !showOwnName;
+    var ownName = showOwnName && $("fOwnName").checked;
+    var showEng = !ownName && isQld && kind.hasEnginePicker && regStatus !== "unregistered_offroad" && regStatus !== "not_sure";
     $("engWrap").hidden = !showEng;
-    if (showEng) syncEngineOptions(kind);
-    $("dutiableWrap").hidden = !kind.dutiable || regStatus === "unregistered_offroad" || regStatus === "not_sure";
+    if (showEng) syncSelectOptions($("fEng"), kind.engineMode === "petrol" ? PETROL_ENG_OPTIONS : ALL_ENG_OPTIONS);
 
-    var res = Q.calculate({
+    $("nswClassWrap").hidden = ownName || !(isNsw && kindKey === "car" && regStatus !== "unregistered_offroad" && regStatus !== "not_sure");
+    $("nswTrailerWrap").hidden = !(isNsw && (kindKey === "trailer_light" || kindKey === "trailer_heavy") && regStatus !== "unregistered_offroad" && regStatus !== "not_sure");
+    $("nswPinkWrap").hidden = !(isNsw && !kind.unsettled && kindKey !== "ebike" && (regStatus === "registered" || regStatus === "registered_late"));
+
+    var showDutiable = !ownName && !isOther && regStatus !== "unregistered_offroad" && regStatus !== "not_sure" && (
+      (isQld && kind.dutiable) || (isNsw && kind.dutiable)
+    );
+    $("dutiableWrap").hidden = !showDutiable;
+
+    var res = A.calculate({
+      state: stateCode,
       kind: kindKey,
       regStatus: regStatus,
+      interstateOwnName: ownName,
       engine: $("fEng").value,
+      nswClass: $("fNswClass").value,
+      nswTrailerType: $("fNswTrailerType").value,
+      includePinkSlip: !!$("fNswPink").checked,
       purchasePrice: $("fPrice").value,
       dutiableOverride: $("fDutiable").value,
+      manualStateFees: $("fManualState").value,
       repairs: $("fRepairs").value,
       transport: $("fTransport").value,
       inspection: $("fInspect").value,
@@ -233,7 +365,7 @@
     if (res.status === "not_sure") {
       errBox.hidden = true;
       errBox.textContent = "";
-      $("outKick").textContent = "Not settled — check official Queensland Government pages";
+      $("outKick").textContent = "Not settled — check official " + stateCode + " Government pages";
       $("outTotal").textContent = "No total";
       $("outSub").textContent = "No figure is shown when the item type or registration status is not confirmed.";
       unsettledBox.hidden = false;
@@ -252,9 +384,9 @@
       if (initialBlank) {
         errBox.hidden = true;
         errBox.textContent = "";
-        $("outKick").textContent = "Total outlay (purchase + QLD fees + your typed costs)";
+        $("outKick").textContent = "Total outlay (purchase + " + stateCode + " fees + your typed costs)";
         $("outTotal").textContent = "No total";
-        $("outSub").textContent = "Enter a purchase price to calculate official Queensland costs.";
+        $("outSub").textContent = "Enter a purchase price to calculate official " + stateCode + " costs.";
       } else {
         errBox.hidden = false;
         errBox.innerHTML = '<b>Check your numbers:</b> ' + res.errors.map(function (e) { return esc(e.message); }).join(" ");
@@ -270,36 +402,77 @@
     errBox.hidden = true;
     errBox.textContent = "";
 
+    if (isOther) {
+      var info = res.otherStateInfo;
+      var otherRows = [
+        { name: "Purchase price", note: "Amount you typed", val: A.formatMoney(res.purchasePrice) },
+        {
+          name: info.code + " statutory duty & government fees",
+          note: res.status === "other_state_manual"
+            ? esc(info.note || ("Check " + info.name + "'s official calculator and type the confirmed total above."))
+            : "Confirmed amount you typed from official " + esc(info.name) + " pages",
+          val: res.status === "other_state_manual" ? "Type yours" : A.formatMoney(res.stateTotal)
+        },
+        { name: "Your other typed costs", note: "Repairs, transport, inspections, rego/CTP and fees you entered above", val: A.formatMoney(res.otherTotal) }
+      ];
+      if (res.status === "other_state_manual") {
+        $("outKick").textContent = "Automatic fees loaded for QLD & NSW only";
+        $("outTotal").textContent = "No total";
+        $("outSub").textContent = "Check " + info.name + "'s official calculator below and type your confirmed fees to calculate a total.";
+        unsettledBox.hidden = false;
+        unsettledBox.innerHTML = '<b>' + esc(info.name) + ' — no guessed formula:</b> ' + esc(res.reason) +
+          (info.links && info.links.length
+            ? ('<div class="bf-official-links" style="margin-top:.55rem">' + renderOfficialLinks(info.links) + '</div>')
+            : ('<p style="margin-top:.5rem">' + esc(info.note || "") + '</p>'));
+      } else {
+        $("outKick").textContent = "Total outlay (purchase + your typed " + info.code + " fees + other costs)";
+        $("outTotal").textContent = A.formatMoney(res.totalOutlay);
+        $("outSub").textContent = "Using your typed " + info.code + " fees: " + A.formatMoney(res.stateTotal) + " · Your other typed costs: " + A.formatMoney(res.otherTotal);
+        unsettledBox.hidden = true;
+        unsettledBox.innerHTML = "";
+      }
+      var oTot = res.status === "other_state_manual"
+        ? ''
+        : '<tr class="bf-tot"><th>Total outlay</th><td>' + esc(A.formatMoney(res.totalOutlay)) + '</td></tr>';
+      costTable.innerHTML = otherRows.map(function (r) {
+        return '<tr><th>' + esc(r.name) + '<small>' + r.note + '</small></th><td' + (/^\$/.test(r.val) ? '' : ' class="bf-words"') + '>' + esc(r.val) + '</td></tr>';
+      }).join("") + oTot;
+      dutyWarn.textContent = "";
+      return;
+    }
+
+    var stLabel = isQld ? "QLD" : "NSW";
+    var domainTag = isQld ? "qld.gov.au" : "nsw.gov.au";
     var rows = [
       {
         name: "Purchase price",
         note: "Amount you typed",
-        val: Q.formatMoney(res.purchasePrice)
+        val: A.formatMoney(res.purchasePrice)
       },
       {
-        name: "QLD vehicle registration duty",
-        note: esc(res.duty.note) + ' (<a href="' + esc(res.duty.source.url) + '" target="_blank" rel="noopener">qld.gov.au &#8599;</a>, read ' + esc(res.duty.source.dateRead) + ')',
-        val: Q.formatMoney(res.duty.amount)
+        name: stLabel + " motor vehicle duty",
+        note: esc(res.duty.note) + ' (<a href="' + esc(res.duty.source.url) + '" target="_blank" rel="noopener">' + esc(isQld ? "qld.gov.au" : "revenue.nsw.gov.au") + ' &#8599;</a>, read ' + esc(res.duty.source.dateRead) + ')',
+        val: res.duty.unsettled ? "Not confirmed" : A.formatMoney(res.duty.amount)
       },
       {
-        name: "QLD registration transfer fee",
-        note: esc(res.transferNote) + ' (<a href="' + esc(res.kind.sourceTransfer.url) + '" target="_blank" rel="noopener">qld.gov.au &#8599;</a>, read ' + esc(res.kind.sourceTransfer.dateRead) + ')',
-        val: Q.formatMoney(res.transferFee)
+        name: stLabel + " registration transfer fee",
+        note: esc(res.transferNote) + ' (<a href="' + esc(isQld ? res.kind.sourceTransfer.url : A.NSW_SOURCES.regFees.url) + '" target="_blank" rel="noopener">' + domainTag + ' &#8599;</a>, read ' + esc(isQld ? res.kind.sourceTransfer.dateRead : A.NSW_SOURCES.regFees.dateRead) + ')',
+        val: A.formatMoney(res.transferFee)
       }
     ];
 
-    if (res.regStatus === "unregistered_road") {
+    if (res.regStatus === "unregistered_road" || res.regStatus === "interstate_to_qld" || res.regStatus === "interstate_to_nsw") {
       rows.push({
-        name: "QLD standard number plate issue fee",
-        note: esc(res.plateNote) + ' (<a href="' + esc(res.kind.sourceTransfer.url) + '" target="_blank" rel="noopener">qld.gov.au &#8599;</a>, read ' + esc(res.kind.sourceTransfer.dateRead) + ')',
-        val: Q.formatMoney(res.plateFee)
+        name: stLabel + " standard number plate fee",
+        note: esc(res.plateNote) + ' (<a href="' + esc(isQld ? res.kind.sourceTransfer.url : A.NSW_SOURCES.regFees.url) + '" target="_blank" rel="noopener">' + domainTag + ' &#8599;</a>, read ' + esc(isQld ? res.kind.sourceTransfer.dateRead : A.NSW_SOURCES.regFees.dateRead) + ')',
+        val: A.formatMoney(res.plateFee)
       });
     }
 
     rows.push({
-      name: "QLD safety certificate fee",
-      note: esc(res.safetyNote) + ' (<a href="' + esc(res.kind.sourceSafety.url) + '" target="_blank" rel="noopener">qld.gov.au &#8599;</a>, read ' + esc(res.kind.sourceSafety.dateRead) + ')',
-      val: Q.formatMoney(res.safetyFee)
+      name: isQld ? "QLD safety certificate fee" : (res.inspectionLabel || "NSW safety inspection fee"),
+      note: esc(res.safetyNote) + ' (<a href="' + esc(isQld ? res.kind.sourceSafety.url : A.NSW_SOURCES.inspectionFees.url) + '" target="_blank" rel="noopener">' + domainTag + ' &#8599;</a>, read ' + esc(isQld ? res.kind.sourceSafety.dateRead : A.NSW_SOURCES.inspectionFees.dateRead) + ')',
+      val: A.formatMoney(res.safetyFee)
     });
 
     if (res.hasUnsettledFees) {
@@ -315,50 +488,52 @@
     rows.push({
       name: "Your other typed costs",
       note: "Repairs, transport, extra inspections, rego/CTP and fees you entered above",
-      val: Q.formatMoney(res.otherTotal)
+      val: A.formatMoney(res.otherTotal)
     });
 
     if (res.hasUnsettledFees) {
-      $("outKick").textContent = "Confirmed QLD fees only (new rego / CTP not fixed)";
+      $("outKick").textContent = "Confirmed " + stLabel + " fees only (unfixed item below)";
       $("outTotal").textContent = "No total";
-      $("outSub").textContent = "Confirmed QLD fees below: " + Q.formatMoney(res.qldTotal) +
-        " · Type your TMR Registration / CTP quote above to calculate a total · Rates read " + res.dateReadLabel;
+      $("outSub").textContent = "Confirmed " + stLabel + " fees below: " + A.formatMoney(res.stateTotal) +
+        " · Type your official quote above to calculate a total · Rates read " + res.dateReadLabel;
       unsettledBox.hidden = false;
-      unsettledBox.innerHTML = '<b>Not settled on qld.gov.au:</b> ' + esc(res.reason) +
+      unsettledBox.innerHTML = '<b>Not settled on ' + domainTag + ':</b> ' + esc(res.reason) +
         '<div class="bf-official-links" style="margin-top:.55rem">' +
         renderOfficialLinks(res.unsettledItems[0].links) + '</div>';
     } else {
-      $("outKick").textContent = "Total outlay (purchase + QLD fees + your typed costs)";
-      $("outTotal").textContent = Q.formatMoney(res.totalOutlay);
-      $("outSub").textContent = "Confirmed QLD statutory fees: " + Q.formatMoney(res.qldTotal) +
-        " · Your other typed costs: " + Q.formatMoney(res.otherTotal) +
+      $("outKick").textContent = "Total outlay (purchase + " + stLabel + " fees + your typed costs)";
+      $("outTotal").textContent = A.formatMoney(res.totalOutlay);
+      $("outSub").textContent = "Confirmed " + stLabel + " statutory fees: " + A.formatMoney(res.stateTotal) +
+        " · Your other typed costs: " + A.formatMoney(res.otherTotal) +
         " · Rates read " + res.dateReadLabel;
       unsettledBox.hidden = true;
       unsettledBox.innerHTML = "";
     }
 
     var totRow = res.hasUnsettledFees
-      ? '<tr class="bf-tot"><th>Confirmed QLD statutory fees subtotal</th><td>' + esc(Q.formatMoney(res.qldTotal)) + '</td></tr>'
-      : '<tr class="bf-tot"><th>Total outlay</th><td>' + esc(Q.formatMoney(res.totalOutlay)) + '</td></tr>';
+      ? '<tr class="bf-tot"><th>Confirmed ' + stLabel + ' statutory fees subtotal</th><td>' + esc(A.formatMoney(res.stateTotal)) + '</td></tr>'
+      : '<tr class="bf-tot"><th>Total outlay</th><td>' + esc(A.formatMoney(res.totalOutlay)) + '</td></tr>';
 
     costTable.innerHTML = rows.map(function (r) {
-      return '<tr><th>' + esc(r.name) + '<small>' + r.note + '</small></th><td>' + esc(r.val) + '</td></tr>';
+      return '<tr><th>' + esc(r.name) + '<small>' + r.note + '</small></th><td' + (/^\$/.test(r.val) ? '' : ' class="bf-words"') + '>' + esc(r.val) + '</td></tr>';
     }).join("") + totRow;
 
-    dutyWarn.textContent = res.duty.higherRuleNote
-      ? "Reminder: QLD charges duty on the higher of purchase price paid or open market amount. If the open market amount is higher than the price you typed, enter it in the optional dutiable amount box above."
+    dutyWarn.textContent = res.duty && res.duty.higherRuleNote
+      ? ("Reminder: " + stLabel + " charges duty on the higher of purchase price or market value. If market value is higher than the price you typed, enter it in the optional higher market value box above.")
       : "";
   }
 
-  ["fKind", "fRegStatus", "fEng", "fPrice", "fDutiable", "fRepairs", "fTransport", "fInspect", "fRego", "fFees"].forEach(function (id) {
+  ["fState", "fKind", "fRegStatus", "fOwnName", "fEng", "fNswClass", "fNswTrailerType", "fNswPink", "fPrice", "fDutiable", "fManualState", "fRepairs", "fTransport", "fInspect", "fRego", "fFees"].forEach(function (id) {
     $(id).addEventListener("input", function () { update(true); });
     $(id).addEventListener("change", function () { update(true); });
   });
 
   $("resetBtn").addEventListener("click", function () {
-    ["fPrice", "fDutiable", "fRepairs", "fTransport", "fInspect", "fRego", "fFees"].forEach(function (id) {
+    ["fPrice", "fDutiable", "fManualState", "fRepairs", "fTransport", "fInspect", "fRego", "fFees"].forEach(function (id) {
       $(id).value = "";
     });
+    $("fNswPink").checked = false;
+    $("fOwnName").checked = false;
     update(true);
   });
 
